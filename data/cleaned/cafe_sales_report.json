@@ -1,0 +1,1849 @@
+{
+  "created_at_utc": "2026-12-22T17:46:52.573030+00:00",
+  "input_rows": 10000,
+  "input_columns": 8,
+  "duplicate_rows_detected": 0,
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "original_rows": 10000,
+    "cleaned_rows": 10000,
+    "original_columns": 8,
+    "cleaned_columns": 8
+  },
+  "anomaly_detection": {
+    "total_anomalies": 259,
+    "anomalies": [
+      {
+        "row": 10,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 51,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 52,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 96,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 100,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 150,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 157,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 177,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 214,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 330,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 536,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 546,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 557,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 570,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 659,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 693,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 737,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 744,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 765,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 775,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 777,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 853,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 874,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 885,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 890,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 914,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 953,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1000,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1055,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1071,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1113,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1178,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1222,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1330,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1342,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1384,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1431,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1465,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1479,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1487,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1492,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1527,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1533,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1563,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1603,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1621,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1622,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1633,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1660,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1734,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1757,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1814,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1845,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1926,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 1947,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2017,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2091,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2132,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2149,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2164,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2189,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2198,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2224,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2235,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2250,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2265,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2283,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2296,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2399,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2430,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2480,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2502,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2512,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2532,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2578,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2593,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2666,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2691,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2727,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2739,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2752,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2949,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2959,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 2986,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3040,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3102,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3129,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3144,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3180,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3183,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3272,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3324,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3414,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3416,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3517,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3566,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3573,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3574,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3581,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3607,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3634,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3686,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3702,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3722,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3727,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3731,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3742,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3745,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3779,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3788,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 3823,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4014,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4024,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4053,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4095,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4109,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4269,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4314,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4315,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4326,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4354,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4392,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4458,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4561,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4630,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4639,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4896,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4902,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4912,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4955,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4978,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 4990,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5053,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5054,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5057,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5072,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5153,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5175,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5238,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5263,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5284,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5287,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5347,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5409,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5417,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5467,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5505,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5549,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5638,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5644,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5700,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5710,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5757,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5792,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5819,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5831,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5835,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5911,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5950,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 5975,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6023,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6061,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6080,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6106,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6129,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6289,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6330,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6373,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6419,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6451,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6460,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6564,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6611,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6687,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6844,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6930,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 6945,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7052,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7094,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7120,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7159,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7170,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7202,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7207,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7223,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7232,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7238,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7268,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7271,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7272,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7278,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7284,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7301,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7376,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7436,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7473,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7490,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7493,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7533,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7570,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7603,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7713,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7755,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7768,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7788,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7870,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7933,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 7944,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8050,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8114,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8145,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8152,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8225,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8264,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8324,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8355,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8380,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8399,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8457,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8525,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8563,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8579,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8599,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8618,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8745,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8808,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8814,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8820,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8880,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8906,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 8965,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9021,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9062,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9074,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9078,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9108,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9148,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9163,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9172,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9282,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9291,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9298,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9352,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9358,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9502,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9527,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9562,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9606,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9611,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9698,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9707,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9720,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9742,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9788,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9791,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9805,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9879,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9908,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      },
+      {
+        "row": 9971,
+        "column": "total_spent",
+        "value": 25.0,
+        "reason": "Statistical outlier detected",
+        "severity": "Medium"
+      }
+    ]
+  },
+  "plan": {
+    "summary": "Conservative rule-based plan; no LLM plan was used.",
+    "trim_strings": true,
+    "normalize_column_names": true,
+    "drop_exact_duplicates": true,
+    "parse_dates": [],
+    "numeric_columns": [],
+    "category_mappings": {},
+    "preserve_missing_values": true,
+    "warnings": [
+      "Review inferred types and any configured category mappings.",
+      "LLM planner unavailable; used conservative fallback (OpenAIRateLimitError)."
+    ]
+  },
+  "repair_rounds": 0,
+  "status": "passed"
+}

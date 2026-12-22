@@ -1,0 +1,19 @@
+{
+  "source": {
+    "type": "csv",
+    "path": "data/raw/dirty_cafe_sales.csv"
+  },
+  "output_dir": "data/cleaned",
+  "table_name": "cafe_sales",
+  "llm_enabled": true,
+  "max_repair_rounds": 1,
+  "cleaning": {
+    "trim_strings": true,
+    "normalize_column_names": true,
+    "drop_exact_duplicates": true,
+    "parse_dates": [],
+    "numeric_columns": [],
+    "category_mappings": {},
+    "missing_values": "preserve"
+  }
+}

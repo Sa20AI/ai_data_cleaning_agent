@@ -9,3 +9,4 @@ langchain-openai>=0.2
 pydantic>=2.8
 python-dotenv>=1.0
 pyarrow>=17
+streamlit>=1.40

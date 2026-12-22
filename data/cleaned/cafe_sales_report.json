@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-12-22T17:46:52.573030+00:00",
+  "created_at_utc": "2026-12-22T17:52:44.703287+00:00",
   "input_rows": 10000,
   "input_columns": 8,
   "duplicate_rows_detected": 0,
@@ -1845,5 +1845,11 @@
     ]
   },
   "repair_rounds": 0,
-  "status": "passed"
+  "status": "passed",
+  "human_approval": {
+    "approved": true,
+    "status": "approved"
+  },
+  "candidate_file": "data\\cleaned\\cafe_sales_pending_review.csv",
+  "review_queue_file": "data\\cleaned\\cafe_sales_review_queue.csv"
 }

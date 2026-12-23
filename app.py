@@ -33,12 +33,11 @@ from src.column_quality_agent import (
     get_columns_needing_attention
 )
 
-from src.root_cause_agent import (
-    root_cause_report
-)
-
+from src.root_cause_agent import root_cause_report
 from src.approval import create_review_queue
 from src.recommendation_agent import generate_recommendations
+
+from src.monitoring import LOG_FILE
 
 
 # =====================================================
@@ -73,7 +72,6 @@ defaults = {
 }
 
 for key, value in defaults.items():
-
     if key not in st.session_state:
         st.session_state[key] = value
 
@@ -87,7 +85,6 @@ def paginate_dataframe(
     page,
     page_size=ITEMS_PER_PAGE
 ):
-
     total = len(dataframe)
 
     total_pages = max(
@@ -113,6 +110,9 @@ def paginate_dataframe(
 def status_count(dataframe, status):
 
     if dataframe is None or dataframe.empty:
+        return 0
+
+    if "decision" not in dataframe.columns:
         return 0
 
     return int(
@@ -142,7 +142,6 @@ def load_config():
     config_path = Path("config.json")
 
     if not config_path.exists():
-
         raise FileNotFoundError(
             "config.json was not found in the project folder."
         )
@@ -151,16 +150,97 @@ def load_config():
         "r",
         encoding="utf-8"
     ) as file:
-
         config = json.load(file)
 
     if not isinstance(config, dict):
-
         raise ValueError(
             "config.json must contain a JSON object."
         )
 
     return config
+
+
+# =====================================================
+# MONITORING DASHBOARD HELPER FUNCTIONS
+# =====================================================
+
+def load_monitoring_logs():
+
+    columns = [
+        "Timestamp",
+        "Level",
+        "Logger",
+        "Message"
+    ]
+
+    if not LOG_FILE.exists():
+        return pd.DataFrame(columns=columns)
+
+    records = []
+
+    try:
+
+        with LOG_FILE.open(
+            "r",
+            encoding="utf-8"
+        ) as file:
+
+            for line in file:
+
+                parts = line.strip().split(
+                    " | ",
+                    3
+                )
+
+                if len(parts) == 4:
+
+                    records.append({
+                        "Timestamp": parts[0],
+                        "Level": parts[1],
+                        "Logger": parts[2],
+                        "Message": parts[3]
+                    })
+
+    except Exception as error:
+
+        st.error(
+            f"Unable to read monitoring log: {error}"
+        )
+
+        return pd.DataFrame(columns=columns)
+
+    return pd.DataFrame(
+        records,
+        columns=columns
+    )
+
+
+def classify_log(message):
+
+    message = str(message).upper()
+
+    if "PIPELINE STARTED" in message:
+        return "Pipeline Started"
+
+    if "PIPELINE COMPLETED" in message:
+        return "Pipeline Completed"
+
+    if "PIPELINE FAILED" in message:
+        return "Pipeline Failed"
+
+    if "AGENT STARTED" in message:
+        return "Agent Started"
+
+    if "AGENT COMPLETED" in message:
+        return "Agent Completed"
+
+    if "AGENT FAILED" in message:
+        return "Agent Failed"
+
+    if "DATASET AUDIT" in message:
+        return "Dataset Audit"
+
+    return "Other"
 
 
 # =====================================================
@@ -207,6 +287,7 @@ st.sidebar.markdown(
     - [Human Approval](#8-record-level-human-approval)
     - [AI Recommendations](#9-ai-correction-recommendations)
     - [Publication](#10-final-dataset-publication)
+    - [Monitoring Dashboard](#12-monitoring-dashboard)
     """
 )
 
@@ -227,6 +308,7 @@ st.sidebar.info(
     - Issue prioritization
     - Column-level quality analysis
     - Quality comparison
+    - Pipeline monitoring
     """
 )
 
@@ -868,11 +950,9 @@ if uploaded_file is not None:
             with st.expander("View Validation Details"):
 
                 for error in validation.get("errors", []):
-
                     st.error(error)
 
                 for warning in validation.get("warnings", []):
-
                     st.warning(warning)
 
                 for issue in validation.get("business_issues", []):
@@ -1159,7 +1239,6 @@ if uploaded_file is not None:
                         )
 
                         if current_page != st.session_state["review_page"]:
-
                             st.session_state["review_page"] = current_page
 
                         st.caption(
@@ -1494,15 +1573,12 @@ if uploaded_file is not None:
                             )
 
                             if confidence >= 0.75:
-
                                 confidence_label = "High confidence"
 
                             elif confidence >= 0.40:
-
                                 confidence_label = "Medium confidence"
 
                             else:
-
                                 confidence_label = "Low confidence"
 
                             with st.expander(
@@ -1774,3 +1850,296 @@ else:
         13. Download the cleaned dataset.
         """
     )
+
+
+# =====================================================
+# 12. MONITORING DASHBOARD
+# =====================================================
+
+st.divider()
+
+st.header("12. Monitoring Dashboard")
+
+st.caption(
+    "Monitor pipeline execution, agent activity, "
+    "warnings, failures and dataset audit events."
+)
+
+# Read the monitoring log.
+log_df = load_monitoring_logs()
+
+if log_df.empty:
+
+    st.info(
+        "No monitoring logs are available yet. "
+        "Run the AI cleaning pipeline to generate logs."
+    )
+
+else:
+
+    # Classify each log entry.
+    log_df["Event"] = log_df["Message"].apply(
+        classify_log
+    )
+
+    # -------------------------------------------------
+    # MONITORING SUMMARY
+    # -------------------------------------------------
+
+    st.subheader("Monitoring Overview")
+
+    total_logs = len(log_df)
+
+    successful_agents = int(
+        log_df["Event"].eq("Agent Completed").sum()
+    )
+
+    failed_agents = int(
+        log_df["Event"].eq("Agent Failed").sum()
+    )
+
+    pipeline_runs = int(
+        log_df["Event"].isin([
+            "Pipeline Completed",
+            "Pipeline Failed"
+        ]).sum()
+    )
+
+    m1, m2, m3, m4 = st.columns(4)
+
+    m1.metric(
+        "Total Log Events",
+        total_logs
+    )
+
+    m2.metric(
+        "Completed Agents",
+        successful_agents
+    )
+
+    m3.metric(
+        "Failed Agents",
+        failed_agents
+    )
+
+    m4.metric(
+        "Pipeline Runs",
+        pipeline_runs
+    )
+
+    st.divider()
+
+    # -------------------------------------------------
+    # AGENT EXECUTION ACTIVITY
+    # -------------------------------------------------
+
+    st.subheader("Agent Execution Activity")
+
+    agent_logs = log_df[
+        log_df["Event"].isin([
+            "Agent Started",
+            "Agent Completed",
+            "Agent Failed"
+        ])
+    ].copy()
+
+    if agent_logs.empty:
+
+        st.info(
+            "No agent execution events found."
+        )
+
+    else:
+
+        st.dataframe(
+            agent_logs[
+                [
+                    "Timestamp",
+                    "Event",
+                    "Message"
+                ]
+            ].iloc[::-1],
+            use_container_width=True,
+            hide_index=True
+        )
+
+    st.divider()
+
+    # -------------------------------------------------
+    # PIPELINE EXECUTION HISTORY
+    # -------------------------------------------------
+
+    st.subheader("Pipeline Execution History")
+
+    pipeline_logs = log_df[
+        log_df["Event"].isin([
+            "Pipeline Started",
+            "Pipeline Completed",
+            "Pipeline Failed"
+        ])
+    ].copy()
+
+    if pipeline_logs.empty:
+
+        st.info(
+            "No pipeline execution history found."
+        )
+
+    else:
+
+        st.dataframe(
+            pipeline_logs[
+                [
+                    "Timestamp",
+                    "Level",
+                    "Event",
+                    "Message"
+                ]
+            ].iloc[::-1],
+            use_container_width=True,
+            hide_index=True
+        )
+
+    st.divider()
+
+    # -------------------------------------------------
+    # WARNINGS AND ERRORS
+    # -------------------------------------------------
+
+    st.subheader("Warnings and Errors")
+
+    problem_logs = log_df[
+        log_df["Level"].isin([
+            "WARNING",
+            "ERROR",
+            "CRITICAL"
+        ])
+    ].copy()
+
+    if problem_logs.empty:
+
+        st.success(
+            "No warnings or errors were recorded."
+        )
+
+    else:
+
+        st.dataframe(
+            problem_logs.iloc[::-1],
+            use_container_width=True,
+            hide_index=True
+        )
+
+    st.divider()
+
+    # -------------------------------------------------
+    # DATASET AUDIT HISTORY
+    # -------------------------------------------------
+
+    st.subheader("Dataset Audit History")
+
+    audit_logs = log_df[
+        log_df["Event"].eq("Dataset Audit")
+    ].copy()
+
+    if audit_logs.empty:
+
+        st.info(
+            "No dataset audit events found."
+        )
+
+    else:
+
+        st.dataframe(
+            audit_logs[
+                [
+                    "Timestamp",
+                    "Message"
+                ]
+            ].iloc[::-1],
+            use_container_width=True,
+            hide_index=True
+        )
+
+    st.divider()
+
+       # -------------------------------------------------
+    # COMPLETE MONITORING LOG
+    # -------------------------------------------------
+
+    st.subheader("Recent Monitoring Log")
+
+    selected_level = st.selectbox(
+        "Filter by log level",
+        [
+            "All",
+            "INFO",
+            "WARNING",
+            "ERROR",
+            "CRITICAL"
+        ],
+        key="monitoring_log_level"
+    )
+
+    log_limit = st.selectbox(
+        "Number of recent entries to display",
+        [10, 20, 50, 100, "All"],
+        index=1,
+        key="monitoring_log_limit"
+    )
+
+    if selected_level != "All":
+
+        filtered_logs = log_df[
+            log_df["Level"] == selected_level
+        ].copy()
+
+    else:
+
+        filtered_logs = log_df.copy()
+
+    # Show only the latest selected number of entries.
+    if log_limit != "All":
+        display_logs = filtered_logs.tail(log_limit)
+    else:
+        display_logs = filtered_logs
+
+    # Display newest entries first.
+    st.dataframe(
+        display_logs.iloc[::-1],
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.caption(
+        f"Showing {len(display_logs)} of "
+        f"{len(filtered_logs)} matching log entries."
+    )
+
+    # -------------------------------------------------
+    # DOWNLOAD MONITORING LOGS
+    # -------------------------------------------------
+
+    st.download_button(
+        "⬇ Download Monitoring Logs",
+
+        data=log_df.to_csv(
+            index=False
+        ).encode("utf-8"),
+
+        file_name="monitoring_logs.csv",
+
+        mime="text/csv"
+    )
+
+    st.divider()
+
+    # -------------------------------------------------
+    # REFRESH DASHBOARD
+    # -------------------------------------------------
+
+    if st.button(
+        "🔄 Refresh Monitoring Dashboard"
+    ):
+
+        st.rerun()

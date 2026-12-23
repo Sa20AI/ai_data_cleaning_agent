@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import os
+import time
+
 from typing import Any, TypedDict
 
 import pandas as pd
@@ -16,6 +18,14 @@ from .validation import validate_dataframe
 from .reporting import build_report
 from .anomaly_detection import detect_anomalies
 from .root_cause_agent import analyze_root_causes
+
+from .monitoring import (
+    monitor_execution,
+    log_pipeline_start,
+    log_pipeline_success,
+    log_pipeline_failure,
+    log_dataset_audit,
+)
 
 
 # =====================================================
@@ -197,13 +207,15 @@ def _make_plan(profile, config):
 
 def profile_node(state):
 
-    profile = profile_dataframe(
-        state["df"]
-    )
+    with monitor_execution("Profiling Agent"):
 
-    return {
-        "profile": profile
-    }
+        profile = profile_dataframe(
+            state["df"]
+        )
+
+        return {
+            "profile": profile
+        }
 
 
 # =====================================================
@@ -212,14 +224,16 @@ def profile_node(state):
 
 def planning_node(state):
 
-    plan = _make_plan(
-        state["profile"],
-        state["config"],
-    )
+    with monitor_execution("Planning Agent"):
 
-    return {
-        "plan": plan.model_dump()
-    }
+        plan = _make_plan(
+            state["profile"],
+            state["config"],
+        )
+
+        return {
+            "plan": plan.model_dump()
+        }
 
 
 # =====================================================
@@ -228,27 +242,39 @@ def planning_node(state):
 
 def cleaning_node(state):
 
-    plan = dict(
-        state.get("plan", {})
-    )
+    with monitor_execution("Cleaning Agent"):
 
-    # Explicit cleaning configuration takes precedence.
-    plan.update(
-        state["config"].get(
-            "cleaning", {}
+        original_df = state["df"]
+
+        plan = dict(
+            state.get("plan", {})
         )
-    )
 
-    cleaned_df, audit = clean_dataframe(
-        state["df"],
-        plan,
-    )
+        # Explicit cleaning configuration takes precedence.
+        plan.update(
+            state["config"].get(
+                "cleaning", {}
+            )
+        )
 
-    return {
-        "cleaned_df": cleaned_df,
-        "cleaning_audit": audit,
-        "plan": plan,
-    }
+        cleaned_df, audit = clean_dataframe(
+            original_df,
+            plan,
+        )
+
+        log_dataset_audit(
+            operation="Data cleaning",
+            rows_before=len(original_df),
+            rows_after=len(cleaned_df),
+            columns_before=len(original_df.columns),
+            columns_after=len(cleaned_df.columns)
+        )
+
+        return {
+            "cleaned_df": cleaned_df,
+            "cleaning_audit": audit,
+            "plan": plan,
+        }
 
 
 # =====================================================
@@ -257,15 +283,17 @@ def cleaning_node(state):
 
 def validation_node(state):
 
-    validation = validate_dataframe(
-        state["df"],
-        state["cleaned_df"],
-        state["plan"],
-    )
+    with monitor_execution("Validation Agent"):
 
-    return {
-        "validation": validation
-    }
+        validation = validate_dataframe(
+            state["df"],
+            state["cleaned_df"],
+            state["plan"],
+        )
+
+        return {
+            "validation": validation
+        }
 
 
 # =====================================================
@@ -274,13 +302,15 @@ def validation_node(state):
 
 def anomaly_node(state):
 
-    anomalies = detect_anomalies(
-        state["cleaned_df"]
-    )
+    with monitor_execution("Anomaly Detection Agent"):
 
-    return {
-        "anomalies": anomalies
-    }
+        anomalies = detect_anomalies(
+            state["cleaned_df"]
+        )
+
+        return {
+            "anomalies": anomalies
+        }
 
 
 # =====================================================
@@ -289,22 +319,24 @@ def anomaly_node(state):
 
 def root_cause_node(state):
 
-    cleaned_df = state.get(
-        "cleaned_df"
-    )
+    with monitor_execution("Root Cause Analysis Agent"):
 
-    anomaly_result = state.get(
-        "anomalies", {}
-    )
+        cleaned_df = state.get(
+            "cleaned_df"
+        )
 
-    root_cause_result = analyze_root_causes(
-        cleaned_df,
-        anomaly_result
-    )
+        anomaly_result = state.get(
+            "anomalies", {}
+        )
 
-    return {
-        "root_cause_result": root_cause_result
-    }
+        root_cause_result = analyze_root_causes(
+            cleaned_df,
+            anomaly_result
+        )
+
+        return {
+            "root_cause_result": root_cause_result
+        }
 
 
 # =====================================================
@@ -313,47 +345,49 @@ def root_cause_node(state):
 
 def supervisor_node(state):
 
-    validation = state.get(
-        "validation", {}
-    )
+    with monitor_execution("Supervisor Agent"):
 
-    if validation.get("passed", False):
-
-        return {
-            "status": "passed"
-        }
-
-    rounds = state.get(
-        "repair_round", 0
-    )
-
-    if rounds < state["config"].get(
-        "max_repair_rounds", 1
-    ):
-
-        safe_plan = dict(
-            state["plan"]
+        validation = state.get(
+            "validation", {}
         )
 
-        safe_plan.update({
-            "category_mappings": {},
-            "numeric_columns": [],
-            "date_columns": [],
-            "parse_dates": [],
-            "numeric_ranges": {},
-            "missing_strategies": {},
-            "default_missing_strategy": "preserve",
-        })
+        if validation.get("passed", False):
+
+            return {
+                "status": "passed"
+            }
+
+        rounds = state.get(
+            "repair_round", 0
+        )
+
+        if rounds < state["config"].get(
+            "max_repair_rounds", 1
+        ):
+
+            safe_plan = dict(
+                state["plan"]
+            )
+
+            safe_plan.update({
+                "category_mappings": {},
+                "numeric_columns": [],
+                "date_columns": [],
+                "parse_dates": [],
+                "numeric_ranges": {},
+                "missing_strategies": {},
+                "default_missing_strategy": "preserve",
+            })
+
+            return {
+                "plan": safe_plan,
+                "repair_round": rounds + 1,
+                "status": "retry",
+            }
 
         return {
-            "plan": safe_plan,
-            "repair_round": rounds + 1,
-            "status": "retry",
+            "status": "needs_review"
         }
-
-    return {
-        "status": "needs_review"
-    }
 
 
 # =====================================================
@@ -362,24 +396,26 @@ def supervisor_node(state):
 
 def report_node(state):
 
-    report = build_report(
-        state["profile"],
-        state["plan"],
-        state["validation"],
-        state.get("repair_round", 0),
-        state.get("anomalies", {}),
-        state.get("cleaning_audit", {}),
-    )
+    with monitor_execution("Reporting Agent"):
 
-    # Include root cause findings in the final report.
-    report["root_cause_analysis"] = state.get(
-        "root_cause_result",
-        {}
-    )
+        report = build_report(
+            state["profile"],
+            state["plan"],
+            state["validation"],
+            state.get("repair_round", 0),
+            state.get("anomalies", {}),
+            state.get("cleaning_audit", {}),
+        )
 
-    return {
-        "report": report
-    }
+        # Include root cause findings in final report.
+        report["root_cause_analysis"] = state.get(
+            "root_cause_result",
+            {}
+        )
+
+        return {
+            "report": report
+        }
 
 
 # =====================================================
@@ -405,7 +441,6 @@ def build_graph():
         AgentState
     )
 
-    # Register workflow nodes.
     graph.add_node(
         "profile",
         profile_node
@@ -446,12 +481,10 @@ def build_graph():
         report_node
     )
 
-    # Entry point.
     graph.set_entry_point(
         "profile"
     )
 
-    # Main workflow connections.
     graph.add_edge(
         "profile",
         "plan"
@@ -482,7 +515,6 @@ def build_graph():
         "supervisor"
     )
 
-    # Supervisor conditional routing.
     graph.add_conditional_edges(
         "supervisor",
         route,
@@ -501,17 +533,75 @@ def build_graph():
 
 
 # =====================================================
-# 13. RUN PIPELINE
+# 13. RUN PIPELINE WITH MONITORING
 # =====================================================
 
 def run_pipeline(df, config):
 
-    graph = build_graph()
+    start_time = time.perf_counter()
 
-    result = graph.invoke({
-        "df": df,
-        "config": config,
-        "repair_round": 0,
-    })
+    dataset_name = config.get(
+        "source", {}
+    ).get(
+        "path",
+        "Uploaded dataset"
+    )
 
-    return result
+    log_pipeline_start(dataset_name)
+
+    try:
+
+        if df is None:
+            raise ValueError(
+                "Input dataset cannot be None."
+            )
+
+        if not isinstance(df, pd.DataFrame):
+            raise TypeError(
+                "Input must be a pandas DataFrame."
+            )
+
+        if df.empty:
+            raise ValueError(
+                "Input dataset cannot be empty."
+            )
+
+        if not isinstance(config, dict):
+            raise TypeError(
+                "Configuration must be a dictionary."
+            )
+
+        graph = build_graph()
+
+        result = graph.invoke({
+            "df": df,
+            "config": config,
+            "repair_round": 0,
+        })
+
+        execution_time = (
+            time.perf_counter() - start_time
+        )
+
+        log_pipeline_success(
+            execution_time,
+            (
+                f"Status: {result.get('status', 'Unknown')} | "
+                f"Rows processed: {len(df)}"
+            )
+        )
+
+        return result
+
+    except Exception as error:
+
+        execution_time = (
+            time.perf_counter() - start_time
+        )
+
+        log_pipeline_failure(
+            execution_time,
+            error
+        )
+
+        raise

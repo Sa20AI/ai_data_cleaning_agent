@@ -1,117 +1,278 @@
-from __future__ import annotations
 
-from langgraph import graph
-from .anomaly_detection import detect_anomalies
+from __future__ import annotations
 
 import json
 import os
 from typing import Any, TypedDict
 
 import pandas as pd
+
 from langgraph.graph import StateGraph, END
 from pydantic import BaseModel, Field
 
-from .cleaning import apply_cleaning_plan
+from .cleaning import clean_dataframe
 from .profiling import profile_dataframe
 from .validation import validate_dataframe
 from .reporting import build_report
+from .anomaly_detection import detect_anomalies
+from .root_cause_agent import analyze_root_causes
 
+
+# =====================================================
+# CLEANING PLAN
+# =====================================================
 
 class CleaningPlan(BaseModel):
-    summary: str = Field(description="Short explanation of the proposed cleaning.")
+
+    summary: str = "Conservative cleaning plan"
+
     trim_strings: bool = True
+
     normalize_column_names: bool = True
+
     drop_exact_duplicates: bool = True
+
     parse_dates: list[str] = Field(default_factory=list)
+
     numeric_columns: list[str] = Field(default_factory=list)
-    category_mappings: dict[str, dict[str, str]] = Field(default_factory=dict)
+
+    category_mappings: dict[str, dict[str, str]] = Field(
+        default_factory=dict
+    )
+
     preserve_missing_values: bool = True
+
     warnings: list[str] = Field(default_factory=list)
 
 
+# =====================================================
+# LANGGRAPH STATE
+# =====================================================
+
 class AgentState(TypedDict, total=False):
+
     df: pd.DataFrame
+
     config: dict[str, Any]
+
     profile: dict[str, Any]
+
     plan: dict[str, Any]
+
     cleaned_df: pd.DataFrame
+
+    cleaning_audit: dict[str, Any]
+
     validation: dict[str, Any]
-    anomalies: dict
+
+    anomalies: dict[str, Any]
+
+    root_cause_result: dict[str, Any]
+
     report: dict[str, Any]
+
     repair_round: int
+
     status: str
+
     error: str
-    
 
 
-def _heuristic_plan(profile: dict, config: dict) -> CleaningPlan:
-    opts = config.get("cleaning", {})
+# =====================================================
+# 1. HEURISTIC CLEANING PLAN
+# =====================================================
+
+def _heuristic_plan(profile, config):
+
+    options = config.get("cleaning", {})
+
     return CleaningPlan(
-        summary="Conservative rule-based plan; no LLM plan was used.",
-        trim_strings=opts.get("trim_strings", True),
-        normalize_column_names=opts.get("normalize_column_names", True),
-        drop_exact_duplicates=opts.get("drop_exact_duplicates", True),
-        parse_dates=opts.get("date_columns", []),
-        numeric_columns=opts.get("numeric_columns", []),
-        category_mappings=opts.get("category_mappings", {}),
-        preserve_missing_values=opts.get("missing_values", "preserve") == "preserve",
-        warnings=["Review inferred types and any configured category mappings."]
+        summary="Configured conservative cleaning",
+
+        trim_strings=options.get(
+            "trim_strings", True
+        ),
+
+        normalize_column_names=options.get(
+            "normalize_column_names", True
+        ),
+
+        drop_exact_duplicates=options.get(
+            "drop_exact_duplicates", True
+        ),
+
+        parse_dates=options.get(
+            "date_columns",
+            options.get("parse_dates", [])
+        ),
+
+        numeric_columns=options.get(
+            "numeric_columns", []
+        ),
+
+        category_mappings=options.get(
+            "category_mappings", {}
+        ),
+
+        preserve_missing_values=(
+            options.get(
+                "default_missing_strategy",
+                "preserve"
+            ) == "preserve"
+        ),
+
+        warnings=[
+            "Review conversions and missing-value strategies."
+        ],
     )
 
 
-def _make_plan(profile: dict, config: dict) -> CleaningPlan:
-    if not config.get("llm_enabled", True) or not os.getenv("OPENAI_API_KEY"):
-        return _heuristic_plan(profile, config)
+# =====================================================
+# 2. AI CLEANING PLAN
+# =====================================================
+
+def _make_plan(profile, config):
+
+    if (
+        not config.get("llm_enabled", True)
+        or not os.getenv("OPENAI_API_KEY")
+    ):
+
+        return _heuristic_plan(
+            profile,
+            config
+        )
 
     try:
+
         from langchain_openai import ChatOpenAI
-        model_name = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
-        llm = ChatOpenAI(model=model_name, temperature=0)
-        structured = llm.with_structured_output(CleaningPlan)
-        prompt = (
-            "You are a cautious data quality planner. Propose only reversible, "
-            "low-risk cleaning actions. Never invent missing values, infer identity, "
-            "or recommend dropping rows except exact duplicates. Only refer to "
-            "columns present in the profile. Do not create category mappings unless "
-            "the profile provides clear evidence. Keep missing values unchanged.\n\n"
-            f"Dataset profile:\n{json.dumps(profile, default=str)}\n\n"
-            f"User cleaning preferences:\n{json.dumps(config.get('cleaning', {}), default=str)}"
+
+        llm = ChatOpenAI(
+            model=os.getenv(
+                "OPENAI_MODEL",
+                "gpt-4.1-mini"
+            ),
+            temperature=0,
         )
-        plan = structured.invoke(prompt)
-        # Keep the user's explicit controls authoritative.
-        prefs = config.get("cleaning", {})
-        if "date_columns" in prefs:
-            plan.parse_dates = prefs["date_columns"]
-        if "numeric_columns" in prefs:
-            plan.numeric_columns = prefs["numeric_columns"]
-        if "category_mappings" in prefs:
-            plan.category_mappings = prefs["category_mappings"]
-        return plan
+
+        prompt = (
+            "Propose conservative data cleaning. "
+            "Never invent missing values, never generate "
+            "executable code, and only reference profiled "
+            "columns. Keep missing values unchanged unless "
+            "configured otherwise.\n"
+            +
+            json.dumps(
+                {
+                    "profile": profile,
+                    "config": config.get(
+                        "cleaning", {}
+                    ),
+                },
+                default=str,
+            )
+        )
+
+        return llm.with_structured_output(
+            CleaningPlan
+        ).invoke(prompt)
+
     except Exception as exc:
-        fallback = _heuristic_plan(profile, config)
-        fallback.warnings.append(f"LLM planner unavailable; used conservative fallback ({type(exc).__name__}).")
-        return fallback
+
+        plan = _heuristic_plan(
+            profile,
+            config
+        )
+
+        plan.warnings.append(
+            f"LLM planner fallback: {type(exc).__name__}"
+        )
+
+        return plan
 
 
-def profile_node(state: AgentState) -> AgentState:
-    return {"profile": profile_dataframe(state["df"])}
+# =====================================================
+# 3. PROFILING NODE
+# =====================================================
+
+def profile_node(state):
+
+    profile = profile_dataframe(
+        state["df"]
+    )
+
+    return {
+        "profile": profile
+    }
 
 
-def planning_node(state: AgentState) -> AgentState:
-    plan = _make_plan(state["profile"], state["config"])
-    return {"plan": plan.model_dump()}
+# =====================================================
+# 4. PLANNING NODE
+# =====================================================
+
+def planning_node(state):
+
+    plan = _make_plan(
+        state["profile"],
+        state["config"],
+    )
+
+    return {
+        "plan": plan.model_dump()
+    }
 
 
-def cleaning_node(state: AgentState) -> AgentState:
-    cleaned = apply_cleaning_plan(state["df"], state["plan"])
-    return {"cleaned_df": cleaned}
+# =====================================================
+# 5. CLEANING NODE
+# =====================================================
+
+def cleaning_node(state):
+
+    plan = dict(
+        state.get("plan", {})
+    )
+
+    # Explicit cleaning configuration takes precedence.
+    plan.update(
+        state["config"].get(
+            "cleaning", {}
+        )
+    )
+
+    cleaned_df, audit = clean_dataframe(
+        state["df"],
+        plan,
+    )
+
+    return {
+        "cleaned_df": cleaned_df,
+        "cleaning_audit": audit,
+        "plan": plan,
+    }
 
 
-def validation_node(state: AgentState) -> AgentState:
-    result = validate_dataframe(state["df"], state["cleaned_df"], state["plan"])
-    return {"validation": result}
+# =====================================================
+# 6. VALIDATION NODE
+# =====================================================
 
-def anomaly_node(state: AgentState) -> AgentState:
+def validation_node(state):
+
+    validation = validate_dataframe(
+        state["df"],
+        state["cleaned_df"],
+        state["plan"],
+    )
+
+    return {
+        "validation": validation
+    }
+
+
+# =====================================================
+# 7. ANOMALY DETECTION NODE
+# =====================================================
+
+def anomaly_node(state):
 
     anomalies = detect_anomalies(
         state["cleaned_df"]
@@ -122,71 +283,235 @@ def anomaly_node(state: AgentState) -> AgentState:
     }
 
 
-def supervisor_node(state: AgentState) -> AgentState:
-    validation = state["validation"]
-    if validation["passed"]:
-        return {"status": "passed"}
-    rounds = state.get("repair_round", 0)
-    max_rounds = state["config"].get("max_repair_rounds", 1)
-    if rounds < max_rounds:
-        # Current repair is deliberately conservative: retry without AI-proposed
-        # category mappings or type coercions, preserving the original values.
-        safe_plan = dict(state["plan"])
-        safe_plan["category_mappings"] = {}
-        safe_plan["numeric_columns"] = []
-        safe_plan["parse_dates"] = []
-        safe_plan["trim_strings"] = True
-        safe_plan["normalize_column_names"] = True
-        safe_plan["drop_exact_duplicates"] = True
-        return {"plan": safe_plan, "repair_round": rounds + 1, "status": "retry"}
-    return {"status": "needs_review"}
+# =====================================================
+# 8. ROOT CAUSE ANALYSIS NODE
+# =====================================================
+
+def root_cause_node(state):
+
+    cleaned_df = state.get(
+        "cleaned_df"
+    )
+
+    anomaly_result = state.get(
+        "anomalies", {}
+    )
+
+    root_cause_result = analyze_root_causes(
+        cleaned_df,
+        anomaly_result
+    )
+
+    return {
+        "root_cause_result": root_cause_result
+    }
 
 
-def report_node(state: AgentState) -> AgentState:
+# =====================================================
+# 9. SUPERVISOR NODE
+# =====================================================
+
+def supervisor_node(state):
+
+    validation = state.get(
+        "validation", {}
+    )
+
+    if validation.get("passed", False):
+
+        return {
+            "status": "passed"
+        }
+
+    rounds = state.get(
+        "repair_round", 0
+    )
+
+    if rounds < state["config"].get(
+        "max_repair_rounds", 1
+    ):
+
+        safe_plan = dict(
+            state["plan"]
+        )
+
+        safe_plan.update({
+            "category_mappings": {},
+            "numeric_columns": [],
+            "date_columns": [],
+            "parse_dates": [],
+            "numeric_ranges": {},
+            "missing_strategies": {},
+            "default_missing_strategy": "preserve",
+        })
+
+        return {
+            "plan": safe_plan,
+            "repair_round": rounds + 1,
+            "status": "retry",
+        }
+
+    return {
+        "status": "needs_review"
+    }
+
+
+# =====================================================
+# 10. REPORTING NODE
+# =====================================================
+
+def report_node(state):
 
     report = build_report(
         state["profile"],
         state["plan"],
         state["validation"],
         state.get("repair_round", 0),
-        state.get("anomalies", {})
+        state.get("anomalies", {}),
+        state.get("cleaning_audit", {}),
     )
 
-    return {"report": report}
+    # Include root cause findings in the final report.
+    report["root_cause_analysis"] = state.get(
+        "root_cause_result",
+        {}
+    )
+
+    return {
+        "report": report
+    }
 
 
-def _route_after_supervisor(state: AgentState) -> str:
-    return "clean" if state["status"] == "retry" else "report"
+# =====================================================
+# 11. CONDITIONAL ROUTING
+# =====================================================
 
+def route(state):
+
+    if state.get("status") == "retry":
+
+        return "clean"
+
+    return "report"
+
+
+# =====================================================
+# 12. BUILD LANGGRAPH WORKFLOW
+# =====================================================
 
 def build_graph():
-    graph = StateGraph(AgentState)
-    graph.add_node("profile", profile_node)
-    graph.add_node("plan", planning_node)
-    graph.add_node("clean", cleaning_node)
-    graph.add_node("validate", validation_node)
-    graph.add_node("supervisor", supervisor_node)
-    graph.add_node("report", report_node)
-    graph.add_node("anomaly", anomaly_node)
 
-    graph.set_entry_point("profile")
-    graph.add_edge("profile", "plan")
-    graph.add_edge("plan", "clean")
-    graph.add_edge("clean", "validate")
-    graph.add_edge("validate", "anomaly")
-    graph.add_edge("anomaly", "supervisor")
-    graph.add_conditional_edges("supervisor", _route_after_supervisor, {
-        "clean": "clean",
-        "report": "report"
-    })
-    graph.add_edge("report", END)
+    graph = StateGraph(
+        AgentState
+    )
+
+    # Register workflow nodes.
+    graph.add_node(
+        "profile",
+        profile_node
+    )
+
+    graph.add_node(
+        "plan",
+        planning_node
+    )
+
+    graph.add_node(
+        "clean",
+        cleaning_node
+    )
+
+    graph.add_node(
+        "validate",
+        validation_node
+    )
+
+    graph.add_node(
+        "anomaly",
+        anomaly_node
+    )
+
+    graph.add_node(
+        "root_cause",
+        root_cause_node
+    )
+
+    graph.add_node(
+        "supervisor",
+        supervisor_node
+    )
+
+    graph.add_node(
+        "report",
+        report_node
+    )
+
+    # Entry point.
+    graph.set_entry_point(
+        "profile"
+    )
+
+    # Main workflow connections.
+    graph.add_edge(
+        "profile",
+        "plan"
+    )
+
+    graph.add_edge(
+        "plan",
+        "clean"
+    )
+
+    graph.add_edge(
+        "clean",
+        "validate"
+    )
+
+    graph.add_edge(
+        "validate",
+        "anomaly"
+    )
+
+    graph.add_edge(
+        "anomaly",
+        "root_cause"
+    )
+
+    graph.add_edge(
+        "root_cause",
+        "supervisor"
+    )
+
+    # Supervisor conditional routing.
+    graph.add_conditional_edges(
+        "supervisor",
+        route,
+        {
+            "clean": "clean",
+            "report": "report",
+        },
+    )
+
+    graph.add_edge(
+        "report",
+        END
+    )
+
     return graph.compile()
 
 
-def run_pipeline(df: pd.DataFrame, config: dict) -> AgentState:
-    app = build_graph()
-    return app.invoke({
+# =====================================================
+# 13. RUN PIPELINE
+# =====================================================
+
+def run_pipeline(df, config):
+
+    graph = build_graph()
+
+    result = graph.invoke({
         "df": df,
         "config": config,
-        "repair_round": 0
+        "repair_round": 0,
     })
+
+    return result

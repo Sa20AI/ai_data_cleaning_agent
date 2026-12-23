@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-12-22T17:52:44.703287+00:00",
+  "created_at_utc": "2026-12-23T13:04:44.352706+00:00",
   "input_rows": 10000,
   "input_columns": 8,
   "duplicate_rows_detected": 0,
@@ -1830,19 +1830,169 @@
       }
     ]
   },
+  "cleaning_audit": {
+    "steps": [
+      {
+        "action": "normalize_column_names",
+        "before": [
+          "Transaction ID",
+          "Item",
+          "Quantity",
+          "Price Per Unit",
+          "Total Spent",
+          "Payment Method",
+          "Location",
+          "Transaction Date"
+        ],
+        "after": [
+          "transaction_id",
+          "item",
+          "quantity",
+          "price_per_unit",
+          "total_spent",
+          "payment_method",
+          "location",
+          "transaction_date"
+        ]
+      },
+      {
+        "action": "standardize_missing_values",
+        "tokens": [
+          "",
+          "-",
+          "--",
+          "?",
+          "missing",
+          "n/a",
+          "na",
+          "nan",
+          "nil",
+          "none",
+          "null",
+          "unknown"
+        ]
+      },
+      {
+        "action": "drop_duplicates",
+        "removed": 0,
+        "subset": null
+      },
+      {
+        "action": "parse_numeric",
+        "column": "quantity",
+        "new_nulls": 170
+      },
+      {
+        "action": "parse_numeric",
+        "column": "price_per_unit",
+        "new_nulls": 190
+      },
+      {
+        "action": "parse_numeric",
+        "column": "total_spent",
+        "new_nulls": 164
+      },
+      {
+        "action": "missing_preserve",
+        "column": "item",
+        "missing_before": 677,
+        "missing_after": 677
+      },
+      {
+        "action": "missing_preserve",
+        "column": "quantity",
+        "missing_before": 479,
+        "missing_after": 479
+      },
+      {
+        "action": "missing_preserve",
+        "column": "price_per_unit",
+        "missing_before": 533,
+        "missing_after": 533
+      },
+      {
+        "action": "missing_preserve",
+        "column": "total_spent",
+        "missing_before": 502,
+        "missing_after": 502
+      },
+      {
+        "action": "missing_preserve",
+        "column": "payment_method",
+        "missing_before": 2872,
+        "missing_after": 2872
+      },
+      {
+        "action": "missing_preserve",
+        "column": "location",
+        "missing_before": 3603,
+        "missing_after": 3603
+      },
+      {
+        "action": "missing_preserve",
+        "column": "transaction_date",
+        "missing_before": 318,
+        "missing_after": 318
+      },
+      {
+        "action": "summary",
+        "rows_before": 10000,
+        "rows_after": 10000,
+        "columns_before": 8,
+        "columns_after": 8,
+        "missing_cells_after": 8984
+      }
+    ]
+  },
   "plan": {
-    "summary": "Conservative rule-based plan; no LLM plan was used.",
+    "summary": "Configured conservative cleaning",
     "trim_strings": true,
     "normalize_column_names": true,
     "drop_exact_duplicates": true,
     "parse_dates": [],
-    "numeric_columns": [],
+    "numeric_columns": [
+      "quantity",
+      "price_per_unit",
+      "total_spent"
+    ],
     "category_mappings": {},
     "preserve_missing_values": true,
     "warnings": [
-      "Review inferred types and any configured category mappings.",
-      "LLM planner unavailable; used conservative fallback (OpenAIRateLimitError)."
-    ]
+      "Review conversions and missing-value strategies.",
+      "LLM planner fallback: OpenAIRateLimitError"
+    ],
+    "normalize_text": true,
+    "collapse_whitespace": true,
+    "standardize_missing_values": true,
+    "missing_tokens": [
+      "",
+      " ",
+      "NA",
+      "N/A",
+      "NaN",
+      "None",
+      "null",
+      "nil",
+      "missing",
+      "unknown",
+      "-",
+      "--",
+      "?"
+    ],
+    "duplicate_subset": [],
+    "duplicate_keep": "first",
+    "decimal_separator": ".",
+    "thousands_separator": ",",
+    "date_columns": [],
+    "dayfirst": false,
+    "date_format": null,
+    "boolean_mappings": {},
+    "default_missing_strategy": "preserve",
+    "missing_strategies": {},
+    "missing_constant_value": null,
+    "numeric_ranges": {},
+    "drop_all_empty_columns": false,
+    "drop_constant_columns": false
   },
   "repair_rounds": 0,
   "status": "passed",

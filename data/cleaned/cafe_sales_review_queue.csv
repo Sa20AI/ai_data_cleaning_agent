@@ -1,260 +1,260 @@
 row_index,column,value,reason,severity,data_transaction_id,data_item,data_quantity,data_price_per_unit,data_total_spent,data_payment_method,data_location,data_transaction_date
-10,total_spent,25.0,Statistical outlier detected,Medium,TXN_2548360,Salad,5,5.0,25.0,Cash,Takeaway,2023-11-07
-51,total_spent,25.0,Statistical outlier detected,Medium,TXN_6342161,Salad,5,5.0,25.0,ERROR,Takeaway,2023-01-08
-52,total_spent,25.0,Statistical outlier detected,Medium,TXN_8914892,UNKNOWN,5,5.0,25.0,Digital Wallet,,2023-03-15
-96,total_spent,25.0,Statistical outlier detected,Medium,TXN_5220895,Salad,5,5.0,25.0,Cash,In-store,2023-06-10
-100,total_spent,25.0,Statistical outlier detected,Medium,TXN_9517146,,5,5.0,25.0,Cash,Takeaway,2023-10-30
-150,total_spent,25.0,Statistical outlier detected,Medium,TXN_8687151,Salad,5,5.0,25.0,Cash,,2023-06-10
-157,total_spent,25.0,Statistical outlier detected,Medium,TXN_4283157,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-11-25
-177,total_spent,25.0,Statistical outlier detected,Medium,TXN_1896955,Salad,ERROR,5.0,25.0,,In-store,2023-09-23
-214,total_spent,25.0,Statistical outlier detected,Medium,TXN_8693704,Salad,ERROR,5.0,25.0,Cash,In-store,2023-05-04
-330,total_spent,25.0,Statistical outlier detected,Medium,TXN_5523450,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-07-02
-536,total_spent,25.0,Statistical outlier detected,Medium,TXN_2968827,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-09-14
-546,total_spent,25.0,Statistical outlier detected,Medium,TXN_6669417,Salad,5,5.0,25.0,,Takeaway,2023-01-03
-557,total_spent,25.0,Statistical outlier detected,Medium,TXN_1183995,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-03-28
-570,total_spent,25.0,Statistical outlier detected,Medium,TXN_2392263,Salad,5,5.0,25.0,,Takeaway,2023-02-08
-659,total_spent,25.0,Statistical outlier detected,Medium,TXN_6905718,Salad,5,5.0,25.0,Credit Card,In-store,2023-02-20
-693,total_spent,25.0,Statistical outlier detected,Medium,TXN_1773873,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-06-10
-737,total_spent,25.0,Statistical outlier detected,Medium,TXN_8167279,Salad,5,5.0,25.0,,In-store,UNKNOWN
-744,total_spent,25.0,Statistical outlier detected,Medium,TXN_2004851,Salad,5,5.0,25.0,Credit Card,,
-765,total_spent,25.0,Statistical outlier detected,Medium,TXN_5740553,Salad,5,5.0,25.0,,In-store,2023-08-29
-775,total_spent,25.0,Statistical outlier detected,Medium,TXN_2914088,Salad,5,5.0,25.0,Cash,In-store,2023-03-22
+10,total_spent,25.0,Statistical outlier detected,Medium,TXN_2548360,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-11-07
+51,total_spent,25.0,Statistical outlier detected,Medium,TXN_6342161,Salad,5.0,5.0,25.0,ERROR,Takeaway,2023-01-08
+52,total_spent,25.0,Statistical outlier detected,Medium,TXN_8914892,,5.0,5.0,25.0,Digital Wallet,,2023-03-15
+96,total_spent,25.0,Statistical outlier detected,Medium,TXN_5220895,Salad,5.0,5.0,25.0,Cash,In-store,2023-06-10
+100,total_spent,25.0,Statistical outlier detected,Medium,TXN_9517146,,5.0,5.0,25.0,Cash,Takeaway,2023-10-30
+150,total_spent,25.0,Statistical outlier detected,Medium,TXN_8687151,Salad,5.0,5.0,25.0,Cash,,2023-06-10
+157,total_spent,25.0,Statistical outlier detected,Medium,TXN_4283157,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-11-25
+177,total_spent,25.0,Statistical outlier detected,Medium,TXN_1896955,Salad,,5.0,25.0,,In-store,2023-09-23
+214,total_spent,25.0,Statistical outlier detected,Medium,TXN_8693704,Salad,,5.0,25.0,Cash,In-store,2023-05-04
+330,total_spent,25.0,Statistical outlier detected,Medium,TXN_5523450,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-07-02
+536,total_spent,25.0,Statistical outlier detected,Medium,TXN_2968827,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-09-14
+546,total_spent,25.0,Statistical outlier detected,Medium,TXN_6669417,Salad,5.0,5.0,25.0,,Takeaway,2023-01-03
+557,total_spent,25.0,Statistical outlier detected,Medium,TXN_1183995,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-03-28
+570,total_spent,25.0,Statistical outlier detected,Medium,TXN_2392263,Salad,5.0,5.0,25.0,,Takeaway,2023-02-08
+659,total_spent,25.0,Statistical outlier detected,Medium,TXN_6905718,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-02-20
+693,total_spent,25.0,Statistical outlier detected,Medium,TXN_1773873,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-06-10
+737,total_spent,25.0,Statistical outlier detected,Medium,TXN_8167279,Salad,5.0,5.0,25.0,,In-store,
+744,total_spent,25.0,Statistical outlier detected,Medium,TXN_2004851,Salad,5.0,5.0,25.0,Credit Card,,
+765,total_spent,25.0,Statistical outlier detected,Medium,TXN_5740553,Salad,5.0,5.0,25.0,,In-store,2023-08-29
+775,total_spent,25.0,Statistical outlier detected,Medium,TXN_2914088,Salad,5.0,5.0,25.0,Cash,In-store,2023-03-22
 777,total_spent,25.0,Statistical outlier detected,Medium,TXN_7109358,Salad,,5.0,25.0,Digital Wallet,,2023-05-02
-853,total_spent,25.0,Statistical outlier detected,Medium,TXN_4339682,Salad,5,5.0,25.0,,In-store,2023-03-04
-874,total_spent,25.0,Statistical outlier detected,Medium,TXN_9392028,Salad,5,ERROR,25.0,Credit Card,In-store,2023-01-13
-885,total_spent,25.0,Statistical outlier detected,Medium,TXN_8868960,Salad,5,5.0,25.0,,,UNKNOWN
-890,total_spent,25.0,Statistical outlier detected,Medium,TXN_1778707,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-03-26
-914,total_spent,25.0,Statistical outlier detected,Medium,TXN_5163686,Salad,5,5.0,25.0,Credit Card,In-store,2023-05-29
-953,total_spent,25.0,Statistical outlier detected,Medium,TXN_8336656,Salad,5,5.0,25.0,Cash,Takeaway,2023-12-02
-1000,total_spent,25.0,Statistical outlier detected,Medium,TXN_5348445,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-11-15
-1055,total_spent,25.0,Statistical outlier detected,Medium,TXN_1413304,UNKNOWN,5,5.0,25.0,,Takeaway,2023-03-17
-1071,total_spent,25.0,Statistical outlier detected,Medium,TXN_6057379,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-03-18
-1113,total_spent,25.0,Statistical outlier detected,Medium,TXN_3282436,Salad,5,5.0,25.0,Credit Card,In-store,2023-12-14
-1178,total_spent,25.0,Statistical outlier detected,Medium,TXN_6719521,Salad,5,5.0,25.0,Cash,In-store,2023-08-03
-1222,total_spent,25.0,Statistical outlier detected,Medium,TXN_4114503,Salad,5,5.0,25.0,,Takeaway,2023-11-07
-1330,total_spent,25.0,Statistical outlier detected,Medium,TXN_4250492,Salad,5,UNKNOWN,25.0,,Takeaway,2023-09-29
-1342,total_spent,25.0,Statistical outlier detected,Medium,TXN_8789116,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-01-13
-1384,total_spent,25.0,Statistical outlier detected,Medium,TXN_4798534,,5,5.0,25.0,Digital Wallet,Takeaway,2023-07-23
-1431,total_spent,25.0,Statistical outlier detected,Medium,TXN_2773491,Salad,5,5.0,25.0,Cash,,2023-11-14
-1465,total_spent,25.0,Statistical outlier detected,Medium,TXN_4376214,Salad,5,5.0,25.0,,ERROR,2023-04-26
-1479,total_spent,25.0,Statistical outlier detected,Medium,TXN_5191642,Salad,ERROR,5.0,25.0,Cash,ERROR,2023-04-15
-1487,total_spent,25.0,Statistical outlier detected,Medium,TXN_1494502,Salad,5,5.0,25.0,Digital Wallet,ERROR,ERROR
-1492,total_spent,25.0,Statistical outlier detected,Medium,TXN_6451377,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-03-19
-1527,total_spent,25.0,Statistical outlier detected,Medium,TXN_8356338,Salad,5,5.0,25.0,Credit Card,In-store,2023-08-06
-1533,total_spent,25.0,Statistical outlier detected,Medium,TXN_2494194,Salad,5,5.0,25.0,Digital Wallet,,2023-02-11
-1563,total_spent,25.0,Statistical outlier detected,Medium,TXN_1755661,Salad,5,5.0,25.0,,In-store,2023-07-14
-1603,total_spent,25.0,Statistical outlier detected,Medium,TXN_6386662,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-12-04
-1621,total_spent,25.0,Statistical outlier detected,Medium,TXN_7296498,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-05-19
-1622,total_spent,25.0,Statistical outlier detected,Medium,TXN_4706042,Salad,5,5.0,25.0,,In-store,2023-12-01
-1633,total_spent,25.0,Statistical outlier detected,Medium,TXN_9193760,Salad,5,5.0,25.0,ERROR,,2023-01-20
-1660,total_spent,25.0,Statistical outlier detected,Medium,TXN_6363897,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-11-26
-1734,total_spent,25.0,Statistical outlier detected,Medium,TXN_2006923,Salad,5,5.0,25.0,Digital Wallet,,2023-05-31
-1757,total_spent,25.0,Statistical outlier detected,Medium,TXN_9837568,Salad,5,5.0,25.0,Cash,In-store,2023-04-17
-1814,total_spent,25.0,Statistical outlier detected,Medium,TXN_9224501,Salad,5,5.0,25.0,Credit Card,In-store,2023-12-08
-1845,total_spent,25.0,Statistical outlier detected,Medium,TXN_2161341,Salad,5,5.0,25.0,Digital Wallet,ERROR,2023-03-12
-1926,total_spent,25.0,Statistical outlier detected,Medium,TXN_1834831,ERROR,5,5.0,25.0,Digital Wallet,In-store,2023-02-16
-1947,total_spent,25.0,Statistical outlier detected,Medium,TXN_3244935,Salad,5,5.0,25.0,,Takeaway,2023-11-24
-2017,total_spent,25.0,Statistical outlier detected,Medium,TXN_6132959,Salad,5,5.0,25.0,Digital Wallet,,2023-07-01
-2091,total_spent,25.0,Statistical outlier detected,Medium,TXN_4215488,Salad,5,5.0,25.0,,In-store,2023-10-07
-2132,total_spent,25.0,Statistical outlier detected,Medium,TXN_2568101,Salad,5,5.0,25.0,Cash,Takeaway,2023-08-03
-2149,total_spent,25.0,Statistical outlier detected,Medium,TXN_4824773,Salad,5,5.0,25.0,Cash,Takeaway,2023-06-06
-2164,total_spent,25.0,Statistical outlier detected,Medium,TXN_3927733,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-01-20
-2189,total_spent,25.0,Statistical outlier detected,Medium,TXN_5932169,Salad,5,ERROR,25.0,Credit Card,ERROR,2023-11-06
-2198,total_spent,25.0,Statistical outlier detected,Medium,TXN_5406758,ERROR,5,5.0,25.0,,Takeaway,2023-07-06
-2224,total_spent,25.0,Statistical outlier detected,Medium,TXN_2861396,Salad,5,5.0,25.0,Credit Card,UNKNOWN,2023-01-04
-2235,total_spent,25.0,Statistical outlier detected,Medium,TXN_4201578,Salad,5,5.0,25.0,,In-store,2023-01-23
-2250,total_spent,25.0,Statistical outlier detected,Medium,TXN_2202863,Salad,5,5.0,25.0,,,2023-07-28
-2265,total_spent,25.0,Statistical outlier detected,Medium,TXN_7397665,Salad,5,,25.0,Credit Card,Takeaway,2023-11-11
-2283,total_spent,25.0,Statistical outlier detected,Medium,TXN_3680047,Salad,5,5.0,25.0,,,2023-07-16
-2296,total_spent,25.0,Statistical outlier detected,Medium,TXN_4205369,Salad,5,5.0,25.0,,Takeaway,2023-07-16
-2399,total_spent,25.0,Statistical outlier detected,Medium,TXN_3260087,Salad,5,5.0,25.0,,,2023-04-20
-2430,total_spent,25.0,Statistical outlier detected,Medium,TXN_6484542,Salad,5,5.0,25.0,Credit Card,,2023-05-18
-2480,total_spent,25.0,Statistical outlier detected,Medium,TXN_2015313,Salad,5,5.0,25.0,Cash,,2023-10-18
-2502,total_spent,25.0,Statistical outlier detected,Medium,TXN_3520982,Salad,5,5.0,25.0,,,2023-10-26
-2512,total_spent,25.0,Statistical outlier detected,Medium,TXN_1901704,Salad,5,5.0,25.0,Cash,,2023-11-17
-2532,total_spent,25.0,Statistical outlier detected,Medium,TXN_6378158,Salad,5,,25.0,Credit Card,In-store,2023-06-17
-2578,total_spent,25.0,Statistical outlier detected,Medium,TXN_8724474,ERROR,5,5.0,25.0,Cash,,2023-08-04
-2593,total_spent,25.0,Statistical outlier detected,Medium,TXN_3792125,Salad,5,5.0,25.0,Credit Card,In-store,2023-08-25
-2666,total_spent,25.0,Statistical outlier detected,Medium,TXN_1244593,Salad,5,5.0,25.0,,In-store,2023-04-11
-2691,total_spent,25.0,Statistical outlier detected,Medium,TXN_3985920,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-03-29
-2727,total_spent,25.0,Statistical outlier detected,Medium,TXN_7145872,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-04-15
-2739,total_spent,25.0,Statistical outlier detected,Medium,TXN_6688020,Salad,5,5.0,25.0,UNKNOWN,,2023-09-05
-2752,total_spent,25.0,Statistical outlier detected,Medium,TXN_8232653,Salad,5,5.0,25.0,Cash,,2023-04-21
-2949,total_spent,25.0,Statistical outlier detected,Medium,TXN_5544904,Salad,5,5.0,25.0,,,2023-04-19
-2959,total_spent,25.0,Statistical outlier detected,Medium,TXN_5132082,Salad,5,5.0,25.0,ERROR,,2023-10-08
-2986,total_spent,25.0,Statistical outlier detected,Medium,TXN_2975443,Salad,5,5.0,25.0,,Takeaway,2023-12-31
-3040,total_spent,25.0,Statistical outlier detected,Medium,TXN_8284313,Salad,5,5.0,25.0,,,2023-11-20
-3102,total_spent,25.0,Statistical outlier detected,Medium,TXN_3113823,Salad,5,ERROR,25.0,Digital Wallet,In-store,2023-03-01
-3129,total_spent,25.0,Statistical outlier detected,Medium,TXN_5137315,Salad,UNKNOWN,5.0,25.0,Credit Card,In-store,2023-01-05
-3144,total_spent,25.0,Statistical outlier detected,Medium,TXN_8004162,Salad,5,5.0,25.0,ERROR,UNKNOWN,2023-11-04
-3180,total_spent,25.0,Statistical outlier detected,Medium,TXN_3711712,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-08-20
-3183,total_spent,25.0,Statistical outlier detected,Medium,TXN_1268480,Salad,5,5.0,25.0,Cash,In-store,2023-04-18
-3272,total_spent,25.0,Statistical outlier detected,Medium,TXN_7278248,Salad,UNKNOWN,5.0,25.0,Cash,Takeaway,2023-10-23
-3324,total_spent,25.0,Statistical outlier detected,Medium,TXN_2500345,Salad,5,5.0,25.0,,In-store,2023-04-16
-3414,total_spent,25.0,Statistical outlier detected,Medium,TXN_1872692,Salad,5,5.0,25.0,Cash,In-store,2023-08-09
-3416,total_spent,25.0,Statistical outlier detected,Medium,TXN_6549132,Salad,5,,25.0,,,2023-12-05
-3517,total_spent,25.0,Statistical outlier detected,Medium,TXN_2989533,Salad,5,5.0,25.0,,Takeaway,2023-01-30
-3566,total_spent,25.0,Statistical outlier detected,Medium,TXN_4726531,Salad,5,5.0,25.0,Cash,Takeaway,2023-09-09
-3573,total_spent,25.0,Statistical outlier detected,Medium,TXN_3389521,Salad,5,ERROR,25.0,Digital Wallet,,2023-02-10
-3574,total_spent,25.0,Statistical outlier detected,Medium,TXN_8916290,Salad,5,5.0,25.0,Digital Wallet,,2023-07-08
-3581,total_spent,25.0,Statistical outlier detected,Medium,TXN_1367003,Salad,5,5.0,25.0,Cash,In-store,2023-11-10
-3607,total_spent,25.0,Statistical outlier detected,Medium,TXN_6324818,Salad,5,5.0,25.0,,,2023-06-26
-3634,total_spent,25.0,Statistical outlier detected,Medium,TXN_5677927,UNKNOWN,5,5.0,25.0,Digital Wallet,,2023-12-20
-3686,total_spent,25.0,Statistical outlier detected,Medium,TXN_4848431,Salad,5,5.0,25.0,Credit Card,,2023-01-09
-3702,total_spent,25.0,Statistical outlier detected,Medium,TXN_3422759,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-02-19
-3722,total_spent,25.0,Statistical outlier detected,Medium,TXN_4296204,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-11-28
-3727,total_spent,25.0,Statistical outlier detected,Medium,TXN_4612269,Salad,5,,25.0,,ERROR,2023-01-09
-3731,total_spent,25.0,Statistical outlier detected,Medium,TXN_7551023,Salad,5,5.0,25.0,Cash,,2023-10-06
-3742,total_spent,25.0,Statistical outlier detected,Medium,TXN_4294955,Salad,5,5.0,25.0,UNKNOWN,UNKNOWN,2023-10-19
-3745,total_spent,25.0,Statistical outlier detected,Medium,TXN_9681369,Salad,5,5.0,25.0,,,2023-10-23
-3779,total_spent,25.0,Statistical outlier detected,Medium,TXN_7376255,UNKNOWN,UNKNOWN,UNKNOWN,25.0,,In-store,2023-05-27
-3788,total_spent,25.0,Statistical outlier detected,Medium,TXN_6652858,Salad,5,5.0,25.0,Credit Card,In-store,2023-09-13
-3823,total_spent,25.0,Statistical outlier detected,Medium,TXN_5827969,Salad,5,5.0,25.0,Digital Wallet,,2023-07-03
-4014,total_spent,25.0,Statistical outlier detected,Medium,TXN_2769769,ERROR,5,5.0,25.0,Credit Card,In-store,2023-04-01
-4024,total_spent,25.0,Statistical outlier detected,Medium,TXN_6501361,Salad,5,5.0,25.0,Cash,In-store,2023-01-17
-4053,total_spent,25.0,Statistical outlier detected,Medium,TXN_5812394,Salad,5,5.0,25.0,Cash,,2023-10-17
-4095,total_spent,25.0,Statistical outlier detected,Medium,TXN_4469769,Salad,5,5.0,25.0,,UNKNOWN,2023-08-15
-4109,total_spent,25.0,Statistical outlier detected,Medium,TXN_4095768,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-06-18
-4269,total_spent,25.0,Statistical outlier detected,Medium,TXN_6017458,,5,5.0,25.0,Credit Card,,2023-04-23
-4314,total_spent,25.0,Statistical outlier detected,Medium,TXN_1720238,Salad,5,5.0,25.0,ERROR,Takeaway,2023-05-08
-4315,total_spent,25.0,Statistical outlier detected,Medium,TXN_8520687,Salad,5,5.0,25.0,,Takeaway,2023-04-21
-4326,total_spent,25.0,Statistical outlier detected,Medium,TXN_4381404,Salad,ERROR,5.0,25.0,,,2023-08-15
-4354,total_spent,25.0,Statistical outlier detected,Medium,TXN_7738013,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-11-28
-4392,total_spent,25.0,Statistical outlier detected,Medium,TXN_8167275,Salad,5,5.0,25.0,,,UNKNOWN
-4458,total_spent,25.0,Statistical outlier detected,Medium,TXN_4705417,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-12-14
-4561,total_spent,25.0,Statistical outlier detected,Medium,TXN_7442492,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-07-23
-4630,total_spent,25.0,Statistical outlier detected,Medium,TXN_6536418,Salad,5,5.0,25.0,Credit Card,In-store,2023-02-11
-4639,total_spent,25.0,Statistical outlier detected,Medium,TXN_6369590,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-10-26
-4896,total_spent,25.0,Statistical outlier detected,Medium,TXN_3562332,Salad,5,5.0,25.0,,,2023-06-20
-4902,total_spent,25.0,Statistical outlier detected,Medium,TXN_6397944,Salad,5,5.0,25.0,,UNKNOWN,2023-10-31
-4912,total_spent,25.0,Statistical outlier detected,Medium,TXN_1950777,Salad,5,5.0,25.0,Cash,Takeaway,2023-08-26
-4955,total_spent,25.0,Statistical outlier detected,Medium,TXN_6994354,Salad,5,5.0,25.0,,Takeaway,2023-07-03
-4978,total_spent,25.0,Statistical outlier detected,Medium,TXN_3301517,Salad,UNKNOWN,5.0,25.0,Credit Card,In-store,2023-04-13
-4990,total_spent,25.0,Statistical outlier detected,Medium,TXN_8606912,Salad,5,ERROR,25.0,Digital Wallet,,2023-03-10
-5053,total_spent,25.0,Statistical outlier detected,Medium,TXN_5295223,ERROR,5,5.0,25.0,Cash,In-store,2023-03-23
-5054,total_spent,25.0,Statistical outlier detected,Medium,TXN_8578861,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-05-16
-5057,total_spent,25.0,Statistical outlier detected,Medium,TXN_4807037,Salad,5,5.0,25.0,Cash,In-store,2023-12-08
-5072,total_spent,25.0,Statistical outlier detected,Medium,TXN_8374101,Salad,5,5.0,25.0,Credit Card,,2023-08-16
-5153,total_spent,25.0,Statistical outlier detected,Medium,TXN_8872160,Salad,5,5.0,25.0,Digital Wallet,,UNKNOWN
-5175,total_spent,25.0,Statistical outlier detected,Medium,TXN_4417257,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-05-06
-5238,total_spent,25.0,Statistical outlier detected,Medium,TXN_1345440,Salad,5,5.0,25.0,Cash,,2023-06-20
-5263,total_spent,25.0,Statistical outlier detected,Medium,TXN_5430694,Salad,UNKNOWN,5.0,25.0,,,2023-08-24
-5284,total_spent,25.0,Statistical outlier detected,Medium,TXN_5832968,Salad,5,5.0,25.0,ERROR,Takeaway,2023-06-05
-5287,total_spent,25.0,Statistical outlier detected,Medium,TXN_3842881,Salad,5,5.0,25.0,,UNKNOWN,2023-01-25
-5347,total_spent,25.0,Statistical outlier detected,Medium,TXN_1633337,Salad,5,5.0,25.0,Credit Card,,2023-06-29
-5409,total_spent,25.0,Statistical outlier detected,Medium,TXN_2519044,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-05-20
-5417,total_spent,25.0,Statistical outlier detected,Medium,TXN_3586935,Salad,5,5.0,25.0,Cash,,2023-05-21
-5467,total_spent,25.0,Statistical outlier detected,Medium,TXN_5743619,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-11-07
-5505,total_spent,25.0,Statistical outlier detected,Medium,TXN_8807199,Salad,5,5.0,25.0,Credit Card,,2023-05-30
-5549,total_spent,25.0,Statistical outlier detected,Medium,TXN_7137364,Salad,5,5.0,25.0,Cash,UNKNOWN,2023-08-09
-5638,total_spent,25.0,Statistical outlier detected,Medium,TXN_3061498,Salad,5,5.0,25.0,,,2023-11-14
-5644,total_spent,25.0,Statistical outlier detected,Medium,TXN_8223689,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-09-08
-5700,total_spent,25.0,Statistical outlier detected,Medium,TXN_5348750,UNKNOWN,5,5.0,25.0,Credit Card,,2023-07-15
-5710,total_spent,25.0,Statistical outlier detected,Medium,TXN_8159727,Salad,5,ERROR,25.0,Digital Wallet,,2023-04-24
-5757,total_spent,25.0,Statistical outlier detected,Medium,TXN_6456008,Salad,5,5.0,25.0,Credit Card,In-store,2023-03-26
-5792,total_spent,25.0,Statistical outlier detected,Medium,TXN_2355099,Salad,5,5.0,25.0,Cash,Takeaway,2023-03-18
-5819,total_spent,25.0,Statistical outlier detected,Medium,TXN_5891724,Salad,5,5.0,25.0,Credit Card,,2023-12-10
-5831,total_spent,25.0,Statistical outlier detected,Medium,TXN_6875870,Salad,5,5.0,25.0,,,2023-09-07
-5835,total_spent,25.0,Statistical outlier detected,Medium,TXN_6533576,Salad,5,5.0,25.0,Cash,In-store,2023-08-14
-5911,total_spent,25.0,Statistical outlier detected,Medium,TXN_9882485,Salad,5,5.0,25.0,Cash,ERROR,UNKNOWN
-5950,total_spent,25.0,Statistical outlier detected,Medium,TXN_5571904,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-08-05
-5975,total_spent,25.0,Statistical outlier detected,Medium,TXN_4336291,Salad,5,5.0,25.0,Cash,In-store,2023-03-25
-6023,total_spent,25.0,Statistical outlier detected,Medium,TXN_8258400,ERROR,5,5.0,25.0,UNKNOWN,,2023-10-09
-6061,total_spent,25.0,Statistical outlier detected,Medium,TXN_4561296,Salad,5,5.0,25.0,Cash,In-store,2023-11-22
-6080,total_spent,25.0,Statistical outlier detected,Medium,TXN_5738243,Salad,5,ERROR,25.0,Credit Card,Takeaway,2023-08-30
-6106,total_spent,25.0,Statistical outlier detected,Medium,TXN_6504096,Salad,5,5.0,25.0,Cash,,2023-09-10
-6129,total_spent,25.0,Statistical outlier detected,Medium,TXN_4075198,Salad,5,5.0,25.0,Cash,,2023-08-27
-6289,total_spent,25.0,Statistical outlier detected,Medium,TXN_2941800,Salad,5,5.0,25.0,Cash,,2023-04-25
-6330,total_spent,25.0,Statistical outlier detected,Medium,TXN_1767201,ERROR,5,5.0,25.0,Credit Card,UNKNOWN,2023-07-12
-6373,total_spent,25.0,Statistical outlier detected,Medium,TXN_3212317,Salad,5,5.0,25.0,,Takeaway,2023-05-25
-6419,total_spent,25.0,Statistical outlier detected,Medium,TXN_8124795,Salad,5,5.0,25.0,ERROR,In-store,2023-08-11
-6451,total_spent,25.0,Statistical outlier detected,Medium,TXN_1205773,Salad,5,5.0,25.0,Cash,,2023-01-27
-6460,total_spent,25.0,Statistical outlier detected,Medium,TXN_9114647,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-11-19
-6564,total_spent,25.0,Statistical outlier detected,Medium,TXN_2564718,Salad,5,5.0,25.0,,Takeaway,2023-10-10
-6611,total_spent,25.0,Statistical outlier detected,Medium,TXN_2548742,Salad,5,5.0,25.0,Digital Wallet,,UNKNOWN
-6687,total_spent,25.0,Statistical outlier detected,Medium,TXN_8211303,Salad,5,5.0,25.0,,,2023-08-26
-6844,total_spent,25.0,Statistical outlier detected,Medium,TXN_1759314,Salad,5,5.0,25.0,,,2023-08-23
-6930,total_spent,25.0,Statistical outlier detected,Medium,TXN_8240436,Salad,5,5.0,25.0,,In-store,2023-07-05
-6945,total_spent,25.0,Statistical outlier detected,Medium,TXN_7937905,Salad,5,5.0,25.0,,,2023-10-15
-7052,total_spent,25.0,Statistical outlier detected,Medium,TXN_2141924,Salad,5,5.0,25.0,Cash,In-store,2023-11-27
-7094,total_spent,25.0,Statistical outlier detected,Medium,TXN_8917809,Salad,5,5.0,25.0,Cash,,2023-07-29
-7120,total_spent,25.0,Statistical outlier detected,Medium,TXN_7343660,Salad,5,5.0,25.0,Credit Card,In-store,2023-08-06
-7159,total_spent,25.0,Statistical outlier detected,Medium,TXN_1322520,ERROR,5,5.0,25.0,Cash,,2023-07-12
-7170,total_spent,25.0,Statistical outlier detected,Medium,TXN_2929426,Salad,5,5.0,25.0,Cash,Takeaway,2023-01-29
-7202,total_spent,25.0,Statistical outlier detected,Medium,TXN_2340643,Salad,5,5.0,25.0,Cash,In-store,2023-01-05
-7207,total_spent,25.0,Statistical outlier detected,Medium,TXN_3858607,Salad,5,5.0,25.0,Digital Wallet,,2023-12-02
-7223,total_spent,25.0,Statistical outlier detected,Medium,TXN_7568112,Salad,ERROR,5.0,25.0,Cash,,2023-06-29
-7232,total_spent,25.0,Statistical outlier detected,Medium,TXN_7187578,Salad,5,5.0,25.0,,In-store,2023-11-20
-7238,total_spent,25.0,Statistical outlier detected,Medium,TXN_8155540,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-03-19
-7268,total_spent,25.0,Statistical outlier detected,Medium,TXN_8103754,Salad,5,5.0,25.0,Cash,Takeaway,2023-01-29
-7271,total_spent,25.0,Statistical outlier detected,Medium,TXN_4583009,Salad,5,5.0,25.0,Credit Card,In-store,2023-01-08
-7272,total_spent,25.0,Statistical outlier detected,Medium,TXN_2536821,Salad,5,5.0,25.0,,Takeaway,2023-12-01
-7278,total_spent,25.0,Statistical outlier detected,Medium,TXN_4496616,Salad,5,5.0,25.0,,Takeaway,2023-10-07
-7284,total_spent,25.0,Statistical outlier detected,Medium,TXN_8942829,Salad,5,5.0,25.0,Cash,,2023-03-11
-7301,total_spent,25.0,Statistical outlier detected,Medium,TXN_9525078,Salad,5,5.0,25.0,ERROR,Takeaway,2023-07-23
-7376,total_spent,25.0,Statistical outlier detected,Medium,TXN_5433982,Salad,5,5.0,25.0,Digital Wallet,,2023-07-07
-7436,total_spent,25.0,Statistical outlier detected,Medium,TXN_5560669,Salad,5,5.0,25.0,Credit Card,,2023-06-30
-7473,total_spent,25.0,Statistical outlier detected,Medium,TXN_7060691,Salad,5,5.0,25.0,Credit Card,,2023-10-25
-7490,total_spent,25.0,Statistical outlier detected,Medium,TXN_9104710,Salad,5,5.0,25.0,Cash,Takeaway,2023-03-20
-7493,total_spent,25.0,Statistical outlier detected,Medium,TXN_7755216,Salad,5,5.0,25.0,,In-store,2023-02-03
-7533,total_spent,25.0,Statistical outlier detected,Medium,TXN_5256055,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-02-07
-7570,total_spent,25.0,Statistical outlier detected,Medium,TXN_4155770,Salad,5,5.0,25.0,,In-store,2023-09-20
+853,total_spent,25.0,Statistical outlier detected,Medium,TXN_4339682,Salad,5.0,5.0,25.0,,In-store,2023-03-04
+874,total_spent,25.0,Statistical outlier detected,Medium,TXN_9392028,Salad,5.0,,25.0,Credit Card,In-store,2023-01-13
+885,total_spent,25.0,Statistical outlier detected,Medium,TXN_8868960,Salad,5.0,5.0,25.0,,,
+890,total_spent,25.0,Statistical outlier detected,Medium,TXN_1778707,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-03-26
+914,total_spent,25.0,Statistical outlier detected,Medium,TXN_5163686,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-05-29
+953,total_spent,25.0,Statistical outlier detected,Medium,TXN_8336656,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-12-02
+1000,total_spent,25.0,Statistical outlier detected,Medium,TXN_5348445,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-11-15
+1055,total_spent,25.0,Statistical outlier detected,Medium,TXN_1413304,,5.0,5.0,25.0,,Takeaway,2023-03-17
+1071,total_spent,25.0,Statistical outlier detected,Medium,TXN_6057379,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-03-18
+1113,total_spent,25.0,Statistical outlier detected,Medium,TXN_3282436,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-12-14
+1178,total_spent,25.0,Statistical outlier detected,Medium,TXN_6719521,Salad,5.0,5.0,25.0,Cash,In-store,2023-08-03
+1222,total_spent,25.0,Statistical outlier detected,Medium,TXN_4114503,Salad,5.0,5.0,25.0,,Takeaway,2023-11-07
+1330,total_spent,25.0,Statistical outlier detected,Medium,TXN_4250492,Salad,5.0,,25.0,,Takeaway,2023-09-29
+1342,total_spent,25.0,Statistical outlier detected,Medium,TXN_8789116,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-01-13
+1384,total_spent,25.0,Statistical outlier detected,Medium,TXN_4798534,,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-07-23
+1431,total_spent,25.0,Statistical outlier detected,Medium,TXN_2773491,Salad,5.0,5.0,25.0,Cash,,2023-11-14
+1465,total_spent,25.0,Statistical outlier detected,Medium,TXN_4376214,Salad,5.0,5.0,25.0,,ERROR,2023-04-26
+1479,total_spent,25.0,Statistical outlier detected,Medium,TXN_5191642,Salad,,5.0,25.0,Cash,ERROR,2023-04-15
+1487,total_spent,25.0,Statistical outlier detected,Medium,TXN_1494502,Salad,5.0,5.0,25.0,Digital Wallet,ERROR,ERROR
+1492,total_spent,25.0,Statistical outlier detected,Medium,TXN_6451377,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-03-19
+1527,total_spent,25.0,Statistical outlier detected,Medium,TXN_8356338,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-08-06
+1533,total_spent,25.0,Statistical outlier detected,Medium,TXN_2494194,Salad,5.0,5.0,25.0,Digital Wallet,,2023-02-11
+1563,total_spent,25.0,Statistical outlier detected,Medium,TXN_1755661,Salad,5.0,5.0,25.0,,In-store,2023-07-14
+1603,total_spent,25.0,Statistical outlier detected,Medium,TXN_6386662,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-12-04
+1621,total_spent,25.0,Statistical outlier detected,Medium,TXN_7296498,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-05-19
+1622,total_spent,25.0,Statistical outlier detected,Medium,TXN_4706042,Salad,5.0,5.0,25.0,,In-store,2023-12-01
+1633,total_spent,25.0,Statistical outlier detected,Medium,TXN_9193760,Salad,5.0,5.0,25.0,ERROR,,2023-01-20
+1660,total_spent,25.0,Statistical outlier detected,Medium,TXN_6363897,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-11-26
+1734,total_spent,25.0,Statistical outlier detected,Medium,TXN_2006923,Salad,5.0,5.0,25.0,Digital Wallet,,2023-05-31
+1757,total_spent,25.0,Statistical outlier detected,Medium,TXN_9837568,Salad,5.0,5.0,25.0,Cash,In-store,2023-04-17
+1814,total_spent,25.0,Statistical outlier detected,Medium,TXN_9224501,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-12-08
+1845,total_spent,25.0,Statistical outlier detected,Medium,TXN_2161341,Salad,5.0,5.0,25.0,Digital Wallet,ERROR,2023-03-12
+1926,total_spent,25.0,Statistical outlier detected,Medium,TXN_1834831,ERROR,5.0,5.0,25.0,Digital Wallet,In-store,2023-02-16
+1947,total_spent,25.0,Statistical outlier detected,Medium,TXN_3244935,Salad,5.0,5.0,25.0,,Takeaway,2023-11-24
+2017,total_spent,25.0,Statistical outlier detected,Medium,TXN_6132959,Salad,5.0,5.0,25.0,Digital Wallet,,2023-07-01
+2091,total_spent,25.0,Statistical outlier detected,Medium,TXN_4215488,Salad,5.0,5.0,25.0,,In-store,2023-10-07
+2132,total_spent,25.0,Statistical outlier detected,Medium,TXN_2568101,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-08-03
+2149,total_spent,25.0,Statistical outlier detected,Medium,TXN_4824773,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-06-06
+2164,total_spent,25.0,Statistical outlier detected,Medium,TXN_3927733,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-01-20
+2189,total_spent,25.0,Statistical outlier detected,Medium,TXN_5932169,Salad,5.0,,25.0,Credit Card,ERROR,2023-11-06
+2198,total_spent,25.0,Statistical outlier detected,Medium,TXN_5406758,ERROR,5.0,5.0,25.0,,Takeaway,2023-07-06
+2224,total_spent,25.0,Statistical outlier detected,Medium,TXN_2861396,Salad,5.0,5.0,25.0,Credit Card,,2023-01-04
+2235,total_spent,25.0,Statistical outlier detected,Medium,TXN_4201578,Salad,5.0,5.0,25.0,,In-store,2023-01-23
+2250,total_spent,25.0,Statistical outlier detected,Medium,TXN_2202863,Salad,5.0,5.0,25.0,,,2023-07-28
+2265,total_spent,25.0,Statistical outlier detected,Medium,TXN_7397665,Salad,5.0,,25.0,Credit Card,Takeaway,2023-11-11
+2283,total_spent,25.0,Statistical outlier detected,Medium,TXN_3680047,Salad,5.0,5.0,25.0,,,2023-07-16
+2296,total_spent,25.0,Statistical outlier detected,Medium,TXN_4205369,Salad,5.0,5.0,25.0,,Takeaway,2023-07-16
+2399,total_spent,25.0,Statistical outlier detected,Medium,TXN_3260087,Salad,5.0,5.0,25.0,,,2023-04-20
+2430,total_spent,25.0,Statistical outlier detected,Medium,TXN_6484542,Salad,5.0,5.0,25.0,Credit Card,,2023-05-18
+2480,total_spent,25.0,Statistical outlier detected,Medium,TXN_2015313,Salad,5.0,5.0,25.0,Cash,,2023-10-18
+2502,total_spent,25.0,Statistical outlier detected,Medium,TXN_3520982,Salad,5.0,5.0,25.0,,,2023-10-26
+2512,total_spent,25.0,Statistical outlier detected,Medium,TXN_1901704,Salad,5.0,5.0,25.0,Cash,,2023-11-17
+2532,total_spent,25.0,Statistical outlier detected,Medium,TXN_6378158,Salad,5.0,,25.0,Credit Card,In-store,2023-06-17
+2578,total_spent,25.0,Statistical outlier detected,Medium,TXN_8724474,ERROR,5.0,5.0,25.0,Cash,,2023-08-04
+2593,total_spent,25.0,Statistical outlier detected,Medium,TXN_3792125,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-08-25
+2666,total_spent,25.0,Statistical outlier detected,Medium,TXN_1244593,Salad,5.0,5.0,25.0,,In-store,2023-04-11
+2691,total_spent,25.0,Statistical outlier detected,Medium,TXN_3985920,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-03-29
+2727,total_spent,25.0,Statistical outlier detected,Medium,TXN_7145872,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-04-15
+2739,total_spent,25.0,Statistical outlier detected,Medium,TXN_6688020,Salad,5.0,5.0,25.0,,,2023-09-05
+2752,total_spent,25.0,Statistical outlier detected,Medium,TXN_8232653,Salad,5.0,5.0,25.0,Cash,,2023-04-21
+2949,total_spent,25.0,Statistical outlier detected,Medium,TXN_5544904,Salad,5.0,5.0,25.0,,,2023-04-19
+2959,total_spent,25.0,Statistical outlier detected,Medium,TXN_5132082,Salad,5.0,5.0,25.0,ERROR,,2023-10-08
+2986,total_spent,25.0,Statistical outlier detected,Medium,TXN_2975443,Salad,5.0,5.0,25.0,,Takeaway,2023-12-31
+3040,total_spent,25.0,Statistical outlier detected,Medium,TXN_8284313,Salad,5.0,5.0,25.0,,,2023-11-20
+3102,total_spent,25.0,Statistical outlier detected,Medium,TXN_3113823,Salad,5.0,,25.0,Digital Wallet,In-store,2023-03-01
+3129,total_spent,25.0,Statistical outlier detected,Medium,TXN_5137315,Salad,,5.0,25.0,Credit Card,In-store,2023-01-05
+3144,total_spent,25.0,Statistical outlier detected,Medium,TXN_8004162,Salad,5.0,5.0,25.0,ERROR,,2023-11-04
+3180,total_spent,25.0,Statistical outlier detected,Medium,TXN_3711712,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-08-20
+3183,total_spent,25.0,Statistical outlier detected,Medium,TXN_1268480,Salad,5.0,5.0,25.0,Cash,In-store,2023-04-18
+3272,total_spent,25.0,Statistical outlier detected,Medium,TXN_7278248,Salad,,5.0,25.0,Cash,Takeaway,2023-10-23
+3324,total_spent,25.0,Statistical outlier detected,Medium,TXN_2500345,Salad,5.0,5.0,25.0,,In-store,2023-04-16
+3414,total_spent,25.0,Statistical outlier detected,Medium,TXN_1872692,Salad,5.0,5.0,25.0,Cash,In-store,2023-08-09
+3416,total_spent,25.0,Statistical outlier detected,Medium,TXN_6549132,Salad,5.0,,25.0,,,2023-12-05
+3517,total_spent,25.0,Statistical outlier detected,Medium,TXN_2989533,Salad,5.0,5.0,25.0,,Takeaway,2023-01-30
+3566,total_spent,25.0,Statistical outlier detected,Medium,TXN_4726531,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-09-09
+3573,total_spent,25.0,Statistical outlier detected,Medium,TXN_3389521,Salad,5.0,,25.0,Digital Wallet,,2023-02-10
+3574,total_spent,25.0,Statistical outlier detected,Medium,TXN_8916290,Salad,5.0,5.0,25.0,Digital Wallet,,2023-07-08
+3581,total_spent,25.0,Statistical outlier detected,Medium,TXN_1367003,Salad,5.0,5.0,25.0,Cash,In-store,2023-11-10
+3607,total_spent,25.0,Statistical outlier detected,Medium,TXN_6324818,Salad,5.0,5.0,25.0,,,2023-06-26
+3634,total_spent,25.0,Statistical outlier detected,Medium,TXN_5677927,,5.0,5.0,25.0,Digital Wallet,,2023-12-20
+3686,total_spent,25.0,Statistical outlier detected,Medium,TXN_4848431,Salad,5.0,5.0,25.0,Credit Card,,2023-01-09
+3702,total_spent,25.0,Statistical outlier detected,Medium,TXN_3422759,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-02-19
+3722,total_spent,25.0,Statistical outlier detected,Medium,TXN_4296204,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-11-28
+3727,total_spent,25.0,Statistical outlier detected,Medium,TXN_4612269,Salad,5.0,,25.0,,ERROR,2023-01-09
+3731,total_spent,25.0,Statistical outlier detected,Medium,TXN_7551023,Salad,5.0,5.0,25.0,Cash,,2023-10-06
+3742,total_spent,25.0,Statistical outlier detected,Medium,TXN_4294955,Salad,5.0,5.0,25.0,,,2023-10-19
+3745,total_spent,25.0,Statistical outlier detected,Medium,TXN_9681369,Salad,5.0,5.0,25.0,,,2023-10-23
+3779,total_spent,25.0,Statistical outlier detected,Medium,TXN_7376255,,,,25.0,,In-store,2023-05-27
+3788,total_spent,25.0,Statistical outlier detected,Medium,TXN_6652858,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-09-13
+3823,total_spent,25.0,Statistical outlier detected,Medium,TXN_5827969,Salad,5.0,5.0,25.0,Digital Wallet,,2023-07-03
+4014,total_spent,25.0,Statistical outlier detected,Medium,TXN_2769769,ERROR,5.0,5.0,25.0,Credit Card,In-store,2023-04-01
+4024,total_spent,25.0,Statistical outlier detected,Medium,TXN_6501361,Salad,5.0,5.0,25.0,Cash,In-store,2023-01-17
+4053,total_spent,25.0,Statistical outlier detected,Medium,TXN_5812394,Salad,5.0,5.0,25.0,Cash,,2023-10-17
+4095,total_spent,25.0,Statistical outlier detected,Medium,TXN_4469769,Salad,5.0,5.0,25.0,,,2023-08-15
+4109,total_spent,25.0,Statistical outlier detected,Medium,TXN_4095768,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-06-18
+4269,total_spent,25.0,Statistical outlier detected,Medium,TXN_6017458,,5.0,5.0,25.0,Credit Card,,2023-04-23
+4314,total_spent,25.0,Statistical outlier detected,Medium,TXN_1720238,Salad,5.0,5.0,25.0,ERROR,Takeaway,2023-05-08
+4315,total_spent,25.0,Statistical outlier detected,Medium,TXN_8520687,Salad,5.0,5.0,25.0,,Takeaway,2023-04-21
+4326,total_spent,25.0,Statistical outlier detected,Medium,TXN_4381404,Salad,,5.0,25.0,,,2023-08-15
+4354,total_spent,25.0,Statistical outlier detected,Medium,TXN_7738013,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-11-28
+4392,total_spent,25.0,Statistical outlier detected,Medium,TXN_8167275,Salad,5.0,5.0,25.0,,,
+4458,total_spent,25.0,Statistical outlier detected,Medium,TXN_4705417,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-12-14
+4561,total_spent,25.0,Statistical outlier detected,Medium,TXN_7442492,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-07-23
+4630,total_spent,25.0,Statistical outlier detected,Medium,TXN_6536418,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-02-11
+4639,total_spent,25.0,Statistical outlier detected,Medium,TXN_6369590,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-10-26
+4896,total_spent,25.0,Statistical outlier detected,Medium,TXN_3562332,Salad,5.0,5.0,25.0,,,2023-06-20
+4902,total_spent,25.0,Statistical outlier detected,Medium,TXN_6397944,Salad,5.0,5.0,25.0,,,2023-10-31
+4912,total_spent,25.0,Statistical outlier detected,Medium,TXN_1950777,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-08-26
+4955,total_spent,25.0,Statistical outlier detected,Medium,TXN_6994354,Salad,5.0,5.0,25.0,,Takeaway,2023-07-03
+4978,total_spent,25.0,Statistical outlier detected,Medium,TXN_3301517,Salad,,5.0,25.0,Credit Card,In-store,2023-04-13
+4990,total_spent,25.0,Statistical outlier detected,Medium,TXN_8606912,Salad,5.0,,25.0,Digital Wallet,,2023-03-10
+5053,total_spent,25.0,Statistical outlier detected,Medium,TXN_5295223,ERROR,5.0,5.0,25.0,Cash,In-store,2023-03-23
+5054,total_spent,25.0,Statistical outlier detected,Medium,TXN_8578861,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-05-16
+5057,total_spent,25.0,Statistical outlier detected,Medium,TXN_4807037,Salad,5.0,5.0,25.0,Cash,In-store,2023-12-08
+5072,total_spent,25.0,Statistical outlier detected,Medium,TXN_8374101,Salad,5.0,5.0,25.0,Credit Card,,2023-08-16
+5153,total_spent,25.0,Statistical outlier detected,Medium,TXN_8872160,Salad,5.0,5.0,25.0,Digital Wallet,,
+5175,total_spent,25.0,Statistical outlier detected,Medium,TXN_4417257,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-05-06
+5238,total_spent,25.0,Statistical outlier detected,Medium,TXN_1345440,Salad,5.0,5.0,25.0,Cash,,2023-06-20
+5263,total_spent,25.0,Statistical outlier detected,Medium,TXN_5430694,Salad,,5.0,25.0,,,2023-08-24
+5284,total_spent,25.0,Statistical outlier detected,Medium,TXN_5832968,Salad,5.0,5.0,25.0,ERROR,Takeaway,2023-06-05
+5287,total_spent,25.0,Statistical outlier detected,Medium,TXN_3842881,Salad,5.0,5.0,25.0,,,2023-01-25
+5347,total_spent,25.0,Statistical outlier detected,Medium,TXN_1633337,Salad,5.0,5.0,25.0,Credit Card,,2023-06-29
+5409,total_spent,25.0,Statistical outlier detected,Medium,TXN_2519044,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-05-20
+5417,total_spent,25.0,Statistical outlier detected,Medium,TXN_3586935,Salad,5.0,5.0,25.0,Cash,,2023-05-21
+5467,total_spent,25.0,Statistical outlier detected,Medium,TXN_5743619,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-11-07
+5505,total_spent,25.0,Statistical outlier detected,Medium,TXN_8807199,Salad,5.0,5.0,25.0,Credit Card,,2023-05-30
+5549,total_spent,25.0,Statistical outlier detected,Medium,TXN_7137364,Salad,5.0,5.0,25.0,Cash,,2023-08-09
+5638,total_spent,25.0,Statistical outlier detected,Medium,TXN_3061498,Salad,5.0,5.0,25.0,,,2023-11-14
+5644,total_spent,25.0,Statistical outlier detected,Medium,TXN_8223689,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-09-08
+5700,total_spent,25.0,Statistical outlier detected,Medium,TXN_5348750,,5.0,5.0,25.0,Credit Card,,2023-07-15
+5710,total_spent,25.0,Statistical outlier detected,Medium,TXN_8159727,Salad,5.0,,25.0,Digital Wallet,,2023-04-24
+5757,total_spent,25.0,Statistical outlier detected,Medium,TXN_6456008,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-03-26
+5792,total_spent,25.0,Statistical outlier detected,Medium,TXN_2355099,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-03-18
+5819,total_spent,25.0,Statistical outlier detected,Medium,TXN_5891724,Salad,5.0,5.0,25.0,Credit Card,,2023-12-10
+5831,total_spent,25.0,Statistical outlier detected,Medium,TXN_6875870,Salad,5.0,5.0,25.0,,,2023-09-07
+5835,total_spent,25.0,Statistical outlier detected,Medium,TXN_6533576,Salad,5.0,5.0,25.0,Cash,In-store,2023-08-14
+5911,total_spent,25.0,Statistical outlier detected,Medium,TXN_9882485,Salad,5.0,5.0,25.0,Cash,ERROR,
+5950,total_spent,25.0,Statistical outlier detected,Medium,TXN_5571904,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-08-05
+5975,total_spent,25.0,Statistical outlier detected,Medium,TXN_4336291,Salad,5.0,5.0,25.0,Cash,In-store,2023-03-25
+6023,total_spent,25.0,Statistical outlier detected,Medium,TXN_8258400,ERROR,5.0,5.0,25.0,,,2023-10-09
+6061,total_spent,25.0,Statistical outlier detected,Medium,TXN_4561296,Salad,5.0,5.0,25.0,Cash,In-store,2023-11-22
+6080,total_spent,25.0,Statistical outlier detected,Medium,TXN_5738243,Salad,5.0,,25.0,Credit Card,Takeaway,2023-08-30
+6106,total_spent,25.0,Statistical outlier detected,Medium,TXN_6504096,Salad,5.0,5.0,25.0,Cash,,2023-09-10
+6129,total_spent,25.0,Statistical outlier detected,Medium,TXN_4075198,Salad,5.0,5.0,25.0,Cash,,2023-08-27
+6289,total_spent,25.0,Statistical outlier detected,Medium,TXN_2941800,Salad,5.0,5.0,25.0,Cash,,2023-04-25
+6330,total_spent,25.0,Statistical outlier detected,Medium,TXN_1767201,ERROR,5.0,5.0,25.0,Credit Card,,2023-07-12
+6373,total_spent,25.0,Statistical outlier detected,Medium,TXN_3212317,Salad,5.0,5.0,25.0,,Takeaway,2023-05-25
+6419,total_spent,25.0,Statistical outlier detected,Medium,TXN_8124795,Salad,5.0,5.0,25.0,ERROR,In-store,2023-08-11
+6451,total_spent,25.0,Statistical outlier detected,Medium,TXN_1205773,Salad,5.0,5.0,25.0,Cash,,2023-01-27
+6460,total_spent,25.0,Statistical outlier detected,Medium,TXN_9114647,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-11-19
+6564,total_spent,25.0,Statistical outlier detected,Medium,TXN_2564718,Salad,5.0,5.0,25.0,,Takeaway,2023-10-10
+6611,total_spent,25.0,Statistical outlier detected,Medium,TXN_2548742,Salad,5.0,5.0,25.0,Digital Wallet,,
+6687,total_spent,25.0,Statistical outlier detected,Medium,TXN_8211303,Salad,5.0,5.0,25.0,,,2023-08-26
+6844,total_spent,25.0,Statistical outlier detected,Medium,TXN_1759314,Salad,5.0,5.0,25.0,,,2023-08-23
+6930,total_spent,25.0,Statistical outlier detected,Medium,TXN_8240436,Salad,5.0,5.0,25.0,,In-store,2023-07-05
+6945,total_spent,25.0,Statistical outlier detected,Medium,TXN_7937905,Salad,5.0,5.0,25.0,,,2023-10-15
+7052,total_spent,25.0,Statistical outlier detected,Medium,TXN_2141924,Salad,5.0,5.0,25.0,Cash,In-store,2023-11-27
+7094,total_spent,25.0,Statistical outlier detected,Medium,TXN_8917809,Salad,5.0,5.0,25.0,Cash,,2023-07-29
+7120,total_spent,25.0,Statistical outlier detected,Medium,TXN_7343660,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-08-06
+7159,total_spent,25.0,Statistical outlier detected,Medium,TXN_1322520,ERROR,5.0,5.0,25.0,Cash,,2023-07-12
+7170,total_spent,25.0,Statistical outlier detected,Medium,TXN_2929426,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-01-29
+7202,total_spent,25.0,Statistical outlier detected,Medium,TXN_2340643,Salad,5.0,5.0,25.0,Cash,In-store,2023-01-05
+7207,total_spent,25.0,Statistical outlier detected,Medium,TXN_3858607,Salad,5.0,5.0,25.0,Digital Wallet,,2023-12-02
+7223,total_spent,25.0,Statistical outlier detected,Medium,TXN_7568112,Salad,,5.0,25.0,Cash,,2023-06-29
+7232,total_spent,25.0,Statistical outlier detected,Medium,TXN_7187578,Salad,5.0,5.0,25.0,,In-store,2023-11-20
+7238,total_spent,25.0,Statistical outlier detected,Medium,TXN_8155540,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-03-19
+7268,total_spent,25.0,Statistical outlier detected,Medium,TXN_8103754,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-01-29
+7271,total_spent,25.0,Statistical outlier detected,Medium,TXN_4583009,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-01-08
+7272,total_spent,25.0,Statistical outlier detected,Medium,TXN_2536821,Salad,5.0,5.0,25.0,,Takeaway,2023-12-01
+7278,total_spent,25.0,Statistical outlier detected,Medium,TXN_4496616,Salad,5.0,5.0,25.0,,Takeaway,2023-10-07
+7284,total_spent,25.0,Statistical outlier detected,Medium,TXN_8942829,Salad,5.0,5.0,25.0,Cash,,2023-03-11
+7301,total_spent,25.0,Statistical outlier detected,Medium,TXN_9525078,Salad,5.0,5.0,25.0,ERROR,Takeaway,2023-07-23
+7376,total_spent,25.0,Statistical outlier detected,Medium,TXN_5433982,Salad,5.0,5.0,25.0,Digital Wallet,,2023-07-07
+7436,total_spent,25.0,Statistical outlier detected,Medium,TXN_5560669,Salad,5.0,5.0,25.0,Credit Card,,2023-06-30
+7473,total_spent,25.0,Statistical outlier detected,Medium,TXN_7060691,Salad,5.0,5.0,25.0,Credit Card,,2023-10-25
+7490,total_spent,25.0,Statistical outlier detected,Medium,TXN_9104710,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-03-20
+7493,total_spent,25.0,Statistical outlier detected,Medium,TXN_7755216,Salad,5.0,5.0,25.0,,In-store,2023-02-03
+7533,total_spent,25.0,Statistical outlier detected,Medium,TXN_5256055,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-02-07
+7570,total_spent,25.0,Statistical outlier detected,Medium,TXN_4155770,Salad,5.0,5.0,25.0,,In-store,2023-09-20
 7603,total_spent,25.0,Statistical outlier detected,Medium,TXN_8566499,Salad,,5.0,25.0,Digital Wallet,In-store,2023-12-27
-7713,total_spent,25.0,Statistical outlier detected,Medium,TXN_1665056,Salad,5,5.0,25.0,Cash,,2023-01-05
-7755,total_spent,25.0,Statistical outlier detected,Medium,TXN_2009782,Salad,5,5.0,25.0,Credit Card,ERROR,2023-05-11
-7768,total_spent,25.0,Statistical outlier detected,Medium,TXN_4205860,Salad,5,5.0,25.0,,,2023-09-10
-7788,total_spent,25.0,Statistical outlier detected,Medium,TXN_4463677,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-02-27
-7870,total_spent,25.0,Statistical outlier detected,Medium,TXN_9719921,Salad,5,5.0,25.0,Credit Card,,2023-07-28
-7933,total_spent,25.0,Statistical outlier detected,Medium,TXN_1755817,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-07-17
-7944,total_spent,25.0,Statistical outlier detected,Medium,TXN_3695238,Salad,5,5.0,25.0,Cash,Takeaway,2023-04-20
-8050,total_spent,25.0,Statistical outlier detected,Medium,TXN_9320353,Salad,5,5.0,25.0,Cash,In-store,2023-01-10
-8114,total_spent,25.0,Statistical outlier detected,Medium,TXN_5922981,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-11-10
-8145,total_spent,25.0,Statistical outlier detected,Medium,TXN_7647190,Salad,ERROR,5.0,25.0,Credit Card,Takeaway,2023-02-22
-8152,total_spent,25.0,Statistical outlier detected,Medium,TXN_4797429,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-11-07
-8225,total_spent,25.0,Statistical outlier detected,Medium,TXN_8978924,Salad,5,5.0,25.0,Cash,ERROR,2023-10-09
-8264,total_spent,25.0,Statistical outlier detected,Medium,TXN_2244418,Salad,5,5.0,25.0,Cash,Takeaway,2023-10-15
-8324,total_spent,25.0,Statistical outlier detected,Medium,TXN_7153321,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-12-19
-8355,total_spent,25.0,Statistical outlier detected,Medium,TXN_4235472,Salad,5,5.0,25.0,,Takeaway,2023-12-22
-8380,total_spent,25.0,Statistical outlier detected,Medium,TXN_3863625,Salad,5,,25.0,Cash,In-store,2023-09-04
-8399,total_spent,25.0,Statistical outlier detected,Medium,TXN_3713880,Salad,5,5.0,25.0,,In-store,2023-06-30
-8457,total_spent,25.0,Statistical outlier detected,Medium,TXN_2736267,Salad,5,5.0,25.0,ERROR,In-store,2023-03-17
-8525,total_spent,25.0,Statistical outlier detected,Medium,TXN_7155957,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-02-22
-8563,total_spent,25.0,Statistical outlier detected,Medium,TXN_3676305,Salad,5,5.0,25.0,Credit Card,,2023-06-14
-8579,total_spent,25.0,Statistical outlier detected,Medium,TXN_1037486,Salad,5,5.0,25.0,Digital Wallet,In-store,
-8599,total_spent,25.0,Statistical outlier detected,Medium,TXN_4096757,Salad,5,5.0,25.0,Credit Card,In-store,2023-07-20
-8618,total_spent,25.0,Statistical outlier detected,Medium,TXN_5079166,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-04-15
-8745,total_spent,25.0,Statistical outlier detected,Medium,TXN_1122699,UNKNOWN,5,5.0,25.0,Digital Wallet,In-store,2023-10-14
-8808,total_spent,25.0,Statistical outlier detected,Medium,TXN_1485725,Salad,5,5.0,25.0,,In-store,2023-12-10
-8814,total_spent,25.0,Statistical outlier detected,Medium,TXN_5895330,Salad,5,5.0,25.0,,In-store,2023-05-12
-8820,total_spent,25.0,Statistical outlier detected,Medium,TXN_6265785,ERROR,5,5.0,25.0,Credit Card,Takeaway,2023-08-26
-8880,total_spent,25.0,Statistical outlier detected,Medium,TXN_9194266,Salad,5,5.0,25.0,Cash,,2023-10-30
-8906,total_spent,25.0,Statistical outlier detected,Medium,TXN_9190061,Salad,5,5.0,25.0,Cash,Takeaway,2023-06-14
-8965,total_spent,25.0,Statistical outlier detected,Medium,TXN_4247602,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-07-13
-9021,total_spent,25.0,Statistical outlier detected,Medium,TXN_9455679,Salad,5,5.0,25.0,,Takeaway,2023-05-18
-9062,total_spent,25.0,Statistical outlier detected,Medium,TXN_7153665,Salad,5,5.0,25.0,Cash,In-store,2023-07-31
-9074,total_spent,25.0,Statistical outlier detected,Medium,TXN_2119809,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-04-21
-9078,total_spent,25.0,Statistical outlier detected,Medium,TXN_2491186,Salad,5,5.0,25.0,,,2023-11-28
-9108,total_spent,25.0,Statistical outlier detected,Medium,TXN_9579984,Salad,5,5.0,25.0,Credit Card,,2023-12-25
-9148,total_spent,25.0,Statistical outlier detected,Medium,TXN_4127927,Salad,5,5.0,25.0,,Takeaway,2023-08-04
-9163,total_spent,25.0,Statistical outlier detected,Medium,TXN_7172693,,5,5.0,25.0,Credit Card,In-store,2023-03-23
-9172,total_spent,25.0,Statistical outlier detected,Medium,TXN_4346813,Salad,5,5.0,25.0,,ERROR,2023-07-07
-9282,total_spent,25.0,Statistical outlier detected,Medium,TXN_1749930,Salad,5,5.0,25.0,UNKNOWN,In-store,2023-07-01
-9291,total_spent,25.0,Statistical outlier detected,Medium,TXN_3550177,Salad,5,5.0,25.0,Cash,,2023-09-13
-9298,total_spent,25.0,Statistical outlier detected,Medium,TXN_8740501,Salad,5,5.0,25.0,,,2023-02-05
-9352,total_spent,25.0,Statistical outlier detected,Medium,TXN_1373048,Salad,5,5.0,25.0,,In-store,2023-08-31
-9358,total_spent,25.0,Statistical outlier detected,Medium,TXN_3512665,Salad,5,5.0,25.0,Credit Card,,2023-10-16
-9502,total_spent,25.0,Statistical outlier detected,Medium,TXN_8272750,Salad,5,ERROR,25.0,,,2023-05-18
-9527,total_spent,25.0,Statistical outlier detected,Medium,TXN_1213938,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-07-06
-9562,total_spent,25.0,Statistical outlier detected,Medium,TXN_7260110,Salad,5,5.0,25.0,Credit Card,In-store,2023-03-07
-9606,total_spent,25.0,Statistical outlier detected,Medium,TXN_4976485,Salad,5,5.0,25.0,UNKNOWN,Takeaway,2023-07-10
-9611,total_spent,25.0,Statistical outlier detected,Medium,TXN_8732682,Salad,5,5.0,25.0,Credit Card,In-store,2023-04-07
-9698,total_spent,25.0,Statistical outlier detected,Medium,TXN_2206884,UNKNOWN,5,5.0,25.0,Credit Card,,2023-06-22
-9707,total_spent,25.0,Statistical outlier detected,Medium,TXN_5968921,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-10-10
-9720,total_spent,25.0,Statistical outlier detected,Medium,TXN_3726397,Salad,5,5.0,25.0,,Takeaway,2023-01-30
-9742,total_spent,25.0,Statistical outlier detected,Medium,TXN_8077812,Salad,5,UNKNOWN,25.0,Cash,In-store,2023-01-16
-9788,total_spent,25.0,Statistical outlier detected,Medium,TXN_4600894,,5,5.0,25.0,Digital Wallet,,2023-09-17
-9791,total_spent,25.0,Statistical outlier detected,Medium,TXN_1232346,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-01-04
-9805,total_spent,25.0,Statistical outlier detected,Medium,TXN_9506076,Salad,5,5.0,25.0,,,2023-01-17
-9879,total_spent,25.0,Statistical outlier detected,Medium,TXN_6393305,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-10-19
-9908,total_spent,25.0,Statistical outlier detected,Medium,TXN_8922585,Salad,5,5.0,25.0,Credit Card,UNKNOWN,2023-06-22
-9971,total_spent,25.0,Statistical outlier detected,Medium,TXN_6120851,Salad,5,5.0,25.0,Cash,Takeaway,2023-02-04
+7713,total_spent,25.0,Statistical outlier detected,Medium,TXN_1665056,Salad,5.0,5.0,25.0,Cash,,2023-01-05
+7755,total_spent,25.0,Statistical outlier detected,Medium,TXN_2009782,Salad,5.0,5.0,25.0,Credit Card,ERROR,2023-05-11
+7768,total_spent,25.0,Statistical outlier detected,Medium,TXN_4205860,Salad,5.0,5.0,25.0,,,2023-09-10
+7788,total_spent,25.0,Statistical outlier detected,Medium,TXN_4463677,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-02-27
+7870,total_spent,25.0,Statistical outlier detected,Medium,TXN_9719921,Salad,5.0,5.0,25.0,Credit Card,,2023-07-28
+7933,total_spent,25.0,Statistical outlier detected,Medium,TXN_1755817,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-07-17
+7944,total_spent,25.0,Statistical outlier detected,Medium,TXN_3695238,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-04-20
+8050,total_spent,25.0,Statistical outlier detected,Medium,TXN_9320353,Salad,5.0,5.0,25.0,Cash,In-store,2023-01-10
+8114,total_spent,25.0,Statistical outlier detected,Medium,TXN_5922981,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-11-10
+8145,total_spent,25.0,Statistical outlier detected,Medium,TXN_7647190,Salad,,5.0,25.0,Credit Card,Takeaway,2023-02-22
+8152,total_spent,25.0,Statistical outlier detected,Medium,TXN_4797429,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-11-07
+8225,total_spent,25.0,Statistical outlier detected,Medium,TXN_8978924,Salad,5.0,5.0,25.0,Cash,ERROR,2023-10-09
+8264,total_spent,25.0,Statistical outlier detected,Medium,TXN_2244418,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-10-15
+8324,total_spent,25.0,Statistical outlier detected,Medium,TXN_7153321,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-12-19
+8355,total_spent,25.0,Statistical outlier detected,Medium,TXN_4235472,Salad,5.0,5.0,25.0,,Takeaway,2023-12-22
+8380,total_spent,25.0,Statistical outlier detected,Medium,TXN_3863625,Salad,5.0,,25.0,Cash,In-store,2023-09-04
+8399,total_spent,25.0,Statistical outlier detected,Medium,TXN_3713880,Salad,5.0,5.0,25.0,,In-store,2023-06-30
+8457,total_spent,25.0,Statistical outlier detected,Medium,TXN_2736267,Salad,5.0,5.0,25.0,ERROR,In-store,2023-03-17
+8525,total_spent,25.0,Statistical outlier detected,Medium,TXN_7155957,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-02-22
+8563,total_spent,25.0,Statistical outlier detected,Medium,TXN_3676305,Salad,5.0,5.0,25.0,Credit Card,,2023-06-14
+8579,total_spent,25.0,Statistical outlier detected,Medium,TXN_1037486,Salad,5.0,5.0,25.0,Digital Wallet,In-store,
+8599,total_spent,25.0,Statistical outlier detected,Medium,TXN_4096757,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-07-20
+8618,total_spent,25.0,Statistical outlier detected,Medium,TXN_5079166,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-04-15
+8745,total_spent,25.0,Statistical outlier detected,Medium,TXN_1122699,,5.0,5.0,25.0,Digital Wallet,In-store,2023-10-14
+8808,total_spent,25.0,Statistical outlier detected,Medium,TXN_1485725,Salad,5.0,5.0,25.0,,In-store,2023-12-10
+8814,total_spent,25.0,Statistical outlier detected,Medium,TXN_5895330,Salad,5.0,5.0,25.0,,In-store,2023-05-12
+8820,total_spent,25.0,Statistical outlier detected,Medium,TXN_6265785,ERROR,5.0,5.0,25.0,Credit Card,Takeaway,2023-08-26
+8880,total_spent,25.0,Statistical outlier detected,Medium,TXN_9194266,Salad,5.0,5.0,25.0,Cash,,2023-10-30
+8906,total_spent,25.0,Statistical outlier detected,Medium,TXN_9190061,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-06-14
+8965,total_spent,25.0,Statistical outlier detected,Medium,TXN_4247602,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-07-13
+9021,total_spent,25.0,Statistical outlier detected,Medium,TXN_9455679,Salad,5.0,5.0,25.0,,Takeaway,2023-05-18
+9062,total_spent,25.0,Statistical outlier detected,Medium,TXN_7153665,Salad,5.0,5.0,25.0,Cash,In-store,2023-07-31
+9074,total_spent,25.0,Statistical outlier detected,Medium,TXN_2119809,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-04-21
+9078,total_spent,25.0,Statistical outlier detected,Medium,TXN_2491186,Salad,5.0,5.0,25.0,,,2023-11-28
+9108,total_spent,25.0,Statistical outlier detected,Medium,TXN_9579984,Salad,5.0,5.0,25.0,Credit Card,,2023-12-25
+9148,total_spent,25.0,Statistical outlier detected,Medium,TXN_4127927,Salad,5.0,5.0,25.0,,Takeaway,2023-08-04
+9163,total_spent,25.0,Statistical outlier detected,Medium,TXN_7172693,,5.0,5.0,25.0,Credit Card,In-store,2023-03-23
+9172,total_spent,25.0,Statistical outlier detected,Medium,TXN_4346813,Salad,5.0,5.0,25.0,,ERROR,2023-07-07
+9282,total_spent,25.0,Statistical outlier detected,Medium,TXN_1749930,Salad,5.0,5.0,25.0,,In-store,2023-07-01
+9291,total_spent,25.0,Statistical outlier detected,Medium,TXN_3550177,Salad,5.0,5.0,25.0,Cash,,2023-09-13
+9298,total_spent,25.0,Statistical outlier detected,Medium,TXN_8740501,Salad,5.0,5.0,25.0,,,2023-02-05
+9352,total_spent,25.0,Statistical outlier detected,Medium,TXN_1373048,Salad,5.0,5.0,25.0,,In-store,2023-08-31
+9358,total_spent,25.0,Statistical outlier detected,Medium,TXN_3512665,Salad,5.0,5.0,25.0,Credit Card,,2023-10-16
+9502,total_spent,25.0,Statistical outlier detected,Medium,TXN_8272750,Salad,5.0,,25.0,,,2023-05-18
+9527,total_spent,25.0,Statistical outlier detected,Medium,TXN_1213938,Salad,5.0,5.0,25.0,Digital Wallet,Takeaway,2023-07-06
+9562,total_spent,25.0,Statistical outlier detected,Medium,TXN_7260110,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-03-07
+9606,total_spent,25.0,Statistical outlier detected,Medium,TXN_4976485,Salad,5.0,5.0,25.0,,Takeaway,2023-07-10
+9611,total_spent,25.0,Statistical outlier detected,Medium,TXN_8732682,Salad,5.0,5.0,25.0,Credit Card,In-store,2023-04-07
+9698,total_spent,25.0,Statistical outlier detected,Medium,TXN_2206884,,5.0,5.0,25.0,Credit Card,,2023-06-22
+9707,total_spent,25.0,Statistical outlier detected,Medium,TXN_5968921,Salad,5.0,5.0,25.0,Credit Card,Takeaway,2023-10-10
+9720,total_spent,25.0,Statistical outlier detected,Medium,TXN_3726397,Salad,5.0,5.0,25.0,,Takeaway,2023-01-30
+9742,total_spent,25.0,Statistical outlier detected,Medium,TXN_8077812,Salad,5.0,,25.0,Cash,In-store,2023-01-16
+9788,total_spent,25.0,Statistical outlier detected,Medium,TXN_4600894,,5.0,5.0,25.0,Digital Wallet,,2023-09-17
+9791,total_spent,25.0,Statistical outlier detected,Medium,TXN_1232346,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-01-04
+9805,total_spent,25.0,Statistical outlier detected,Medium,TXN_9506076,Salad,5.0,5.0,25.0,,,2023-01-17
+9879,total_spent,25.0,Statistical outlier detected,Medium,TXN_6393305,Salad,5.0,5.0,25.0,Digital Wallet,In-store,2023-10-19
+9908,total_spent,25.0,Statistical outlier detected,Medium,TXN_8922585,Salad,5.0,5.0,25.0,Credit Card,,2023-06-22
+9971,total_spent,25.0,Statistical outlier detected,Medium,TXN_6120851,Salad,5.0,5.0,25.0,Cash,Takeaway,2023-02-04

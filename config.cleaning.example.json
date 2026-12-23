@@ -1,0 +1,52 @@
+{
+  "source": {
+    "type": "csv",
+    "path": "data/raw/dirty_cafe_sales.csv"
+  },
+  "output_dir": "data/cleaned",
+  "table_name": "cafe_sales",
+  "llm_enabled": true,
+  "max_repair_rounds": 1,
+  "cleaning": {
+    "normalize_column_names": true,
+    "normalize_text": true,
+    "collapse_whitespace": true,
+    "standardize_missing_values": true,
+    "missing_tokens": [
+      "",
+      " ",
+      "na",
+      "n/a",
+      "nan",
+      "none",
+      "null",
+      "nil",
+      "missing",
+      "unknown",
+      "-",
+      "--",
+      "?"
+    ],
+    "drop_exact_duplicates": true,
+    "duplicate_subset": [],
+    "duplicate_keep": "first",
+    "numeric_columns": [
+      "quantity",
+      "price_per_unit",
+      "total_spent"
+    ],
+    "decimal_separator": ".",
+    "thousands_separator": ",",
+    "date_columns": [],
+    "dayfirst": false,
+    "date_format": null,
+    "boolean_mappings": {},
+    "category_mappings": {},
+    "default_missing_strategy": "preserve",
+    "missing_strategies": {},
+    "missing_constant_value": null,
+    "numeric_ranges": {},
+    "drop_all_empty_columns": false,
+    "drop_constant_columns": false
+  }
+}

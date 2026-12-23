@@ -1,0 +1,176 @@
+{
+  "created_at_utc": "2026-12-23T16:59:12.230408+00:00",
+  "input_rows": 330,
+  "input_columns": 14,
+  "duplicate_rows_detected": 0,
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "original_rows": 330,
+    "cleaned_rows": 330,
+    "original_columns": 14,
+    "cleaned_columns": 14
+  },
+  "anomaly_detection": {
+    "total_anomalies": 0,
+    "anomalies": []
+  },
+  "cleaning_audit": {
+    "steps": [
+      {
+        "action": "normalize_column_names",
+        "before": [
+          "id",
+          "steps",
+          "lower_bound",
+          "gap",
+          "unique_dag_nodes",
+          "recompute_tax",
+          "peak_live_regs",
+          "mean_live_regs",
+          "op_add",
+          "op_sub",
+          "op_mul",
+          "op_div",
+          "n_start",
+          "n_targets"
+        ],
+        "after": [
+          "id",
+          "steps",
+          "lower_bound",
+          "gap",
+          "unique_dag_nodes",
+          "recompute_tax",
+          "peak_live_regs",
+          "mean_live_regs",
+          "op_add",
+          "op_sub",
+          "op_mul",
+          "op_div",
+          "n_start",
+          "n_targets"
+        ]
+      },
+      {
+        "action": "standardize_missing_values",
+        "tokens": [
+          "",
+          "-",
+          "--",
+          "?",
+          "missing",
+          "n/a",
+          "na",
+          "nan",
+          "nil",
+          "none",
+          "null",
+          "unknown"
+        ]
+      },
+      {
+        "action": "drop_duplicates",
+        "removed": 0,
+        "subset": null
+      },
+      {
+        "action": "summary",
+        "rows_before": 330,
+        "rows_after": 330,
+        "columns_before": 14,
+        "columns_after": 14,
+        "missing_cells_after": 0
+      }
+    ]
+  },
+  "plan": {
+    "summary": "Configured conservative cleaning",
+    "trim_strings": true,
+    "normalize_column_names": true,
+    "drop_exact_duplicates": true,
+    "parse_dates": [],
+    "numeric_columns": [
+      "quantity",
+      "price_per_unit",
+      "total_spent"
+    ],
+    "category_mappings": {},
+    "preserve_missing_values": true,
+    "warnings": [
+      "Review conversions and missing-value strategies.",
+      "LLM planner fallback: OpenAIRateLimitError"
+    ],
+    "normalize_text": true,
+    "collapse_whitespace": true,
+    "standardize_missing_values": true,
+    "missing_tokens": [
+      "",
+      " ",
+      "NA",
+      "N/A",
+      "NaN",
+      "None",
+      "null",
+      "nil",
+      "missing",
+      "unknown",
+      "-",
+      "--",
+      "?"
+    ],
+    "duplicate_subset": [],
+    "duplicate_keep": "first",
+    "decimal_separator": ".",
+    "thousands_separator": ",",
+    "date_columns": [],
+    "dayfirst": false,
+    "date_format": null,
+    "boolean_mappings": {},
+    "default_missing_strategy": "preserve",
+    "missing_strategies": {},
+    "missing_constant_value": null,
+    "numeric_ranges": {},
+    "drop_all_empty_columns": false,
+    "drop_constant_columns": false,
+    "quality_rules": {
+      "not_null_columns": [],
+      "unique_columns": [],
+      "numeric_ranges": {
+        "quantity": [
+          0,
+          1000
+        ],
+        "price_per_unit": [
+          0,
+          100000
+        ],
+        "total_spent": [
+          0,
+          1000000
+        ]
+      },
+      "allowed_values": {},
+      "regex_patterns": {},
+      "category_mappings": {},
+      "trimmed_text_columns": []
+    }
+  },
+  "repair_rounds": 0,
+  "status": "passed",
+  "root_cause_analysis": {
+    "summary": {
+      "total_findings": 0,
+      "affected_columns": 0,
+      "findings_by_column": {},
+      "findings_by_issue": {},
+      "findings_by_severity": {}
+    },
+    "findings": []
+  },
+  "human_approval": {
+    "approved": true,
+    "review_decisions": []
+  }
+}

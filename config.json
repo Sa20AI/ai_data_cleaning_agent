@@ -1,3 +1,4 @@
+
 {
   "source": {
     "type": "csv",
@@ -7,13 +8,79 @@
   "table_name": "cafe_sales",
   "llm_enabled": true,
   "max_repair_rounds": 1,
+
   "cleaning": {
-    "trim_strings": true,
     "normalize_column_names": true,
+    "normalize_text": true,
+    "collapse_whitespace": true,
+
+    "standardize_missing_values": true,
+
+    "missing_tokens": [
+      "",
+      " ",
+      "NA",
+      "N/A",
+      "NaN",
+      "None",
+      "null",
+      "nil",
+      "missing",
+      "unknown",
+      "-",
+      "--",
+      "?"
+    ],
+
     "drop_exact_duplicates": true,
-    "parse_dates": [],
-    "numeric_columns": [],
+    "duplicate_subset": [],
+    "duplicate_keep": "first",
+
+    "numeric_columns": [
+      "quantity",
+      "price_per_unit",
+      "total_spent"
+    ],
+
+    "decimal_separator": ".",
+    "thousands_separator": ",",
+
+    "date_columns": [],
+    "dayfirst": false,
+    "date_format": null,
+
+    "boolean_mappings": {},
+
     "category_mappings": {},
-    "missing_values": "preserve"
+
+    "default_missing_strategy": "preserve",
+
+    "missing_strategies": {},
+
+    "missing_constant_value": null,
+
+    "numeric_ranges": {},
+
+    "drop_all_empty_columns": false,
+    "drop_constant_columns": false,
+
+    "quality_rules": {
+      "not_null_columns": [],
+      "unique_columns": [],
+
+      "numeric_ranges": {
+        "quantity": [0, 1000],
+        "price_per_unit": [0, 100000],
+        "total_spent": [0, 1000000]
+      },
+
+      "allowed_values": {},
+
+      "regex_patterns": {},
+
+      "category_mappings": {},
+
+      "trimmed_text_columns": []
+    }
   }
 }

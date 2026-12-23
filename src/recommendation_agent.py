@@ -1,102 +1,155 @@
 
 import os
 import json
+import logging
+from typing import Optional
 
 from pydantic import BaseModel, Field
+from langchain_openai import ChatOpenAI
+
+
+logger = logging.getLogger(__name__)
+
+# Performance settings
+REQUEST_TIMEOUT = 30
+MAX_RETRIES = 1
+MAX_AI_ANOMALIES = 20
 
 
 class CorrectionRecommendation(BaseModel):
-
     issue: str
-
     recommended_action: str
+    suggested_value: Optional[str] = None
+    confidence: float = Field(ge=0, le=1)
+    explanation: str
+    requires_human_approval: bool = True
 
-    suggested_value: str | None = None
 
-    confidence: float = Field(
-        ge=0,
-        le=1
+class RecommendationBatch(BaseModel):
+    recommendations: list[CorrectionRecommendation] = Field(
+        default_factory=list
     )
 
-    explanation: str
 
-    requires_human_approval: bool = True
+def manual_recommendation(item, explanation=None):
+    return {
+        "issue": item.get("reason", "Unspecified data issue"),
+        "recommended_action": "Manual investigation",
+        "suggested_value": None,
+        "confidence": 0.0,
+        "explanation": explanation or (
+            "AI recommendation unavailable. "
+            "Please investigate this issue manually."
+        ),
+        "requires_human_approval": True
+    }
 
 
 def generate_recommendations(anomalies, profile):
 
-    recommendations = []
+    anomaly_items = anomalies.get("anomalies", [])
 
+    if not anomaly_items:
+        return []
+
+    # If API key is unavailable, use safe fallback.
     if not os.getenv("OPENAI_API_KEY"):
+        return [
+            manual_recommendation(
+                item,
+                "OpenAI API key unavailable. "
+                "Manual investigation required."
+            )
+            for item in anomaly_items
+        ]
 
-        return [{
-            "issue": item["reason"],
-            "recommended_action": "Manual investigation",
-            "suggested_value": None,
-            "confidence": 0.0,
-            "explanation": (
-                "AI API key unavailable. "
-                "Please investigate manually."
+    # Keep AI input manageable.
+    ai_items = anomaly_items[:MAX_AI_ANOMALIES]
+
+    remaining_items = anomaly_items[MAX_AI_ANOMALIES:]
+
+    try:
+        model = ChatOpenAI(
+            model=os.getenv(
+                "OPENAI_MODEL",
+                "gpt-4.1-mini"
             ),
-            "requires_human_approval": True
-        } for item in anomalies.get("anomalies", [])]
+            temperature=0,
+            timeout=REQUEST_TIMEOUT,
+            max_retries=MAX_RETRIES
+        )
 
-    from langchain_openai import ChatOpenAI
-
-    model = ChatOpenAI(
-        model=os.getenv(
-            "OPENAI_MODEL",
-            "gpt-4.1-mini"
-        ),
-        temperature=0
-    )
-
-    structured_model = model.with_structured_output(
-        CorrectionRecommendation
-    )
-
-    for item in anomalies.get("anomalies", []):
+        structured_model = model.with_structured_output(
+            RecommendationBatch
+        )
 
         prompt = f"""
-        You are a professional data quality analyst.
+You are a professional data quality analyst.
 
-        Analyze this data issue:
+Analyze the following dataset anomalies and provide
+one recommendation for each anomaly.
 
-        {json.dumps(item, default=str)}
+ANOMALIES:
+{json.dumps(ai_items, default=str)}
 
-        Dataset profile:
+DATASET PROFILE:
+{json.dumps(profile, default=str)}
 
-        {json.dumps(profile, default=str)}
+RULES:
+1. Never invent missing information.
+2. Never assume unusual values are incorrect.
+3. Never invent transaction values.
+4. Never recommend silent deletion.
+5. Every correction requires human approval.
+6. If the correct value cannot be established,
+   recommend manual investigation.
+7. Return one recommendation for every supplied anomaly.
+8. Keep explanations concise.
+9. Confidence must be between 0 and 1.
+"""
 
-        Recommend a safe correction or investigation action.
+        result = structured_model.invoke(prompt)
 
-        Rules:
-        - Never invent missing information.
-        - Never assume an unusual value is incorrect.
-        - Do not invent transaction values.
-        - Never recommend silent deletion.
-        - Require human approval for every correction.
-        - If the correct value cannot be established,
-          recommend manual investigation.
-        """
+        recommendations = [
+            recommendation.model_dump()
+            for recommendation in result.recommendations
+        ]
 
-        try:
+        # If the model returns fewer recommendations,
+        # manually flag the unmatched anomalies.
+        if len(recommendations) < len(ai_items):
+            for item in ai_items[len(recommendations):]:
+                recommendations.append(
+                    manual_recommendation(
+                        item,
+                        "AI did not return a recommendation "
+                        "for this anomaly."
+                    )
+                )
 
-            result = structured_model.invoke(prompt)
-
+        # Anomalies beyond the batch limit are not sent to AI.
+        for item in remaining_items:
             recommendations.append(
-                result.model_dump()
+                manual_recommendation(
+                    item,
+                    "AI batch limit reached. "
+                    "Manual investigation required."
+                )
             )
 
-        except Exception as e:
+        return recommendations
 
-            recommendations.append({
-                "issue": item["reason"],
-                "recommended_action": "Manual investigation",
-                "suggested_value": None,
-                "confidence": 0.0,
-                "explanation": str(e),
-                "requires_human_approval": True
-            })
+    except Exception as error:
 
-    return recommendations
+        logger.exception(
+            "AI recommendation generation failed"
+        )
+
+        return [
+            manual_recommendation(
+                item,
+                f"AI service unavailable: {type(error).__name__}. "
+                "Please investigate manually."
+            )
+            for item in anomaly_items
+        ]

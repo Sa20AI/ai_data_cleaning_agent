@@ -308,3 +308,988 @@ RuntimeError: Example failure
 2026-12-23 23:39:50 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
 2026-12-23 23:39:50 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0006 seconds
 2026-12-23 23:39:50 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 3.78 seconds | Status: passed | Rows processed: 10000
+2026-12-24 21:02:45 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-24 21:02:45 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-24 21:02:45 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0481 seconds
+2026-12-24 21:02:45 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-24 21:02:49 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 4.0494 seconds
+2026-12-24 21:02:49 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 10000 -> 10000 | Columns: 8 -> 8
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.7317 seconds
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0121 seconds
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0211 seconds
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0013 seconds
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0005 seconds
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-24 21:02:50 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 4.90 seconds | Status: passed | Rows processed: 10000
+2026-12-24 21:16:19 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-24 21:16:19 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-24 21:16:19 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0351 seconds
+2026-12-24 21:16:19 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-24 21:16:22 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 3.2979 seconds
+2026-12-24 21:16:22 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 10000 -> 10000 | Columns: 8 -> 8
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.7135 seconds
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0105 seconds
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0254 seconds
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0044 seconds
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0016 seconds
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0039 seconds
+2026-12-24 21:16:23 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 4.13 seconds | Status: passed | Rows processed: 10000
+2026-12-24 21:39:15 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-24 21:39:15 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-24 21:39:15 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0322 seconds
+2026-12-24 21:39:15 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-24 21:39:19 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 3.7348 seconds
+2026-12-24 21:39:19 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 10000 -> 10000 | Columns: 8 -> 8
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.7562 seconds
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0108 seconds
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0173 seconds
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0019 seconds
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0006 seconds
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0003 seconds
+2026-12-24 21:39:20 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 4.58 seconds | Status: passed | Rows processed: 10000
+2026-12-24 21:40:52 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-24 21:40:52 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-24 21:40:52 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0171 seconds
+2026-12-24 21:40:52 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 2.7303 seconds
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 1000 -> 1000 | Columns: 2 -> 2
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.3334 seconds
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0078 seconds
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0005 seconds
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0004 seconds
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0004 seconds
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0004 seconds
+2026-12-24 21:40:55 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 3.11 seconds | Status: passed | Rows processed: 1000
+2026-12-24 21:41:26 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-24 21:41:26 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-24 21:41:26 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0437 seconds
+2026-12-24 21:41:26 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-24 21:41:28 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 2.5327 seconds
+2026-12-24 21:41:28 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 10000 -> 10000 | Columns: 8 -> 8
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.7167 seconds
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0117 seconds
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0198 seconds
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0011 seconds
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0004 seconds
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0003 seconds
+2026-12-24 21:41:29 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 3.35 seconds | Status: passed | Rows processed: 10000
+2026-12-24 22:32:31 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-24 22:32:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-24 22:32:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0457 seconds
+2026-12-24 22:32:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-24 22:32:34 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 3.5854 seconds
+2026-12-24 22:32:34 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 10000 -> 10000 | Columns: 8 -> 8
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.6152 seconds
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0073 seconds
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0145 seconds
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0007 seconds
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0002 seconds
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0006 seconds
+2026-12-24 22:32:35 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 4.30 seconds | Status: passed | Rows processed: 10000
+2026-12-27 12:52:17 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-27 12:52:17 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:52:17 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0648 seconds
+2026-12-27 12:52:17 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:52:21 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 4.0520 seconds
+2026-12-27 12:52:21 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 10000 -> 10000 | Columns: 8 -> 8
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 1.1613 seconds
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0237 seconds
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0317 seconds
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0018 seconds
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0004 seconds
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0006 seconds
+2026-12-27 12:52:22 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 5.39 seconds | Status: passed | Rows processed: 10000
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0108 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0006 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0155 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0026 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0125 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0006 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0003 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0005 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0006 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.09 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0055 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0005 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0098 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0056 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0100 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0006 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0004 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0004 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0003 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.07 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0094 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0006 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0105 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0023 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0120 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0006 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0003 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0003 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0007 seconds
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.06 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:54:30 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0052 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0004 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0110 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0024 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0109 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0006 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0004 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0002 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0003 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.14 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0051 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0005 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0133 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0032 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0094 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0007 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0004 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0022 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0004 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.07 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0055 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0006 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0125 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0026 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0109 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0006 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0003 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0003 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0005 seconds
+2026-12-27 12:54:31 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.07 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:54:32 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:54:32 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | 
+2026-12-27 12:54:32 | INFO | ai_data_cleaning_agent | Testing agent logging | 
+2026-12-27 12:54:32 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: cafe_sales.csv
+2026-12-27 12:54:32 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 2.50 seconds | Pipeline completed successfully
+2026-12-27 12:54:32 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Duplicate removal | Rows: 100 -> 90 | Columns: 5 -> 5
+2026-12-27 12:54:32 | WARNING | ai_data_cleaning_agent | Missing values detected | Column: customer_name
+2026-12-27 12:54:32 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:54:32 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0006 seconds
+2026-12-27 12:54:32 | INFO | ai_data_cleaning_agent | AGENT STARTED | Test Agent | 
+2026-12-27 12:54:32 | ERROR | ai_data_cleaning_agent | AGENT FAILED | Test Agent | Execution time: 0.0007 seconds | Test error
+Traceback (most recent call last):
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\src\monitoring.py", line 166, in monitor_execution
+    yield
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\tests\test_monitoring.py", line 93, in test_execution_monitor_handles_errors
+    raise ValueError("Test error")
+ValueError: Test error
+2026-12-27 12:54:32 | ERROR | ai_data_cleaning_agent | AGENT FAILED | Test Agent | Example failure
+Traceback (most recent call last):
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\tests\test_monitoring.py", line 99, in test_agent_failure_logging
+    raise RuntimeError("Example failure")
+RuntimeError: Example failure
+2026-12-27 12:55:14 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-27 12:55:15 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:55:15 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0581 seconds
+2026-12-27 12:55:15 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:55:18 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 3.3321 seconds
+2026-12-27 12:55:18 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 10000 -> 10000 | Columns: 8 -> 8
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 1.1728 seconds
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0163 seconds
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0321 seconds
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.1166 seconds
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0014 seconds
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0009 seconds
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0007 seconds
+2026-12-27 12:55:19 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 4.78 seconds | Status: passed | Rows processed: 10000
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0057 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0005 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0159 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0014 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0053 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.05 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0027 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0051 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0014 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0048 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0040 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0003 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0075 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0012 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0080 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0004 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0003 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.04 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0027 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0043 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0011 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0046 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.08 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0030 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0049 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0027 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0048 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0026 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0069 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0017 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0053 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0003 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0003 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:40 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 12:58:41 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:58:41 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | 
+2026-12-27 12:58:41 | INFO | ai_data_cleaning_agent | Testing agent logging | 
+2026-12-27 12:58:41 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: cafe_sales.csv
+2026-12-27 12:58:41 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 2.50 seconds | Pipeline completed successfully
+2026-12-27 12:58:41 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Duplicate removal | Rows: 100 -> 90 | Columns: 5 -> 5
+2026-12-27 12:58:41 | WARNING | ai_data_cleaning_agent | Missing values detected | Column: customer_name
+2026-12-27 12:58:41 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 12:58:41 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0002 seconds
+2026-12-27 12:58:41 | INFO | ai_data_cleaning_agent | AGENT STARTED | Test Agent | 
+2026-12-27 12:58:41 | ERROR | ai_data_cleaning_agent | AGENT FAILED | Test Agent | Execution time: 0.0003 seconds | Test error
+Traceback (most recent call last):
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\src\monitoring.py", line 166, in monitor_execution
+    yield
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\tests\test_monitoring.py", line 93, in test_execution_monitor_handles_errors
+    raise ValueError("Test error")
+ValueError: Test error
+2026-12-27 12:58:41 | ERROR | ai_data_cleaning_agent | AGENT FAILED | Test Agent | Example failure
+Traceback (most recent call last):
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\tests\test_monitoring.py", line 99, in test_agent_failure_logging
+    raise RuntimeError("Example failure")
+RuntimeError: Example failure
+2026-12-27 13:09:42 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-27 13:09:42 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:09:42 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0604 seconds
+2026-12-27 13:09:42 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:09:45 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 3.6239 seconds
+2026-12-27 13:09:45 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:09:46 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 10000 -> 10000 | Columns: 8 -> 8
+2026-12-27 13:09:46 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 1.0245 seconds
+2026-12-27 13:09:46 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:09:46 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0164 seconds
+2026-12-27 13:09:46 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:09:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.1817 seconds
+2026-12-27 13:09:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:09:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.1133 seconds
+2026-12-27 13:09:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:09:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0246 seconds
+2026-12-27 13:09:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:09:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0004 seconds
+2026-12-27 13:09:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:09:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0004 seconds
+2026-12-27 13:09:47 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 5.09 seconds | Status: passed | Rows processed: 10000
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0056 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0004 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0132 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0013 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0054 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0005 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.05 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0034 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0047 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0012 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0069 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0004 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0026 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0043 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0013 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0103 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0025 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0044 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0011 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0051 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.08 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0026 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0058 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0018 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0060 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0028 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0088 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0017 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0064 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0004 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.04 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | Testing agent logging | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: cafe_sales.csv
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 2.50 seconds | Pipeline completed successfully
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Duplicate removal | Rows: 100 -> 90 | Columns: 5 -> 5
+2026-12-27 13:16:47 | WARNING | ai_data_cleaning_agent | Missing values detected | Column: customer_name
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0003 seconds
+2026-12-27 13:16:47 | INFO | ai_data_cleaning_agent | AGENT STARTED | Test Agent | 
+2026-12-27 13:16:47 | ERROR | ai_data_cleaning_agent | AGENT FAILED | Test Agent | Execution time: 0.0003 seconds | Test error
+Traceback (most recent call last):
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\src\monitoring.py", line 166, in monitor_execution
+    yield
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\tests\test_monitoring.py", line 93, in test_execution_monitor_handles_errors
+    raise ValueError("Test error")
+ValueError: Test error
+2026-12-27 13:16:47 | ERROR | ai_data_cleaning_agent | AGENT FAILED | Test Agent | Example failure
+Traceback (most recent call last):
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\tests\test_monitoring.py", line 99, in test_agent_failure_logging
+    raise RuntimeError("Example failure")
+RuntimeError: Example failure
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0052 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0004 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0128 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0023 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0051 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.05 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0026 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0046 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0014 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0052 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0006 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0025 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0044 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0014 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0060 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0001 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0003 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0003 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0026 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0041 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0012 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0045 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0004 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.08 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0026 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0046 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0014 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0056 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0005 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0027 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0050 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0023 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0047 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0003 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | Testing agent logging | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: cafe_sales.csv
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 2.50 seconds | Pipeline completed successfully
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Duplicate removal | Rows: 100 -> 90 | Columns: 5 -> 5
+2026-12-27 13:21:56 | WARNING | ai_data_cleaning_agent | Missing values detected | Column: customer_name
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0003 seconds
+2026-12-27 13:21:56 | INFO | ai_data_cleaning_agent | AGENT STARTED | Test Agent | 
+2026-12-27 13:21:56 | ERROR | ai_data_cleaning_agent | AGENT FAILED | Test Agent | Execution time: 0.0003 seconds | Test error
+Traceback (most recent call last):
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\src\monitoring.py", line 166, in monitor_execution
+    yield
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\tests\test_monitoring.py", line 93, in test_execution_monitor_handles_errors
+    raise ValueError("Test error")
+ValueError: Test error
+2026-12-27 13:21:56 | ERROR | ai_data_cleaning_agent | AGENT FAILED | Test Agent | Example failure
+Traceback (most recent call last):
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\tests\test_monitoring.py", line 99, in test_agent_failure_logging
+    raise RuntimeError("Example failure")
+RuntimeError: Example failure
+2026-12-27 13:22:37 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-27 13:22:37 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 13:22:37 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0599 seconds
+2026-12-27 13:22:37 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 13:22:40 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 3.6163 seconds
+2026-12-27 13:22:40 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 10000 -> 10000 | Columns: 8 -> 8
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 1.2322 seconds
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0166 seconds
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.1727 seconds
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0969 seconds
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0006 seconds
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0244 seconds
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0005 seconds
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0005 seconds
+2026-12-27 13:22:42 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 5.27 seconds | Status: passed | Rows processed: 10000
+2026-12-27 14:55:41 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: data/raw/dirty_cafe_sales.csv
+2026-12-27 14:55:41 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 14:55:41 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0636 seconds
+2026-12-27 14:55:41 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 14:55:45 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 3.8163 seconds
+2026-12-27 14:55:45 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 14:55:45 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 10000 -> 10000 | Columns: 8 -> 8
+2026-12-27 14:55:45 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.8064 seconds
+2026-12-27 14:55:45 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 14:55:45 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0105 seconds
+2026-12-27 14:55:45 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.1566 seconds
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0590 seconds
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0004 seconds
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0185 seconds
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0004 seconds
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0003 seconds
+2026-12-27 14:55:46 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 4.96 seconds | Status: passed | Rows processed: 10000
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0055 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0005 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0090 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0014 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0054 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.04 seconds | Status: passed | Rows processed: 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0027 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0062 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0012 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0053 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0026 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0003 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0049 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0017 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0051 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0030 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0047 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0012 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0047 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.08 seconds | Status: passed | Rows processed: 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0026 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0053 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0013 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0046 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: Uploaded dataset
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Profiling Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Profiling Agent | Execution time: 0.0036 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Planning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Planning Agent | Execution time: 0.0003 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Data cleaning | Rows: 4 -> 4 | Columns: 4 -> 4
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0047 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Validation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Validation Agent | Execution time: 0.0014 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Anomaly Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Anomaly Detection Agent | Execution time: 0.0057 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Data Drift Detection Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Data Drift Detection Agent | Execution time: 0.0003 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Drift Recommendation Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Drift Recommendation Agent | Execution time: 0.0001 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Root Cause Analysis Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Root Cause Analysis Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Supervisor Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Supervisor Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT STARTED | Reporting Agent | 
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Reporting Agent | Execution time: 0.0002 seconds
+2026-12-27 14:58:58 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 0.03 seconds | Status: passed | Rows processed: 4
+2026-12-27 14:58:59 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 14:58:59 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | 
+2026-12-27 14:58:59 | INFO | ai_data_cleaning_agent | Testing agent logging | 
+2026-12-27 14:58:59 | INFO | ai_data_cleaning_agent | PIPELINE STARTED | Dataset: cafe_sales.csv
+2026-12-27 14:58:59 | INFO | ai_data_cleaning_agent | PIPELINE COMPLETED | Execution time: 2.50 seconds | Pipeline completed successfully
+2026-12-27 14:58:59 | INFO | ai_data_cleaning_agent | DATASET AUDIT | Operation: Duplicate removal | Rows: 100 -> 90 | Columns: 5 -> 5
+2026-12-27 14:58:59 | WARNING | ai_data_cleaning_agent | Missing values detected | Column: customer_name
+2026-12-27 14:58:59 | INFO | ai_data_cleaning_agent | AGENT STARTED | Cleaning Agent | 
+2026-12-27 14:58:59 | INFO | ai_data_cleaning_agent | AGENT COMPLETED | Cleaning Agent | Execution time: 0.0004 seconds
+2026-12-27 14:58:59 | INFO | ai_data_cleaning_agent | AGENT STARTED | Test Agent | 
+2026-12-27 14:58:59 | ERROR | ai_data_cleaning_agent | AGENT FAILED | Test Agent | Execution time: 0.0005 seconds | Test error
+Traceback (most recent call last):
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\src\monitoring.py", line 166, in monitor_execution
+    yield
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\tests\test_monitoring.py", line 93, in test_execution_monitor_handles_errors
+    raise ValueError("Test error")
+ValueError: Test error
+2026-12-27 14:58:59 | ERROR | ai_data_cleaning_agent | AGENT FAILED | Test Agent | Example failure
+Traceback (most recent call last):
+  File "C:\Users\Dell\Downloads\ai_data_cleaning_agent\ai_data_cleaning_agent\tests\test_monitoring.py", line 99, in test_agent_failure_logging
+    raise RuntimeError("Example failure")
+RuntimeError: Example failure

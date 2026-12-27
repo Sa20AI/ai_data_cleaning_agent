@@ -5,6 +5,7 @@ import json
 import os
 import time
 
+from pathlib import Path
 from typing import Any, TypedDict
 
 import pandas as pd
@@ -18,6 +19,10 @@ from .validation import validate_dataframe
 from .reporting import build_report
 from .anomaly_detection import detect_anomalies
 from .root_cause_agent import analyze_root_causes
+from .drift_detection import detect_drift, load_baseline
+from .drift_recommendation_agent import (
+    generate_drift_recommendations,
+)
 
 from .monitoring import (
     monitor_execution,
@@ -76,6 +81,10 @@ class AgentState(TypedDict, total=False):
     validation: dict[str, Any]
 
     anomalies: dict[str, Any]
+
+    drift_result: dict[str, Any]
+
+    drift_recommendations: dict[str, Any]
 
     root_cause_result: dict[str, Any]
 
@@ -314,7 +323,118 @@ def anomaly_node(state):
 
 
 # =====================================================
-# 8. ROOT CAUSE ANALYSIS NODE
+# 8. DATA DRIFT DETECTION NODE
+# =====================================================
+
+def drift_node(state):
+
+    with monitor_execution("Data Drift Detection Agent"):
+
+        config = state.get("config", {})
+
+        drift_config = config.get(
+            "drift_detection",
+            {}
+        )
+
+        if not drift_config.get("enabled", True):
+
+            return {
+                "drift_result": {
+                    "overall_status": "Disabled",
+                    "drift_detected": False,
+                    "total_drift_issues": 0,
+                    "severity_counts": {},
+                    "drift_results": [],
+                    "message": "Data drift detection is disabled."
+                }
+            }
+
+        baseline_name = drift_config.get(
+            "baseline_name"
+        )
+
+        if not baseline_name:
+
+            source_path = (
+                config.get("source", {}).get("path")
+                or "uploaded_dataset"
+            )
+
+            baseline_name = Path(
+                source_path
+            ).stem
+
+        if not baseline_name:
+            baseline_name = "uploaded_dataset"
+
+        cleaned_df = state["cleaned_df"]
+
+        try:
+
+            baseline = load_baseline(
+                baseline_name
+            )
+
+        except FileNotFoundError:
+
+            return {
+                "drift_result": {
+                    "dataset_name": baseline_name,
+                    "overall_status": "Baseline Not Found",
+                    "drift_detected": False,
+                    "total_drift_issues": 0,
+                    "severity_counts": {},
+                    "added_columns": [],
+                    "removed_columns": [],
+                    "drift_results": [],
+                    "message": (
+                        "No baseline exists for this dataset. "
+                        "Create a baseline from the cleaned dataset "
+                        "using the Streamlit application."
+                    )
+                }
+            }
+
+        drift_result = detect_drift(
+            cleaned_df,
+            baseline,
+        )
+
+        drift_result["message"] = (
+            "Current cleaned dataset compared against "
+            "the saved historical baseline."
+        )
+
+        return {
+            "drift_result": drift_result
+        }
+
+
+# =====================================================
+# 9. DRIFT RECOMMENDATION NODE
+# =====================================================
+
+def drift_recommendation_node(state):
+
+    with monitor_execution("Drift Recommendation Agent"):
+
+        drift_result = state.get(
+            "drift_result",
+            {}
+        )
+
+        recommendations = generate_drift_recommendations(
+            drift_result
+        )
+
+        return {
+            "drift_recommendations": recommendations
+        }
+
+
+# =====================================================
+# 10. ROOT CAUSE ANALYSIS NODE
 # =====================================================
 
 def root_cause_node(state):
@@ -340,7 +460,7 @@ def root_cause_node(state):
 
 
 # =====================================================
-# 9. SUPERVISOR NODE
+# 11. SUPERVISOR NODE
 # =====================================================
 
 def supervisor_node(state):
@@ -391,7 +511,7 @@ def supervisor_node(state):
 
 
 # =====================================================
-# 10. REPORTING NODE
+# 12. REPORTING NODE
 # =====================================================
 
 def report_node(state):
@@ -407,9 +527,18 @@ def report_node(state):
             state.get("cleaning_audit", {}),
         )
 
-        # Include root cause findings in final report.
         report["root_cause_analysis"] = state.get(
             "root_cause_result",
+            {}
+        )
+
+        report["data_drift_analysis"] = state.get(
+            "drift_result",
+            {}
+        )
+
+        report["drift_recommendations"] = state.get(
+            "drift_recommendations",
             {}
         )
 
@@ -419,20 +548,19 @@ def report_node(state):
 
 
 # =====================================================
-# 11. CONDITIONAL ROUTING
+# 13. CONDITIONAL ROUTING
 # =====================================================
 
 def route(state):
 
     if state.get("status") == "retry":
-
         return "clean"
 
     return "report"
 
 
 # =====================================================
-# 12. BUILD LANGGRAPH WORKFLOW
+# 14. BUILD LANGGRAPH WORKFLOW
 # =====================================================
 
 def build_graph():
@@ -464,6 +592,16 @@ def build_graph():
     graph.add_node(
         "anomaly",
         anomaly_node
+    )
+
+    graph.add_node(
+        "drift",
+        drift_node
+    )
+
+    graph.add_node(
+        "drift_recommendation",
+        drift_recommendation_node
     )
 
     graph.add_node(
@@ -507,6 +645,16 @@ def build_graph():
 
     graph.add_edge(
         "anomaly",
+        "drift"
+    )
+
+    graph.add_edge(
+        "drift",
+        "drift_recommendation"
+    )
+
+    graph.add_edge(
+        "drift_recommendation",
         "root_cause"
     )
 
@@ -533,21 +681,12 @@ def build_graph():
 
 
 # =====================================================
-# 13. RUN PIPELINE WITH MONITORING
+# 15. RUN PIPELINE WITH MONITORING
 # =====================================================
 
 def run_pipeline(df, config):
 
     start_time = time.perf_counter()
-
-    dataset_name = config.get(
-        "source", {}
-    ).get(
-        "path",
-        "Uploaded dataset"
-    )
-
-    log_pipeline_start(dataset_name)
 
     try:
 
@@ -570,6 +709,15 @@ def run_pipeline(df, config):
             raise TypeError(
                 "Configuration must be a dictionary."
             )
+
+        dataset_name = config.get(
+            "source", {}
+        ).get(
+            "path",
+            "Uploaded dataset"
+        )
+
+        log_pipeline_start(dataset_name)
 
         graph = build_graph()
 

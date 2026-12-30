@@ -308,3 +308,49 @@ def test_unclear_date_is_read_to_fit_the_other_dates(unclear, expected):
         pd.DataFrame({"order_date": dates, "n": range(12)}), {"dayfirst": False})
     assert cleaned["order_date"].iloc[4] == pd.Timestamp(expected)
     assert any("fits the other dates" in note for note in audit["notes"])
+
+
+def test_two_missing_inputs_are_estimated_as_a_pair_that_occurs(cafe):
+    raw, cleaned, audit = cafe
+    prices = pd.to_numeric(raw["Price Per Unit"], errors="coerce").dropna().unique()
+    assert set(cleaned["price_per_unit"].dropna()) <= set(prices)
+    assert set(cleaned["quantity"].dropna()) <= {1, 2, 3, 4, 5}
+
+
+def test_ai_advice_to_leave_blank_still_labels_categories():
+    raw = pd.DataFrame({
+        "order_id": range(100, 140),
+        "payment": ["Cash", "Card", None, "Cash"] * 10,
+        "joined": [f"2024-0{i % 9 + 1}-11" if i % 5 else None for i in range(40)],
+        "score": [i if i % 4 else None for i in range(40)],
+    })
+    advice = {c: {"missing": "leave_blank"} for c in raw}
+    cleaned, _ = auto_clean(raw, {"column_advice": advice})
+    assert (cleaned["payment"] == "Unknown").sum() == 10
+    assert cleaned["score"].isna().sum() == 10 and cleaned["joined"].isna().sum() == 8
+
+
+def test_the_ai_is_told_when_it_sees_only_a_sample():
+    brief = build_brief(pd.DataFrame({"order_id": range(6000), "size": ["S", "M"] * 3000}))
+    assert (brief["rows_in_table"], brief["rows_sampled"]) == (6000, 5000)
+
+
+def test_ai_corrections_keep_related_columns_in_step():
+    teams = ["Reds", "Blues", "Greens", "Old Name", "New Name"]
+    raw = pd.DataFrame({
+        "id": range(60),
+        "home": [teams[i % 5] for i in range(60)],
+        "away": [teams[(i + 1) % 5] for i in range(60)],
+    })
+    raw["winner"] = raw["home"].where(raw["id"] % 2 == 0, raw["away"])
+    raw["colour"] = ["Old Name", "Teal", "Pink"] * 20
+    advice = {
+        "home": {"corrections": {"Old Name": "New Name"}},
+        "away": {"corrections": {"New Name": "Old Name"}},
+    }
+    cleaned, audit = auto_clean(raw, {"column_advice": advice})
+    for column in ("home", "away", "winner"):
+        assert "Old Name" not in set(cleaned[column])
+    assert ((cleaned["winner"] == cleaned["home"]) | (cleaned["winner"] == cleaned["away"])).all()
+    assert (cleaned["colour"] == "Old Name").sum() == 20
+    assert any("'away'" in note for note in audit["notes"])

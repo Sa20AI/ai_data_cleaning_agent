@@ -488,8 +488,49 @@ def _category_mapping(series, kind, allow_typos):
     return mapping, typos
 
 
+def _agreed_corrections(df, kinds, advice):
+    """Check the AI's corrections against the data and keep related columns in step.
+
+    A team renamed in 'home_team' must also be renamed in 'winner', so each accepted
+    correction applies to every column that draws on the same set of values.
+    """
+    values = {
+        c: set(df[c].dropna().astype(str))
+        for c, k in kinds.items() if k in LABEL_KINDS and _is_text(df[c])
+    }
+    agreed = {c: {} for c in values}
+    ignored = {}
+    for column, item in advice.items():
+        for old, new in (item.get("corrections") or {}).items():
+            mine = values.get(column, set())
+            related = [
+                c for c, other in values.items() if c == column or (
+                    kinds[c] == kinds[column]
+                    and len(mine & other) >= max(3, 0.5 * min(len(mine), len(other)))
+                )
+            ] if old in mine and new in mine and old != new else []
+            clash = any(
+                agreed[c].get(old, new) != new or new in agreed[c] or old in agreed[c].values()
+                for c in related
+            )
+            if not related or clash:
+                ignored[column] = ignored.get(column, 0) + 1
+                continue
+            for c in related:
+                if old in values[c]:
+                    agreed[c][old] = new
+    return agreed, ignored
+
+
 def _standardise_categories(df, kinds, plan, audit, notes):
     explicit = {normalize_name(k): v for k, v in (plan.get("category_mappings") or {}).items()}
+
+    mapped = df.copy()
+    for column, mapping in explicit.items():
+        if column in mapped and _is_text(mapped[column]):
+            mapped[column] = map_strings(
+                mapped[column], lambda v, mapping=mapping: mapping.get(v, v))
+    agreed, ignored = _agreed_corrections(mapped, kinds, plan.get("column_advice", {}))
 
     for column, kind in kinds.items():
         if not _is_text(df[column]):
@@ -506,19 +547,11 @@ def _standardise_categories(df, kinds, plan, audit, notes):
         if explicit.get(column):
             apply(explicit[column], "Applied your category mapping", "Set in the configuration.")
 
-        present = set(df[column].dropna().astype(str))
-        advice = plan.get("column_advice", {}).get(column, {})
-        checked = {
-            old: new for old, new in (advice.get("corrections") or {}).items()
-            if old in present and new in present and old != new
-        }
-        checked = {old: new for old, new in checked.items() if new not in checked}
-        ignored = len(advice.get("corrections") or {}) - len(checked)
-        if ignored:
-            notes.append(f"Ignored {_plural(ignored, 'AI correction')} for '{column}' "
-                         "that did not match existing values.")
-        if checked and kind in LABEL_KINDS:
-            apply(checked, "Merged values the AI matched",
+        if ignored.get(column):
+            notes.append(f"Ignored {_plural(ignored[column], 'AI correction')} for '{column}' "
+                         "that did not fit the existing values.")
+        if agreed.get(column):
+            apply(agreed[column], "Merged values the AI matched",
                   "The AI judged these to mean the same thing.", "medium")
 
         if kind in LABEL_KINDS:
@@ -683,6 +716,29 @@ def _recover_by_arithmetic(df, relationships, audit, tally, estimated=False):
     return total
 
 
+def _estimate_known_pairs(df, relationships, audit, estimated):
+    """When both inputs of a formula are missing, reuse the pair seen most often
+    with the same result, so the estimate is a combination that really occurs."""
+    for rel in relationships:
+        a, b, c = rel["a"], rel["b"], rel["result"]
+        gaps = df[a].isna() & df[b].isna() & df[c].notna()
+        if not gaps.any():
+            continue
+        known = df[[a, b, c]].dropna().astype(float).round(6)
+        value = known[a] * known[b] if rel["op"] == "×" else known[a] + known[b]
+        known = known[(value - known[c]).abs() <= 0.011]
+        pairs = (
+            known.value_counts().rename("n").reset_index()
+            .sort_values(["n", a, b], ascending=False, kind="stable")
+            .drop_duplicates(c).set_index(c)
+        )
+        results = df[c].astype(float).round(6).where(gaps)
+        for column in (a, b):
+            _fill(df, column, results.map(pairs[column]), "Estimated from similar rows",
+                  f"Most common {a} and {b} among rows with the same {c}.",
+                  audit, estimated, "medium", "Estimation")
+
+
 def find_meaningful_blanks(df, kinds) -> dict[str, str]:
     """Find columns that are blank for a reason, such as "how was the player out"
     when nobody was out. Filling those would invent facts.
@@ -836,6 +892,17 @@ def _estimate_gaps(df, kinds, plan, audit, estimated, labelled, relationships, s
     default = plan.get("default_missing_strategy", "preserve")
     smart = plan.get("gap_filling", "smart") == "smart" and not plan.get("cautious")
 
+    if smart:
+        advice = plan.get("column_advice", {})
+        _estimate_known_pairs(df, [
+            rel for rel in relationships
+            if not any(
+                c in skip or c in strategies or default != "preserve"
+                or advice.get(c, {}).get("missing") == "leave_blank"
+                for c in (rel["a"], rel["b"])
+            )
+        ], audit, estimated)
+
     # Estimate the inputs of a formula first, then calculate its result.
     results = {rel["result"] for rel in relationships}
     for column in sorted(df.columns, key=lambda c: c in results):
@@ -852,7 +919,8 @@ def _estimate_gaps(df, kinds, plan, audit, estimated, labelled, relationships, s
 
         kind, share = kinds.get(column, "text"), gaps / len(df)
         advice = plan.get("column_advice", {}).get(column, {}).get("missing")
-        if advice == "leave_blank":
+        # The label Unknown is not a made-up value, so categories still get it.
+        if advice == "leave_blank" and kind not in LABEL_KINDS:
             continue
 
         if kind == "numeric" and share <= 0.6 and df[column].notna().sum() >= 5:
@@ -884,7 +952,8 @@ def _estimate_gaps(df, kinds, plan, audit, estimated, labelled, relationships, s
 
         elif kind in LABEL_KINDS and share <= 0.6:
             shares = df[column].value_counts(normalize=True)
-            if share <= 0.05 and len(shares) and shares.iloc[0] >= 0.8:
+            if advice != "leave_blank" and share <= 0.05 and \
+                    len(shares) and shares.iloc[0] >= 0.8:
                 value = shares.index[0]
                 reason = f"{shares.iloc[0]:.0%} of rows have this value."
                 action = "Filled with the usual value"

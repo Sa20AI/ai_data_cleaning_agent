@@ -1,0 +1,3733 @@
+{
+  "created_at_utc": "2026-12-30T10:00:34.342322+00:00",
+  "input_rows": 260920,
+  "input_columns": 17,
+  "duplicate_rows_detected": 0,
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "original_rows": 260920,
+    "cleaned_rows": 260920,
+    "original_columns": 17,
+    "cleaned_columns": 17
+  },
+  "anomaly_detection": {
+    "total_anomalies": 162,
+    "anomalies": [
+      {
+        "row": 15417,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 15418,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 15419,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 15420,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 15421,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 15422,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 15423,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 15424,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 15425,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 15426,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 15427,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 30957,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 30958,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 30959,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 30960,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 30961,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 30962,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 30963,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 30964,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 30965,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78042,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78043,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78044,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78045,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78046,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78047,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78048,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78049,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78050,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78051,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78052,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78053,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 78054,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81211,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81212,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81213,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81214,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81215,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81216,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81217,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81218,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81219,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81220,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81221,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 81222,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99050,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99051,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99052,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99053,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99054,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99055,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99056,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99057,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99058,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99059,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99060,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 99061,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113497,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113498,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113499,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113500,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113501,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113502,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113503,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113504,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113505,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113506,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 113507,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144690,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144691,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144692,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144693,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144694,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144695,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144696,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144697,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144698,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144699,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144700,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144701,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 144702,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167178,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167179,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167180,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167181,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167182,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167183,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167184,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167185,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167186,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167187,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167188,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 167189,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 176910,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 176911,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 176912,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 176913,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 176914,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 176915,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 176916,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 179552,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 179553,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 179554,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 179555,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 179556,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 179557,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 184133,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 184134,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 184135,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 184136,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 184137,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 184138,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 184139,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185360,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185361,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185362,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185363,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185364,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185365,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185366,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185367,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185368,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185369,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185370,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185371,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185372,
+        "column": "inning",
+        "value": 5.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185373,
+        "column": "inning",
+        "value": 5.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185374,
+        "column": "inning",
+        "value": 5.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185375,
+        "column": "inning",
+        "value": 5.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185376,
+        "column": "inning",
+        "value": 5.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185377,
+        "column": "inning",
+        "value": 5.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185378,
+        "column": "inning",
+        "value": 5.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185379,
+        "column": "inning",
+        "value": 5.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185380,
+        "column": "inning",
+        "value": 6.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185381,
+        "column": "inning",
+        "value": 6.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185382,
+        "column": "inning",
+        "value": 6.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 185383,
+        "column": "inning",
+        "value": 6.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192626,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192627,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192628,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192629,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192630,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192631,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192632,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192633,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192634,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192635,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192636,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 192637,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198493,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198494,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198495,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198496,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198497,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198498,
+        "column": "inning",
+        "value": 3.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198499,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198500,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198501,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198502,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198503,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 198504,
+        "column": "inning",
+        "value": 4.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      },
+      {
+        "row": 98231,
+        "column": "extra_runs",
+        "value": 7.0,
+        "reason": "Outside the plausible range",
+        "severity": "High"
+      }
+    ]
+  },
+  "cleaning_audit": {
+    "mode": "auto",
+    "steps": [
+      {
+        "stage": "Consistency",
+        "action": "Merged values the AI matched",
+        "column": "batting_team",
+        "count": 43332,
+        "reason": "The AI judged these to mean the same thing.",
+        "risk": "medium"
+      },
+      {
+        "stage": "Consistency",
+        "action": "Merged values the AI matched",
+        "column": "bowling_team",
+        "count": 43136,
+        "reason": "The AI judged these to mean the same thing.",
+        "risk": "medium"
+      },
+      {
+        "action": "summary",
+        "rows_before": 260920,
+        "rows_after": 260920,
+        "columns_before": 17,
+        "columns_after": 17,
+        "missing_found": 994301,
+        "recovered": 0,
+        "estimated": 0,
+        "labelled": 0,
+        "missing_cells_after": 994301
+      }
+    ],
+    "summary": {
+      "action": "summary",
+      "rows_before": 260920,
+      "rows_after": 260920,
+      "columns_before": 17,
+      "columns_after": 17,
+      "missing_found": 994301,
+      "recovered": 0,
+      "estimated": 0,
+      "labelled": 0,
+      "missing_cells_after": 994301
+    },
+    "kinds": {
+      "match_id": "identifier",
+      "inning": "numeric",
+      "batting_team": "category",
+      "bowling_team": "category",
+      "over": "numeric",
+      "ball": "numeric",
+      "batter": "text",
+      "bowler": "text",
+      "non_striker": "text",
+      "batsman_runs": "numeric",
+      "extra_runs": "numeric",
+      "total_runs": "numeric",
+      "extras_type": "category",
+      "is_wicket": "numeric",
+      "player_dismissed": "text",
+      "dismissal_kind": "category",
+      "fielder": "text"
+    },
+    "relationships": [
+      {
+        "result": "total_runs",
+        "a": "batsman_runs",
+        "b": "extra_runs",
+        "op": "+",
+        "rows_checked": 5000,
+        "rows_matching": 5000
+      }
+    ],
+    "leftovers": [
+      {
+        "column": "extras_type",
+        "blank": 246795,
+        "why": "Blank when extra_runs is 0, so it probably does not apply there."
+      },
+      {
+        "column": "player_dismissed",
+        "blank": 247970,
+        "why": "Blank when is_wicket is 0, so it probably does not apply there."
+      },
+      {
+        "column": "dismissal_kind",
+        "blank": 247970,
+        "why": "Blank when is_wicket is 0, so it probably does not apply there."
+      },
+      {
+        "column": "fielder",
+        "blank": 251566,
+        "why": "Blank when is_wicket is 0, so it probably does not apply there."
+      }
+    ],
+    "meaningful_blanks": {
+      "extras_type": "Blank when extra_runs is 0, so it probably does not apply there.",
+      "player_dismissed": "Blank when is_wicket is 0, so it probably does not apply there.",
+      "dismissal_kind": "Blank when is_wicket is 0, so it probably does not apply there.",
+      "fielder": "Blank when is_wicket is 0, so it probably does not apply there."
+    },
+    "notes": [],
+    "filled_rows": []
+  },
+  "plan": {
+    "summary": "Configured conservative cleaning",
+    "trim_strings": true,
+    "normalize_column_names": true,
+    "drop_exact_duplicates": true,
+    "parse_dates": [],
+    "numeric_columns": [
+      "quantity",
+      "price_per_unit",
+      "total_spent"
+    ],
+    "category_mappings": {},
+    "preserve_missing_values": true,
+    "warnings": [
+      "Review conversions and missing-value strategies."
+    ],
+    "mode": "auto",
+    "gap_filling": "smart",
+    "leftover_rows": "keep",
+    "normalize_text": true,
+    "collapse_whitespace": true,
+    "standardize_missing_values": true,
+    "missing_tokens": [
+      "",
+      " ",
+      "NA",
+      "N/A",
+      "NaN",
+      "None",
+      "null",
+      "nil",
+      "missing",
+      "unknown",
+      "-",
+      "--",
+      "?"
+    ],
+    "duplicate_subset": [],
+    "duplicate_keep": "first",
+    "decimal_separator": ".",
+    "thousands_separator": ",",
+    "date_columns": [],
+    "dayfirst": false,
+    "date_format": null,
+    "boolean_mappings": {},
+    "default_missing_strategy": "preserve",
+    "missing_strategies": {},
+    "missing_constant_value": null,
+    "numeric_ranges": {},
+    "drop_all_empty_columns": false,
+    "drop_constant_columns": false,
+    "quality_rules": {
+      "not_null_columns": [],
+      "unique_columns": [],
+      "numeric_ranges": {
+        "quantity": [
+          0,
+          1000
+        ],
+        "price_per_unit": [
+          0,
+          100000
+        ],
+        "total_spent": [
+          0,
+          1000000
+        ]
+      },
+      "allowed_values": {},
+      "regex_patterns": {},
+      "category_mappings": {},
+      "trimmed_text_columns": []
+    },
+    "column_advice": {
+      "match_id": {
+        "meaning": "Unique identifier for each match",
+        "kind": "identifier",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "inning": {
+        "meaning": "Inning number within the match (1st or 2nd)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 1.0,
+        "max": 2.0
+      },
+      "batting_team": {
+        "meaning": "Team that is batting for the delivery",
+        "kind": "category",
+        "missing": "leave_blank",
+        "corrections": {
+          "Delhi Daredevils": "Delhi Capitals",
+          "Kings XI Punjab": "Punjab Kings",
+          "Rising Pune Supergiant": "Rising Pune Supergiants"
+        },
+        "min": null,
+        "max": null
+      },
+      "bowling_team": {
+        "meaning": "Team that is bowling for the delivery",
+        "kind": "category",
+        "missing": "leave_blank",
+        "corrections": {
+          "Delhi Daredevils": "Delhi Capitals",
+          "Kings XI Punjab": "Punjab Kings",
+          "Rising Pune Supergiant": "Rising Pune Supergiants"
+        },
+        "min": null,
+        "max": null
+      },
+      "over": {
+        "meaning": "Over number within the innings (0\u201119)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 0.0,
+        "max": 19.0
+      },
+      "ball": {
+        "meaning": "Ball number within the over (1\u20116, occasional extra deliveries)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 1.0,
+        "max": 11.0
+      },
+      "batter": {
+        "meaning": "Name of the striker batsman",
+        "kind": "text",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "bowler": {
+        "meaning": "Name of the bowler delivering the ball",
+        "kind": "text",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "non_striker": {
+        "meaning": "Name of the non\u2011striker batsman",
+        "kind": "text",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "batsman_runs": {
+        "meaning": "Runs scored off the bat on this delivery",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 0.0,
+        "max": 6.0
+      },
+      "extra_runs": {
+        "meaning": "Runs awarded as extras (wides, no\u2011balls, byes, leg\u2011byes)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 0.0,
+        "max": 5.0
+      },
+      "total_runs": {
+        "meaning": "Total runs from the delivery (batting + extras)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 0.0,
+        "max": 7.0
+      },
+      "extras_type": {
+        "meaning": "Type of extra run awarded",
+        "kind": "category",
+        "missing": "estimate",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "is_wicket": {
+        "meaning": "Indicator if a wicket fell on the delivery (1 = yes, 0 = no)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 0.0,
+        "max": 1.0
+      },
+      "player_dismissed": {
+        "meaning": "Name of the batsman dismissed (if any)",
+        "kind": "text",
+        "missing": "estimate",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "dismissal_kind": {
+        "meaning": "Method of dismissal (e.g., caught, bowled)",
+        "kind": "category",
+        "missing": "estimate",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "fielder": {
+        "meaning": "Fielder involved in the dismissal (if applicable)",
+        "kind": "text",
+        "missing": "estimate",
+        "corrections": {},
+        "min": null,
+        "max": null
+      }
+    }
+  },
+  "repair_rounds": 0,
+  "status": "passed",
+  "planner": {
+    "used": "ai",
+    "provider": "Groq",
+    "reason": "",
+    "summary": "Ball\u2011by\u2011ball delivery data for Indian Premier League matches, including teams, overs, players and run outcomes.",
+    "concerns": [
+      "More than 94% of rows have missing values for extras_type, player_dismissed, dismissal_kind, and fielder, limiting analysis of wicket details.",
+      "Team names appear with multiple variants (e.g., \"Delhi Daredevils\" vs \"Delhi Capitals\", \"Kings XI Punjab\" vs \"Punjab Kings\", \"Rising Pune Supergiant\" vs \"Rising Pune Supergiants\"), causing fragmentation of categorical data.",
+      "The numeric columns over and ball have ranges that suggest possible values beyond typical cricket limits (e.g., over up to 19, ball up to 11), indicating potential data entry errors."
+    ],
+    "columns": {
+      "match_id": {
+        "meaning": "Unique identifier for each match",
+        "kind": "identifier",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "inning": {
+        "meaning": "Inning number within the match (1st or 2nd)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 1.0,
+        "max": 2.0
+      },
+      "batting_team": {
+        "meaning": "Team that is batting for the delivery",
+        "kind": "category",
+        "missing": "leave_blank",
+        "corrections": {
+          "Delhi Daredevils": "Delhi Capitals",
+          "Kings XI Punjab": "Punjab Kings",
+          "Rising Pune Supergiant": "Rising Pune Supergiants"
+        },
+        "min": null,
+        "max": null
+      },
+      "bowling_team": {
+        "meaning": "Team that is bowling for the delivery",
+        "kind": "category",
+        "missing": "leave_blank",
+        "corrections": {
+          "Delhi Daredevils": "Delhi Capitals",
+          "Kings XI Punjab": "Punjab Kings",
+          "Rising Pune Supergiant": "Rising Pune Supergiants"
+        },
+        "min": null,
+        "max": null
+      },
+      "over": {
+        "meaning": "Over number within the innings (0\u201119)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 0.0,
+        "max": 19.0
+      },
+      "ball": {
+        "meaning": "Ball number within the over (1\u20116, occasional extra deliveries)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 1.0,
+        "max": 11.0
+      },
+      "batter": {
+        "meaning": "Name of the striker batsman",
+        "kind": "text",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "bowler": {
+        "meaning": "Name of the bowler delivering the ball",
+        "kind": "text",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "non_striker": {
+        "meaning": "Name of the non\u2011striker batsman",
+        "kind": "text",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "batsman_runs": {
+        "meaning": "Runs scored off the bat on this delivery",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 0.0,
+        "max": 6.0
+      },
+      "extra_runs": {
+        "meaning": "Runs awarded as extras (wides, no\u2011balls, byes, leg\u2011byes)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 0.0,
+        "max": 5.0
+      },
+      "total_runs": {
+        "meaning": "Total runs from the delivery (batting + extras)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 0.0,
+        "max": 7.0
+      },
+      "extras_type": {
+        "meaning": "Type of extra run awarded",
+        "kind": "category",
+        "missing": "estimate",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "is_wicket": {
+        "meaning": "Indicator if a wicket fell on the delivery (1 = yes, 0 = no)",
+        "kind": "numeric",
+        "missing": "leave_blank",
+        "corrections": {},
+        "min": 0.0,
+        "max": 1.0
+      },
+      "player_dismissed": {
+        "meaning": "Name of the batsman dismissed (if any)",
+        "kind": "text",
+        "missing": "estimate",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "dismissal_kind": {
+        "meaning": "Method of dismissal (e.g., caught, bowled)",
+        "kind": "category",
+        "missing": "estimate",
+        "corrections": {},
+        "min": null,
+        "max": null
+      },
+      "fielder": {
+        "meaning": "Fielder involved in the dismissal (if applicable)",
+        "kind": "text",
+        "missing": "estimate",
+        "corrections": {},
+        "min": null,
+        "max": null
+      }
+    }
+  },
+  "execution_plan": {
+    "planner_version": "2.0",
+    "summary": "Domain-independent adaptive data engineering plan built from dataset profiling, configuration, and optional business context.",
+    "cleaning_plan": {
+      "normalize_column_names": true,
+      "drop_exact_duplicates": true,
+      "parse_dates": [],
+      "numeric_columns": [
+        "quantity",
+        "price_per_unit",
+        "total_spent"
+      ],
+      "category_mappings": {},
+      "normalize_text": true,
+      "collapse_whitespace": true,
+      "standardize_missing_values": true,
+      "missing_tokens": [
+        "",
+        " ",
+        "NA",
+        "N/A",
+        "NaN",
+        "None",
+        "null",
+        "nil",
+        "missing",
+        "unknown",
+        "-",
+        "--",
+        "?"
+      ],
+      "duplicate_subset": [],
+      "duplicate_keep": "first",
+      "decimal_separator": ".",
+      "thousands_separator": ",",
+      "date_columns": [],
+      "dayfirst": false,
+      "date_format": null,
+      "boolean_mappings": {},
+      "default_missing_strategy": "preserve",
+      "missing_strategies": {},
+      "missing_constant_value": null,
+      "numeric_ranges": {},
+      "drop_all_empty_columns": false,
+      "drop_constant_columns": false
+    },
+    "dataset_summary": {
+      "rows": 260920,
+      "columns": 17,
+      "duplicate_rows": 0,
+      "semantic_types_detected": [
+        "category",
+        "identifier",
+        "monetary",
+        "numeric"
+      ]
+    },
+    "business_context": {
+      "domain": null,
+      "description": "",
+      "business_rules": []
+    },
+    "decisions": [
+      {
+        "action": "normalize_column_names",
+        "column": null,
+        "reason": "Normalize column names using a consistent naming convention.",
+        "risk": "low",
+        "confidence": 0.99,
+        "requires_approval": false,
+        "status": "approved_by_configuration",
+        "evidence": {}
+      },
+      {
+        "action": "normalize_text",
+        "column": null,
+        "reason": "Normalize text formatting and whitespace.",
+        "risk": "low",
+        "confidence": 0.98,
+        "requires_approval": false,
+        "status": "approved_by_configuration",
+        "evidence": {}
+      },
+      {
+        "action": "standardize_missing_values",
+        "column": null,
+        "reason": "Convert configured missing-value tokens into null values.",
+        "risk": "low",
+        "confidence": 0.98,
+        "requires_approval": false,
+        "status": "approved_by_configuration",
+        "evidence": {}
+      },
+      {
+        "action": "parse_configured_numeric_columns",
+        "column": null,
+        "reason": "Parse explicitly configured numeric columns.",
+        "risk": "medium",
+        "confidence": 0.95,
+        "requires_approval": false,
+        "status": "approved_by_configuration",
+        "evidence": {}
+      },
+      {
+        "action": "drop_exact_duplicates",
+        "column": null,
+        "reason": "Remove exact duplicate records. Review the affected rows before accepting this potentially destructive operation.",
+        "risk": "medium",
+        "confidence": 0.99,
+        "requires_approval": true,
+        "status": "configured_requires_review",
+        "evidence": {}
+      },
+      {
+        "action": "investigate_duplicate_identifiers",
+        "column": "match_id",
+        "reason": "This column appears to contain identifiers, but its values are not unique. Check whether duplicates are valid in this dataset.",
+        "risk": "medium",
+        "confidence": 0.85,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "unique_count": 1095,
+          "row_count": 260920
+        }
+      },
+      {
+        "action": "review_data_quality_risk",
+        "column": "match_id",
+        "reason": "duplicate_identifiers: This identifier column contains repeated values.",
+        "risk": "medium",
+        "confidence": 0.9,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "risk_type": "duplicate_identifiers",
+          "profiler_severity": "medium"
+        }
+      },
+      {
+        "action": "infer_numeric_conversion",
+        "column": "inning",
+        "reason": "Profiling suggests this column may contain numeric values. Inspect its samples and invalid values before converting it.",
+        "risk": "medium",
+        "confidence": 0.8,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "semantic_type": "numeric",
+          "dtype": "object",
+          "examples": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        }
+      },
+      {
+        "action": "review_category_consistency",
+        "column": "batting_team",
+        "reason": "This column appears categorical. Review its distinct values for inconsistent spelling, capitalization, or category representation. No category mapping will be invented.",
+        "risk": "low",
+        "confidence": 0.8,
+        "requires_approval": false,
+        "status": "recommended",
+        "evidence": {
+          "unique_count": 19,
+          "examples": [
+            "Kolkata Knight Riders",
+            "Kolkata Knight Riders",
+            "Kolkata Knight Riders",
+            "Kolkata Knight Riders",
+            "Kolkata Knight Riders"
+          ]
+        }
+      },
+      {
+        "action": "review_category_consistency",
+        "column": "bowling_team",
+        "reason": "This column appears categorical. Review its distinct values for inconsistent spelling, capitalization, or category representation. No category mapping will be invented.",
+        "risk": "low",
+        "confidence": 0.8,
+        "requires_approval": false,
+        "status": "recommended",
+        "evidence": {
+          "unique_count": 19,
+          "examples": [
+            "Royal Challengers Bangalore",
+            "Royal Challengers Bangalore",
+            "Royal Challengers Bangalore",
+            "Royal Challengers Bangalore",
+            "Royal Challengers Bangalore"
+          ]
+        }
+      },
+      {
+        "action": "infer_numeric_conversion",
+        "column": "over",
+        "reason": "Profiling suggests this column may contain numeric values. Inspect its samples and invalid values before converting it.",
+        "risk": "medium",
+        "confidence": 0.8,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "semantic_type": "numeric",
+          "dtype": "object",
+          "examples": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      {
+        "action": "infer_numeric_conversion",
+        "column": "ball",
+        "reason": "Profiling suggests this column may contain numeric values. Inspect its samples and invalid values before converting it.",
+        "risk": "medium",
+        "confidence": 0.8,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "semantic_type": "numeric",
+          "dtype": "object",
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      },
+      {
+        "action": "review_category_consistency",
+        "column": "batter",
+        "reason": "This column appears categorical. Review its distinct values for inconsistent spelling, capitalization, or category representation. No category mapping will be invented.",
+        "risk": "low",
+        "confidence": 0.8,
+        "requires_approval": false,
+        "status": "recommended",
+        "evidence": {
+          "unique_count": 673,
+          "examples": [
+            "SC Ganguly",
+            "BB McCullum",
+            "BB McCullum",
+            "BB McCullum",
+            "BB McCullum"
+          ]
+        }
+      },
+      {
+        "action": "review_category_consistency",
+        "column": "bowler",
+        "reason": "This column appears categorical. Review its distinct values for inconsistent spelling, capitalization, or category representation. No category mapping will be invented.",
+        "risk": "low",
+        "confidence": 0.8,
+        "requires_approval": false,
+        "status": "recommended",
+        "evidence": {
+          "unique_count": 530,
+          "examples": [
+            "P Kumar",
+            "P Kumar",
+            "P Kumar",
+            "P Kumar",
+            "P Kumar"
+          ]
+        }
+      },
+      {
+        "action": "review_category_consistency",
+        "column": "non_striker",
+        "reason": "This column appears categorical. Review its distinct values for inconsistent spelling, capitalization, or category representation. No category mapping will be invented.",
+        "risk": "low",
+        "confidence": 0.8,
+        "requires_approval": false,
+        "status": "recommended",
+        "evidence": {
+          "unique_count": 663,
+          "examples": [
+            "BB McCullum",
+            "SC Ganguly",
+            "SC Ganguly",
+            "SC Ganguly",
+            "SC Ganguly"
+          ]
+        }
+      },
+      {
+        "action": "infer_numeric_conversion",
+        "column": "batsman_runs",
+        "reason": "Profiling suggests this column may contain numeric values. Inspect its samples and invalid values before converting it.",
+        "risk": "medium",
+        "confidence": 0.8,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "semantic_type": "numeric",
+          "dtype": "object",
+          "examples": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      {
+        "action": "infer_numeric_conversion",
+        "column": "extra_runs",
+        "reason": "Profiling suggests this column may contain numeric values. Inspect its samples and invalid values before converting it.",
+        "risk": "medium",
+        "confidence": 0.8,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "semantic_type": "numeric",
+          "dtype": "object",
+          "examples": [
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        }
+      },
+      {
+        "action": "infer_numeric_conversion",
+        "column": "total_runs",
+        "reason": "Profiling suggests this column may contain numeric values. Inspect its samples and invalid values before converting it.",
+        "risk": "medium",
+        "confidence": 0.8,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "semantic_type": "monetary",
+          "dtype": "object",
+          "examples": [
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        }
+      },
+      {
+        "action": "review_missing_values",
+        "column": "extras_type",
+        "reason": "This column contains missing values (94.59%). Determine whether to preserve, impute, or remove affected records.",
+        "risk": "high",
+        "confidence": 0.99,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "null_count": 246795,
+          "null_pct": 94.59,
+          "row_count": 260920
+        }
+      },
+      {
+        "action": "review_data_quality_risk",
+        "column": "extras_type",
+        "reason": "high_missing_values: 94.59% of this column is missing.",
+        "risk": "high",
+        "confidence": 0.9,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "risk_type": "high_missing_values",
+          "profiler_severity": "high"
+        }
+      },
+      {
+        "action": "review_category_consistency",
+        "column": "extras_type",
+        "reason": "This column appears categorical. Review its distinct values for inconsistent spelling, capitalization, or category representation. No category mapping will be invented.",
+        "risk": "low",
+        "confidence": 0.8,
+        "requires_approval": false,
+        "status": "recommended",
+        "evidence": {
+          "unique_count": 5,
+          "examples": [
+            "legbyes",
+            "wides",
+            "legbyes",
+            "legbyes",
+            "wides"
+          ]
+        }
+      },
+      {
+        "action": "infer_numeric_conversion",
+        "column": "is_wicket",
+        "reason": "Profiling suggests this column may contain numeric values. Inspect its samples and invalid values before converting it.",
+        "risk": "medium",
+        "confidence": 0.8,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "semantic_type": "numeric",
+          "dtype": "object",
+          "examples": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      {
+        "action": "review_missing_values",
+        "column": "player_dismissed",
+        "reason": "This column contains missing values (95.04%). Determine whether to preserve, impute, or remove affected records.",
+        "risk": "high",
+        "confidence": 0.99,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "null_count": 247970,
+          "null_pct": 95.04,
+          "row_count": 260920
+        }
+      },
+      {
+        "action": "review_data_quality_risk",
+        "column": "player_dismissed",
+        "reason": "high_missing_values: 95.04% of this column is missing.",
+        "risk": "high",
+        "confidence": 0.9,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "risk_type": "high_missing_values",
+          "profiler_severity": "high"
+        }
+      },
+      {
+        "action": "review_category_consistency",
+        "column": "player_dismissed",
+        "reason": "This column appears categorical. Review its distinct values for inconsistent spelling, capitalization, or category representation. No category mapping will be invented.",
+        "risk": "low",
+        "confidence": 0.8,
+        "requires_approval": false,
+        "status": "recommended",
+        "evidence": {
+          "unique_count": 629,
+          "examples": [
+            "SC Ganguly",
+            "RT Ponting",
+            "DJ Hussey",
+            "R Dravid",
+            "V Kohli"
+          ]
+        }
+      },
+      {
+        "action": "review_missing_values",
+        "column": "dismissal_kind",
+        "reason": "This column contains missing values (95.04%). Determine whether to preserve, impute, or remove affected records.",
+        "risk": "high",
+        "confidence": 0.99,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "null_count": 247970,
+          "null_pct": 95.04,
+          "row_count": 260920
+        }
+      },
+      {
+        "action": "review_data_quality_risk",
+        "column": "dismissal_kind",
+        "reason": "high_missing_values: 95.04% of this column is missing.",
+        "risk": "high",
+        "confidence": 0.9,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "risk_type": "high_missing_values",
+          "profiler_severity": "high"
+        }
+      },
+      {
+        "action": "review_category_consistency",
+        "column": "dismissal_kind",
+        "reason": "This column appears categorical. Review its distinct values for inconsistent spelling, capitalization, or category representation. No category mapping will be invented.",
+        "risk": "low",
+        "confidence": 0.8,
+        "requires_approval": false,
+        "status": "recommended",
+        "evidence": {
+          "unique_count": 10,
+          "examples": [
+            "caught",
+            "caught",
+            "caught",
+            "bowled",
+            "bowled"
+          ]
+        }
+      },
+      {
+        "action": "review_missing_values",
+        "column": "fielder",
+        "reason": "This column contains missing values (96.41%). Determine whether to preserve, impute, or remove affected records.",
+        "risk": "high",
+        "confidence": 0.99,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "null_count": 251566,
+          "null_pct": 96.41,
+          "row_count": 260920
+        }
+      },
+      {
+        "action": "review_data_quality_risk",
+        "column": "fielder",
+        "reason": "high_missing_values: 96.41% of this column is missing.",
+        "risk": "high",
+        "confidence": 0.9,
+        "requires_approval": true,
+        "status": "recommended",
+        "evidence": {
+          "risk_type": "high_missing_values",
+          "profiler_severity": "high"
+        }
+      },
+      {
+        "action": "review_category_consistency",
+        "column": "fielder",
+        "reason": "This column appears categorical. Review its distinct values for inconsistent spelling, capitalization, or category representation. No category mapping will be invented.",
+        "risk": "low",
+        "confidence": 0.8,
+        "requires_approval": false,
+        "status": "recommended",
+        "evidence": {
+          "unique_count": 607,
+          "examples": [
+            "JH Kallis",
+            "P Kumar",
+            "CL White",
+            "M Kartik",
+            "RT Ponting"
+          ]
+        }
+      }
+    ],
+    "risk_level": "high",
+    "confidence": 0.87,
+    "requires_approval": true,
+    "approval_required_count": 18,
+    "high_risk_decisions": 8,
+    "medium_risk_decisions": 11,
+    "total_decisions": 31,
+    "warnings": [
+      "Configured column 'quantity' in numeric_columns was not found in the dataset.",
+      "Configured column 'price_per_unit' in numeric_columns was not found in the dataset.",
+      "Configured column 'total_spent' in numeric_columns was not found in the dataset."
+    ],
+    "execution_mode": "review_required"
+  },
+  "root_cause_analysis": {
+    "summary": {
+      "total_findings": 162,
+      "affected_columns": 2,
+      "findings_by_column": {
+        "inning": 161,
+        "extra_runs": 1
+      },
+      "findings_by_issue": {
+        "Outside the plausible range": 162
+      },
+      "findings_by_severity": {
+        "High": 162
+      }
+    },
+    "findings": [
+      {
+        "row": 15417,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 15418,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 15419,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 15420,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 15421,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 15422,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 15423,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 15424,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 15425,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 15426,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 15427,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 30957,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 30958,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 30959,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 30960,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 30961,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 30962,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 30963,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 30964,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 30965,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78042,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78043,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78044,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78045,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78046,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78047,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78048,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78049,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78050,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78051,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78052,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78053,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 78054,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81211,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81212,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81213,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81214,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81215,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81216,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81217,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81218,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81219,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81220,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81221,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 81222,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99050,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99051,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99052,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99053,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99054,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99055,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99056,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99057,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99058,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99059,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99060,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 99061,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113497,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113498,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113499,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113500,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113501,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113502,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113503,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113504,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113505,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113506,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 113507,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144690,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144691,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144692,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144693,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144694,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144695,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144696,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144697,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144698,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144699,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144700,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144701,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 144702,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167178,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167179,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167180,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167181,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167182,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167183,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167184,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167185,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167186,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167187,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167188,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 167189,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 176910,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 176911,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 176912,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 176913,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 176914,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 176915,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 176916,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 179552,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 179553,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 179554,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 179555,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 179556,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 179557,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 184133,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 184134,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 184135,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 184136,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 184137,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 184138,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 184139,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185360,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185361,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185362,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185363,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185364,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185365,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185366,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185367,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185368,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185369,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185370,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185371,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185372,
+        "column": "inning",
+        "value": 5.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185373,
+        "column": "inning",
+        "value": 5.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185374,
+        "column": "inning",
+        "value": 5.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185375,
+        "column": "inning",
+        "value": 5.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185376,
+        "column": "inning",
+        "value": 5.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185377,
+        "column": "inning",
+        "value": 5.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185378,
+        "column": "inning",
+        "value": 5.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185379,
+        "column": "inning",
+        "value": 5.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185380,
+        "column": "inning",
+        "value": 6.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185381,
+        "column": "inning",
+        "value": 6.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185382,
+        "column": "inning",
+        "value": 6.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 185383,
+        "column": "inning",
+        "value": 6.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192626,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192627,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192628,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192629,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192630,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192631,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192632,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192633,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192634,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192635,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192636,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 192637,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198493,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198494,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198495,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198496,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198497,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198498,
+        "column": "inning",
+        "value": 3.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198499,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198500,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198501,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198502,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198503,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 198504,
+        "column": "inning",
+        "value": 4.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      },
+      {
+        "row": 98231,
+        "column": "extra_runs",
+        "value": 7.0,
+        "issue": "Outside the plausible range",
+        "severity": "High",
+        "possible_root_cause": "The value is outside what is possible for this column. It may be a typing error or use a different unit.",
+        "recommended_action": "Check the unit and the source record."
+      }
+    ]
+  },
+  "data_drift_analysis": {
+    "dataset_name": "deliveries",
+    "overall_status": "Baseline Not Found",
+    "drift_detected": false,
+    "total_drift_issues": 0,
+    "severity_counts": {},
+    "added_columns": [],
+    "removed_columns": [],
+    "drift_results": [],
+    "message": "No baseline exists for this dataset. Create a baseline from the cleaned dataset using the Streamlit application."
+  },
+  "drift_recommendations": {
+    "dataset_name": "deliveries",
+    "overall_status": "Baseline Not Found",
+    "total_recommendations": 0,
+    "requires_human_review": false,
+    "summary": "Recommendations cannot be generated because a valid drift comparison is unavailable.",
+    "priority_counts": {
+      "Critical": 0,
+      "High": 0,
+      "Normal": 0
+    },
+    "recommendations": []
+  },
+  "human_approval": {
+    "approved": true,
+    "values_cleared": 0,
+    "rows_removed": 0,
+    "decisions": [
+      {
+        "column": "inning",
+        "reason": "Outside the plausible range",
+        "severity": "High",
+        "count": 161,
+        "examples": "3, 4",
+        "decision": "Keep"
+      },
+      {
+        "column": "extra_runs",
+        "reason": "Outside the plausible range",
+        "severity": "High",
+        "count": 1,
+        "examples": "7",
+        "decision": "Keep"
+      }
+    ]
+  }
+}

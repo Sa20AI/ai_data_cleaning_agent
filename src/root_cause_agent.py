@@ -78,6 +78,51 @@ def analyze_root_causes(df, anomaly_result):
                 "and compare it with the recorded total."
             )
 
+        elif "does not equal" in reason_lower:
+
+            possible_cause = (
+                "One of the numbers in this calculation was probably "
+                "entered or exported incorrectly."
+            )
+
+            recommended_action = (
+                "Recalculate the result and check which number is wrong."
+            )
+
+        elif "email" in reason_lower:
+
+            possible_cause = "The address was mistyped or cut short."
+
+            recommended_action = "Ask for the correct address, or clear it."
+
+        elif "future" in reason_lower:
+
+            possible_cause = (
+                "The day and month may be swapped, or the year mistyped."
+            )
+
+            recommended_action = "Check the date against the source record."
+
+        elif "plausible range" in reason_lower:
+
+            possible_cause = (
+                "The value is outside what is possible for this column. "
+                "It may be a typing error or use a different unit."
+            )
+
+            recommended_action = "Check the unit and the source record."
+
+        elif "more than once" in reason_lower:
+
+            possible_cause = (
+                "The same record was entered twice with different details, "
+                "or an identifier was reused."
+            )
+
+            recommended_action = (
+                "Compare the rows sharing the identifier and keep the right one."
+            )
+
         elif "missing" in reason_lower:
 
             possible_cause = (

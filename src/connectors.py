@@ -1,6 +1,8 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import os
 from datetime import datetime, timezone
@@ -13,14 +15,54 @@ from sqlalchemy import create_engine, text
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-AUDIT_FILE = PROJECT_ROOT / "logs" / "audit_history.jsonl"
+AUDIT_FILE = Path(
+    os.getenv("AI_CLEANER_LOG_DIR") or PROJECT_ROOT / "logs"
+) / "audit_history.jsonl"
+
+
+def read_csv_bytes(data: bytes) -> pd.DataFrame:
+    """Read a CSV without losing information.
+
+    Everything is loaded as text so that codes such as 00501 keep their zeros.
+    The cleaning engine decides the types afterwards. Blank lines are kept, so
+    they can be counted and removed openly.
+    """
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        text = data.decode("utf-16")
+    else:
+        try:
+            text = data.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = data.decode("cp1252", errors="replace")
+
+    if not text.strip():
+        raise ValueError("The file is empty.")
+
+    try:
+        separator = csv.Sniffer().sniff(text[:20_000], delimiters=",;\t|").delimiter
+    except csv.Error:
+        separator = ","
+    header = text.lstrip().splitlines()[0]
+    if separator not in header:
+        separator = max(",;\t|", key=header.count)
+
+    return pd.read_csv(
+        io.StringIO(text.lstrip("\r\n")), sep=separator, dtype=str, skip_blank_lines=False
+    )
+
+
+def read_table(data: bytes, name: str) -> pd.DataFrame:
+    """Read an uploaded CSV or Excel file."""
+    if name.lower().endswith((".xlsx", ".xls")):
+        return pd.read_excel(io.BytesIO(data), dtype=object)
+    return read_csv_bytes(data)
 
 
 def load_source(config: dict) -> pd.DataFrame:
     kind = config["type"].lower()
 
     if kind == "csv":
-        return pd.read_csv(config["path"])
+        return read_csv_bytes(Path(config["path"]).read_bytes())
 
     if kind in {"excel", "xlsx", "xls"}:
         return pd.read_excel(
@@ -109,7 +151,8 @@ def save_outputs(
     df: pd.DataFrame,
     report: dict,
     output_dir: str,
-    stem: str = "cleaned_data"
+    stem: str = "cleaned_data",
+    changes: pd.DataFrame | None = None,
 ):
     out = Path(output_dir)
     out.mkdir(
@@ -121,13 +164,22 @@ def save_outputs(
     parquet_path = out / f"{stem}.parquet"
     report_path = out / f"{stem}_report.json"
 
-    df.to_csv(
-        csv_path,
+    # Parquet needs one type per column. It is written first, so a failure
+    # cannot leave a published CSV without its report.
+    storable = df.copy()
+    for column in storable.columns:
+        if storable[column].dtype == object:
+            storable[column] = storable[column].map(
+                lambda v: None if pd.isna(v) else str(v)
+            )
+
+    storable.to_parquet(
+        parquet_path,
         index=False
     )
 
-    df.to_parquet(
-        parquet_path,
+    df.to_csv(
+        csv_path,
         index=False
     )
 
@@ -140,11 +192,18 @@ def save_outputs(
         encoding="utf-8"
     )
 
-    return {
+    outputs = {
         "csv": str(csv_path),
         "parquet": str(parquet_path),
         "report": str(report_path)
     }
+
+    if changes is not None and not changes.empty:
+        changes_path = out / f"{stem}_changes.csv"
+        changes.to_csv(changes_path, index=False)
+        outputs["changes"] = str(changes_path)
+
+    return outputs
 
 
 def save_audit_record(

@@ -1,8 +1,6 @@
 
 from __future__ import annotations
 
-import json
-import os
 import time
 
 from pathlib import Path
@@ -13,7 +11,11 @@ import pandas as pd
 from langgraph.graph import StateGraph, END
 from pydantic import BaseModel, Field
 
+from .ai_advisor import get_advice
+from .auto_clean import auto_clean
 from .cleaning import clean_dataframe
+from .planning_agent import build_execution_plan
+from .quality_metrics import derive_rules
 from .profiling import profile_dataframe
 from .validation import validate_dataframe
 from .reporting import build_report
@@ -30,6 +32,7 @@ from .monitoring import (
     log_pipeline_success,
     log_pipeline_failure,
     log_dataset_audit,
+    log_warning,
 )
 
 
@@ -77,6 +80,14 @@ class AgentState(TypedDict, total=False):
     cleaned_df: pd.DataFrame
 
     cleaning_audit: dict[str, Any]
+
+    changes: pd.DataFrame
+
+    planner: dict[str, Any]
+
+    execution_plan: dict[str, Any]
+
+    quality_rules: dict[str, Any]
 
     validation: dict[str, Any]
 
@@ -147,67 +158,42 @@ def _heuristic_plan(profile, config):
 
 
 # =====================================================
-# 2. AI CLEANING PLAN
+# 2. COMBINED CLEANING PLAN
 # =====================================================
 
-def _make_plan(profile, config):
+def _make_plan(profile, config, df):
+    """
+    Combine three sources, strongest first:
 
-    if (
-        not config.get("llm_enabled", True)
-        or not os.getenv("OPENAI_API_KEY")
-    ):
+    1. What the user set in the configuration.
+    2. What the AI suggested, which the engine checks against the data.
+    3. What the engine works out from the data itself.
 
-        return _heuristic_plan(
-            profile,
-            config
-        )
+    Settings are merged once, here. Merging them again while cleaning would
+    undo both the AI advice and the supervisor's safer retry.
+    """
 
-    try:
+    plan = _heuristic_plan(profile, config).model_dump()
+    plan.update(config.get("cleaning", {}))
+    plan.setdefault("mode", "auto")
 
-        from langchain_openai import ChatOpenAI
+    if plan["mode"] != "auto":
+        return plan, {
+            "used": "rules",
+            "reason": "Manual mode applies only your configured steps.",
+            "summary": "", "concerns": [], "columns": {},
+        }
 
-        llm = ChatOpenAI(
-            model=os.getenv(
-                "OPENAI_MODEL",
-                "gpt-4.1-mini"
-            ),
-            temperature=0,
-        )
+    planner = get_advice(df, config)
+    plan["column_advice"] = planner["columns"]
 
-        prompt = (
-            "Propose conservative data cleaning. "
-            "Never invent missing values, never generate "
-            "executable code, and only reference profiled "
-            "columns. Keep missing values unchanged unless "
-            "configured otherwise.\n"
-            +
-            json.dumps(
-                {
-                    "profile": profile,
-                    "config": config.get(
-                        "cleaning", {}
-                    ),
-                },
-                default=str,
-            )
-        )
+    if planner["used"] == "rules" and config.get("llm_enabled", True):
+        plan["warnings"] = plan.get("warnings", []) + [
+            f"AI planner not used: {planner['reason']}"
+        ]
+        log_warning("AI PLANNER NOT USED", planner["reason"])
 
-        return llm.with_structured_output(
-            CleaningPlan
-        ).invoke(prompt)
-
-    except Exception as exc:
-
-        plan = _heuristic_plan(
-            profile,
-            config
-        )
-
-        plan.warnings.append(
-            f"LLM planner fallback: {type(exc).__name__}"
-        )
-
-        return plan
+    return plan, planner
 
 
 # =====================================================
@@ -235,13 +221,24 @@ def planning_node(state):
 
     with monitor_execution("Planning Agent"):
 
-        plan = _make_plan(
+        plan, planner = _make_plan(
             state["profile"],
             state["config"],
+            state["df"],
+        )
+
+        # A second, independent list of risks for the audit report.
+        execution_plan = build_execution_plan(
+            state["profile"],
+            {**state["config"], "cleaning": {
+                k: v for k, v in plan.items() if k != "column_advice"
+            }},
         )
 
         return {
-            "plan": plan.model_dump()
+            "plan": plan,
+            "planner": planner,
+            "execution_plan": execution_plan,
         }
 
 
@@ -259,17 +256,17 @@ def cleaning_node(state):
             state.get("plan", {})
         )
 
-        # Explicit cleaning configuration takes precedence.
-        plan.update(
-            state["config"].get(
-                "cleaning", {}
-            )
+        clean = (
+            auto_clean if plan.get("mode", "auto") == "auto"
+            else clean_dataframe
         )
 
-        cleaned_df, audit = clean_dataframe(
+        cleaned_df, audit = clean(
             original_df,
             plan,
         )
+
+        changes = audit.pop("changes", pd.DataFrame())
 
         log_dataset_audit(
             operation="Data cleaning",
@@ -282,7 +279,14 @@ def cleaning_node(state):
         return {
             "cleaned_df": cleaned_df,
             "cleaning_audit": audit,
+            "changes": changes,
             "plan": plan,
+            "quality_rules": derive_rules(
+                cleaned_df,
+                audit.get("kinds", {}),
+                plan.get("quality_rules", {}),
+                audit.get("meaningful_blanks", ()),
+            ),
         }
 
 
@@ -298,6 +302,7 @@ def validation_node(state):
             state["df"],
             state["cleaned_df"],
             state["plan"],
+            state["cleaning_audit"].get("filled_rows", ()),
         )
 
         return {
@@ -313,8 +318,17 @@ def anomaly_node(state):
 
     with monitor_execution("Anomaly Detection Agent"):
 
+        audit = state["cleaning_audit"]
+        advice = state["plan"].get("column_advice", {})
+
         anomalies = detect_anomalies(
-            state["cleaned_df"]
+            state["cleaned_df"],
+            audit.get("kinds"),
+            audit.get("relationships"),
+            {
+                column: {"min": item.get("min"), "max": item.get("max")}
+                for column, item in advice.items()
+            },
         )
 
         return {
@@ -497,6 +511,8 @@ def supervisor_node(state):
                 "numeric_ranges": {},
                 "missing_strategies": {},
                 "default_missing_strategy": "preserve",
+                "column_advice": {},
+                "cautious": True,
             })
 
             return {
@@ -526,6 +542,9 @@ def report_node(state):
             state.get("anomalies", {}),
             state.get("cleaning_audit", {}),
         )
+
+        report["planner"] = state.get("planner", {})
+        report["execution_plan"] = state.get("execution_plan", {})
 
         report["root_cause_analysis"] = state.get(
             "root_cause_result",

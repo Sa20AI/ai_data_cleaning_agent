@@ -10,6 +10,10 @@
   "max_repair_rounds": 1,
 
   "cleaning": {
+    "mode": "auto",
+    "gap_filling": "smart",
+    "leftover_rows": "keep",
+
     "normalize_column_names": true,
     "normalize_text": true,
     "collapse_whitespace": true,

@@ -5,6 +5,9 @@ import logging
 from typing import Optional
 
 from pydantic import BaseModel, Field
+
+from .ai_advisor import explain_error
+from .auto_clean import normalize_name
 from langchain_openai import ChatOpenAI
 
 
@@ -62,6 +65,17 @@ def generate_recommendations(anomalies, profile):
             )
             for item in anomaly_items
         ]
+
+    # Send only the columns in question, and no example values.
+    wanted = {item.get("column") for item in anomaly_items}
+    profile = {
+        "rows": (profile or {}).get("rows"),
+        "columns": [
+            {k: v for k, v in column.items() if k != "examples"}
+            for column in (profile or {}).get("columns_profile", [])
+            if normalize_name(column.get("name", "")) in wanted
+        ],
+    }
 
     # Keep AI input manageable.
     ai_items = anomaly_items[:MAX_AI_ANOMALIES]
@@ -148,7 +162,7 @@ RULES:
         return [
             manual_recommendation(
                 item,
-                f"AI service unavailable: {type(error).__name__}. "
+                f"{explain_error(error)} "
                 "Please investigate manually."
             )
             for item in anomaly_items

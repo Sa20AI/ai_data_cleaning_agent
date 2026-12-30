@@ -1,5 +1,7 @@
-import re
 import pandas as pd
+
+from .auto_clean import normalize_name, unique_names
+from .value_parsing import NULL_TOKENS
 
 
 def _percentage(valid, total):
@@ -8,29 +10,66 @@ def _percentage(valid, total):
     return round((valid / total) * 100, 2)
 
 
-def calculate_quality_metrics(df, rules=None):
+def missing_mask(df):
+    """True where no real value exists, including text such as ERROR or Unknown.
+
+    Counting that text as data would let a file score 100% by being filled
+    with placeholders.
+    """
+    mask = df.isna()
+    for position, column in enumerate(df.columns):
+        series = df.iloc[:, position]
+        if series.dtype == object or pd.api.types.is_string_dtype(series):
+            hidden = {
+                v for v in series.dropna().unique()
+                if isinstance(v, str) and v.strip().casefold() in NULL_TOKENS
+            }
+            if hidden:
+                mask.iloc[:, position] = mask.iloc[:, position] | series.isin(hidden)
+    return mask
+
+
+def derive_rules(cleaned_df, kinds, rules=None, meaningful_blanks=()):
+    """Add checks learned from the data: types to match, and agreed spellings."""
+    rules = dict(rules or {})
+    rules["expected_types"] = {
+        c: k for c, k in kinds.items() if k in {"numeric", "date", "email"}
+    }
+    rules["canonical_values"] = {
+        c: cleaned_df[c].dropna().astype(str).unique().tolist()
+        for c, k in kinds.items()
+        if k in {"category", "gender", "country", "place"} and c in cleaned_df
+    }
+    rules["meaningful_blanks"] = list(meaningful_blanks)
+    return rules
+
+
+def _matches_type(series, kind):
+    if kind == "numeric":
+        return pd.to_numeric(series, errors="coerce").notna()
+    if kind == "email":
+        return series.astype(str).str.fullmatch(r"[^@\s]+@[^@\s]+\.[A-Za-z]{2,}")
+    if pd.api.types.is_datetime64_any_dtype(series):
+        return series.notna()
+    text = series.astype(str)
+    iso = text.str.match(r"^\d{4}-\d{2}-\d{2}")
+    return iso & pd.to_datetime(text.str[:10], errors="coerce", format="%Y-%m-%d").notna()
+
+
+def calculate_quality_metrics(df, rules=None, distinct_rows=()):
     """
     Calculate dataset quality across multiple dimensions.
 
-    Optional rules:
-    {
-        "not_null_columns": ["customer_id"],
-        "unique_columns": ["transaction_id"],
-        "numeric_ranges": {
-            "quantity": [1, 100],
-            "price_per_unit": [0, 100000]
-        },
-        "allowed_values": {
-            "payment_method": ["Cash", "Credit Card"]
-        },
-        "regex_patterns": {
-            "email": r"^[^@]+@[^@]+\\.[^@]+$"
-        }
-    }
+    rules may contain: not_null_columns, unique_columns, numeric_ranges,
+    allowed_values, regex_patterns, category_mappings, trimmed_text_columns,
+    expected_types and canonical_values. Column names are matched after
+    standardising, so the same rules work before and after cleaning.
+
+    distinct_rows: positions known to be separate records, even if filling
+    gaps made them look alike.
     """
 
     rules = rules or {}
-
     total_cells = df.size
     total_rows = len(df)
 
@@ -49,213 +88,76 @@ def calculate_quality_metrics(df, rules=None):
             "accuracy_assessed": False
         }
 
-    # ------------------------------------------
+    df = df.copy()
+    df.columns = unique_names(df.columns)
+    absent = missing_mask(df)
+
+    def rule_items(name):
+        items = rules.get(name) or {}
+        pairs = items.items() if isinstance(items, dict) else ((c, None) for c in items)
+        return [(normalize_name(c), v) for c, v in pairs if normalize_name(c) in df.columns]
+
     # 1. COMPLETENESS
-    # ------------------------------------------
+    # A blank that means "does not apply" is not a gap.
+    optional = {column for column, _ in rule_items("meaningful_blanks")}
+    needed = absent[[c for c in df.columns if c not in optional]]
+    missing_cells = int(needed.sum().sum())
+    completeness = _percentage(needed.size - missing_cells, needed.size)
 
-    missing_cells = int(df.isna().sum().sum())
-
-    completeness = _percentage(
-        total_cells - missing_cells,
-        total_cells
-    )
-
-    # ------------------------------------------
     # 2. UNIQUENESS
-    # ------------------------------------------
+    repeated = df.duplicated()
+    if len(distinct_rows):
+        repeated.iloc[list(distinct_rows)] = False
+    duplicate_rows = int(repeated.sum())
+    uniqueness = _percentage(total_rows - duplicate_rows, total_rows)
 
-    duplicate_rows = int(df.duplicated().sum())
+    # 3. VALIDITY: of the values present, how many are acceptable?
+    # Blanks are already counted under completeness.
+    checks = []
 
-    uniqueness = _percentage(
-        total_rows - duplicate_rows,
-        total_rows
-    )
+    def check(column, valid):
+        present = ~absent[column]
+        valid = pd.Series(valid, index=df.index).fillna(False).astype(bool)
+        checks.append((int((valid & present).sum()), int(present.sum())))
 
-    # ------------------------------------------
-    # 3. VALIDITY
-    # ------------------------------------------
+    for column, _ in rule_items("not_null_columns"):
+        checks.append((int((~absent[column]).sum()), total_rows))
+    for column, _ in rule_items("unique_columns"):
+        check(column, ~df[column].duplicated(keep=False))
+    for column, bounds in rule_items("numeric_ranges"):
+        low, high = (bounds.get("min"), bounds.get("max")) if isinstance(bounds, dict) else bounds
+        numeric = pd.to_numeric(df[column], errors="coerce")
+        valid = numeric.notna()
+        if low is not None:
+            valid &= numeric >= low
+        if high is not None:
+            valid &= numeric <= high
+        check(column, valid)
+    for column, allowed in rule_items("allowed_values"):
+        check(column, df[column].isin(allowed))
+    for column, pattern in rule_items("regex_patterns"):
+        check(column, df[column].astype("string").str.fullmatch(pattern, na=False))
+    for column, kind in rule_items("expected_types"):
+        check(column, _matches_type(df[column], kind))
 
-    validity_checks = []
+    possible = sum(n for _, n in checks)
+    validity_assessed = possible > 0
+    # Without rules, do not claim that the data has been validated.
+    validity = _percentage(sum(v for v, _ in checks), possible) if possible else None
 
-    # Required / non-null columns
-    for column in rules.get("not_null_columns", []):
+    # 4. CONSISTENCY: does each value use its agreed spelling?
+    checks = []
+    for column, mapping in rule_items("category_mappings"):
+        check(column, df[column].isin(set(mapping.values())))
+    for column, _ in rule_items("trimmed_text_columns"):
+        text = df[column].astype("string")
+        check(column, text.eq(text.str.strip()))
+    for column, values in rule_items("canonical_values"):
+        check(column, df[column].astype(str).isin(set(values)))
 
-        if column in df.columns:
-
-            validity_checks.append(
-                int(df[column].notna().sum())
-            )
-
-    # Numeric range validation
-    for column, bounds in rules.get(
-        "numeric_ranges", {}
-    ).items():
-
-        if column not in df.columns:
-            continue
-
-        minimum, maximum = bounds
-
-        numeric = pd.to_numeric(
-            df[column],
-            errors="coerce"
-        )
-
-        present = numeric.notna()
-
-        valid = (
-            present
-            & (numeric >= minimum)
-            & (numeric <= maximum)
-        )
-
-        validity_checks.append(int(valid.sum()))
-
-    # Allowed category values
-    for column, allowed in rules.get(
-        "allowed_values", {}
-    ).items():
-
-        if column not in df.columns:
-            continue
-
-        present = df[column].notna()
-
-        valid = (
-            df[column]
-            .isin(allowed)
-            & present
-        )
-
-        validity_checks.append(int(valid.sum()))
-
-    # Regex validation
-    for column, pattern in rules.get(
-        "regex_patterns", {}
-    ).items():
-
-        if column not in df.columns:
-            continue
-
-        present = df[column].notna()
-
-        valid = df[column].astype("string").str.fullmatch(
-            pattern,
-            na=False
-        )
-
-        validity_checks.append(
-            int((valid & present).sum())
-        )
-
-    validity_assessed = len(validity_checks) > 0
-
-    if validity_assessed:
-        validity_total = sum(validity_checks)
-
-        validity_possible = 0
-
-        # Each configured rule is evaluated across its column.
-        for column in rules.get("not_null_columns", []):
-            if column in df.columns:
-                validity_possible += len(df)
-
-        for rule_name in [
-            "numeric_ranges",
-            "allowed_values",
-            "regex_patterns"
-        ]:
-            for column in rules.get(rule_name, {}):
-                if column in df.columns:
-                    validity_possible += len(df)
-
-        validity = _percentage(
-            validity_total,
-            validity_possible
-        )
-    else:
-        # No business rules supplied: do not claim
-        # that the data has been genuinely validated.
-        validity = None
-
-    # ------------------------------------------
-    # 4. CONSISTENCY
-    # ------------------------------------------
-
-    consistency_checks = []
-
-    # Check whether values follow configured
-    # canonical category mappings.
-    for column, mapping in rules.get(
-        "category_mappings", {}
-    ).items():
-
-        if column not in df.columns:
-            continue
-
-        present = df[column].notna()
-
-        mapped_values = set(mapping.values())
-
-        consistent = (
-            df[column].isin(mapped_values)
-            & present
-        )
-
-        consistency_checks.append(
-            int(consistent.sum())
-        )
-
-    # Optional standard text rules
-    for column in rules.get(
-        "trimmed_text_columns", []
-    ):
-
-        if column not in df.columns:
-            continue
-
-        present = df[column].notna()
-
-        values = df[column].astype("string")
-
-        consistent = values.eq(
-            values.str.strip()
-        ).fillna(False)
-
-        consistency_checks.append(
-            int((consistent & present).sum())
-        )
-
-    consistency_assessed = len(consistency_checks) > 0
-
-    if consistency_assessed:
-
-        consistency_total = sum(consistency_checks)
-
-        consistency_possible = 0
-
-        for column in rules.get(
-            "category_mappings", {}
-        ):
-            if column in df.columns:
-                consistency_possible += int(
-                    df[column].notna().sum()
-                )
-
-        for column in rules.get(
-            "trimmed_text_columns", []
-        ):
-            if column in df.columns:
-                consistency_possible += int(
-                    df[column].notna().sum()
-                )
-
-        consistency = _percentage(
-            consistency_total,
-            consistency_possible
-        )
-    else:
-        consistency = None
+    possible = sum(n for _, n in checks)
+    consistency_assessed = possible > 0
+    consistency = _percentage(sum(v for v, _ in checks), possible) if possible else None
 
     # ------------------------------------------
     # 5. ACCURACY
@@ -426,9 +328,9 @@ def missing_value_report(df):
 
     report = pd.DataFrame({
         "Column": df.columns,
-        "Missing Values": df.isna().sum().values,
+        "Missing Values": missing_mask(df).sum().values,
         "Missing Percentage": (
-            df.isna().mean().values * 100
+            missing_mask(df).mean().values * 100
         ).round(2)
     })
 

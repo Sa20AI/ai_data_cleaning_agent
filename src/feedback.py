@@ -2,13 +2,16 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-FEEDBACK_FILE = PROJECT_ROOT / "logs" / "feedback.jsonl"
+FEEDBACK_FILE = Path(
+    os.getenv("AI_CLEANER_LOG_DIR") or PROJECT_ROOT / "logs"
+) / "feedback.jsonl"
 
 
 def save_feedback(

@@ -1,24 +1,11 @@
 from __future__ import annotations
 import re, unicodedata
-from typing import Any
 import numpy as np
 import pandas as pd
 
-DEFAULT_MISSING_TOKENS = {"", "na", "n/a", "nan", "none", "null", "nil", "missing", "unknown", "-", "--", "?"}
+from .auto_clean import normalize_name as norm_col, unique_names as unique_cols
+from .value_parsing import NULL_TOKENS as DEFAULT_MISSING_TOKENS, parse_number
 
-def norm_col(name):
-    s = unicodedata.normalize("NFKC", str(name))
-    s = re.sub(r"[\u200b-\u200f\uFEFF]", "", s)
-    s = re.sub(r"[^a-zA-Z0-9]+", "_", s.strip().lower()).strip("_")
-    return s or "unnamed_column"
-
-def unique_cols(cols):
-    seen, out = {}, []
-    for c in cols:
-        base = norm_col(c)
-        seen[base] = seen.get(base, 0) + 1
-        out.append(base if seen[base] == 1 else f"{base}_{seen[base]}")
-    return out
 
 def clean_text(x, collapse=True):
     if not isinstance(x, str): return x
@@ -27,26 +14,16 @@ def clean_text(x, collapse=True):
     x = "".join(ch for ch in x if ch.isprintable() or ch in "\t\n\r").strip()
     return re.sub(r"\s+", " ", x) if collapse else x
 
+
 def numeric_value(x, decimal=".", thousands=","):
+    """Parse one number, or return NaN when the text is not clearly a number."""
     if pd.isna(x): return np.nan
-    if isinstance(x, (int, float, np.number)) and not isinstance(x, bool): return x
-    s = str(x).strip()
-    if not s: return np.nan
-    neg = s.startswith("(") and s.endswith(")")
-    if neg: s = s[1:-1]
-    s = re.sub(r"(?i)\b(?:INR|USD|EUR|GBP|RS\.?)\b", "", s)
-    s = re.sub(r"[₹$€£¥]", "", s).replace("\u00a0", "").replace(" ", "")
-    if thousands: s = s.replace(thousands, "")
-    if decimal and decimal != ".": s = s.replace(decimal, ".")
-    s = s.replace("%", "")
-    s = re.sub(r"[^0-9eE+\-.]", "", s)
-    try:
-        n = float(s)
-        return -n if neg else n
-    except ValueError:
-        return np.nan
+    number, _ = parse_number(x, decimal or ".")
+    return np.nan if number is None else number
+
 
 def clean_dataframe(df: pd.DataFrame, plan: dict):
+    """Manual mode: apply only the operations listed in the plan."""
     out = df.copy(deep=True)
     audit = []
     before_rows, before_cols = len(out), len(out.columns)
@@ -65,15 +42,6 @@ def clean_dataframe(df: pd.DataFrame, plan: dict):
         for c in out.columns:
             out[c] = out[c].map(lambda x: pd.NA if isinstance(x, str) and x.strip().casefold() in tokens else x)
         audit.append({"action":"standardize_missing_values","tokens":sorted(tokens)})
-
-    if plan.get("drop_exact_duplicates", True):
-        subset = plan.get("duplicate_subset") or None
-        if subset:
-            subset = [norm_col(c) if plan.get("normalize_column_names", True) else c for c in subset]
-            subset = [c for c in subset if c in out.columns]
-        n = len(out)
-        out = out.drop_duplicates(subset=subset, keep=plan.get("duplicate_keep","first"))
-        audit.append({"action":"drop_duplicates","removed":n-len(out),"subset":subset})
 
     for raw in plan.get("numeric_columns", []):
         c = norm_col(raw) if plan.get("normalize_column_names", True) else raw
@@ -101,6 +69,16 @@ def clean_dataframe(df: pd.DataFrame, plan: dict):
         if c in out.columns:
             out[c] = out[c].replace(mapping)
             audit.append({"action":"category_mapping","column":c})
+
+    # After conversion, so that "1" and "1.0" are recognised as equal.
+    if plan.get("drop_exact_duplicates", True):
+        subset = plan.get("duplicate_subset") or None
+        if subset:
+            subset = [norm_col(c) if plan.get("normalize_column_names", True) else c for c in subset]
+            subset = [c for c in subset if c in out.columns]
+        n = len(out)
+        out = out.drop_duplicates(subset=subset, keep=plan.get("duplicate_keep","first"))
+        audit.append({"action":"drop_duplicates","removed":n-len(out),"subset":subset})
 
     # Missing-value treatment is opt-in and configurable per column.
     strategies = plan.get("missing_strategies", {})

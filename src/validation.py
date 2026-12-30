@@ -3,12 +3,18 @@ from __future__ import annotations
 
 import pandas as pd
 
+from .auto_clean import unique_names
+from .quality_metrics import missing_mask
+
 
 def validate_dataframe(
     original: pd.DataFrame,
     cleaned: pd.DataFrame,
-    plan: dict
+    plan: dict,
+    filled_rows=(),
 ) -> dict:
+    """filled_rows: positions whose gaps were filled. Two of these can look the
+    same without being the same record, so they are not called duplicates."""
 
     errors = []
     warnings = []
@@ -26,18 +32,24 @@ def validate_dataframe(
 
     # Check duplicate rows
     if plan.get("drop_exact_duplicates", True):
-        if cleaned.duplicated().any():
+        repeated = cleaned.duplicated()
+        repeated.iloc[list(filled_rows)] = False
+        if repeated.any():
             errors.append("Exact duplicate rows remain.")
 
     # Check newly introduced null values.
     # Only compare columns with unique names in both DataFrames.
     if not original_has_duplicate_columns and not cleaned_has_duplicate_columns:
 
+        # Compare under the same names, or renamed columns would be skipped.
+        original = original.copy()
+        original.columns = unique_names(original.columns)
+
         for col in cleaned.columns:
 
             if col in original.columns:
 
-                before = int(original[col].isna().sum())
+                before = int(missing_mask(original[[col]]).to_numpy().sum())
                 after = int(cleaned[col].isna().sum())
 
                 if after > before:

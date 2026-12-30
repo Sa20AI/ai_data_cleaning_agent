@@ -1,0 +1,97 @@
+"""Runs the real pages without a browser."""
+
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGES = [
+    "Pages/0_Overview.py", "Pages/1_Quick_Clean.py", "Pages/2_Data_Quality.py",
+    "Pages/3_AI_Insights.py", "Pages/4_Review_Approval.py", "Pages/5_Monitoring.py",
+    "Pages/6_Audit_History.py",
+]
+MESSY = (
+    "id,name,dept,salary,hired\n"
+    + "\n".join(f"{i},Person {i},{'HR' if i % 2 else 'hr'},{50000 + i * 100},2024-01-{i % 28 + 1:02d}"
+                for i in range(1, 41))
+    + "\n,,,,\n41,Person 41,HR,-5,2024-02-30\n"
+).encode()
+
+
+@pytest.fixture
+def app():
+    return AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+
+
+def numbers(at):
+    return {m.label: m.value for m in at.metric}
+
+
+def clean(at, data=MESSY, name="staff.csv"):
+    at.switch_page("Pages/1_Quick_Clean.py").run()
+    at.file_uploader[0].upload(name, data).run()
+    next(b for b in at.button if b.label == "Clean data").click().run()
+    assert not at.exception and not at.error
+    return at
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_every_page_opens_before_any_file_is_cleaned(app, page):
+    assert not app.switch_page(page).run().exception
+
+
+def test_cleaning_shows_numbers_and_short_tables(app):
+    at = clean(app)
+    assert at.session_state["result"]["status"] == "passed"
+    assert numbers(at)["Rows kept"] == "41"
+    assert all(len(d.value) <= 10 for d in at.dataframe)
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_no_page_lists_more_than_ten_rows_after_a_run(app, page):
+    at = clean(app).switch_page(page).run()
+    assert not at.exception
+    assert all(len(d.value) <= 10 for d in at.dataframe)
+    assert len(at.expander) == 0
+
+
+def test_same_name_with_new_contents_discards_the_old_result(app):
+    at = clean(app)
+    at.file_uploader[0].clear() if hasattr(at.file_uploader[0], "clear") else None
+    at.file_uploader[0].upload("staff.csv", MESSY + b"42,Person 42,HR,60000,2024-03-01\n").run()
+    assert at.session_state["result"] is None
+
+
+def test_review_decision_changes_the_published_data(app, tmp_path):
+    at = clean(app)
+    assert not any(b.label == "Approve and publish" for b in at.button)
+    groups = at.session_state["groups"].copy()
+    assert "Negative value detected" in groups["reason"].tolist()
+    groups["decision"] = "Remove rows"
+    at.session_state["groups"] = groups
+    at.run()
+    with patch("src.connectors.save_outputs", return_value={"csv": str(tmp_path)}):
+        next(b for b in at.button if b.label == "Approve and publish").click().run()
+    assert not at.exception and not at.error
+    assert at.session_state["published"]
+    assert (at.session_state["final_df"]["salary"] >= 0).all()
+    assert len(at.session_state["final_df"]) == 40
+
+
+def test_keep_all_unblocks_publishing(app):
+    at = clean(app).switch_page("Pages/4_Review_Approval.py").run()
+    next(b for b in at.button if b.label == "Keep all").click().run()
+    assert not at.exception
+    assert (at.session_state["groups"]["decision"] == "Keep").all()
+
+
+def test_ai_failure_is_shown_to_the_user(app, monkeypatch):
+    class RateLimitError(Exception):
+        pass
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    with patch("src.ai_advisor._ask_model", side_effect=RateLimitError("insufficient_quota")):
+        at = clean(app)
+    assert any("out of credit" in w.value for w in at.warning)

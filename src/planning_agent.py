@@ -6,31 +6,48 @@ import re
 
 
 # =========================================================
-# PLANNING CONFIGURATION
+# PLANNER CONFIGURATION
 # =========================================================
 
-PLANNER_VERSION = "1.0"
+PLANNER_VERSION = "2.0"
 
-SAFE_ACTIONS = {
+SUPPORTED_CLEANING_KEYS = {
     "normalize_column_names",
     "normalize_text",
+    "collapse_whitespace",
     "standardize_missing_values",
-    "parse_configured_numeric_columns",
-    "parse_configured_date_columns",
-    "apply_configured_category_mappings",
-    "apply_configured_boolean_mappings",
-}
-
-REVIEW_ACTIONS = {
+    "missing_tokens",
     "drop_exact_duplicates",
-    "fill_missing_values",
-    "clip_numeric_ranges",
+    "duplicate_subset",
+    "duplicate_keep",
+    "numeric_columns",
+    "decimal_separator",
+    "thousands_separator",
+    "date_columns",
+    "parse_dates",
+    "dayfirst",
+    "date_format",
+    "boolean_mappings",
+    "category_mappings",
+    "default_missing_strategy",
+    "missing_strategies",
+    "missing_constant_value",
+    "numeric_ranges",
     "drop_all_empty_columns",
     "drop_constant_columns",
-    "infer_numeric_conversion",
-    "infer_date_conversion",
-    "investigate_duplicate_identifiers",
-    "review_invalid_values",
+}
+
+SUPPORTED_MISSING_STRATEGIES = {
+    "preserve",
+    "constant",
+    "mean",
+    "median",
+    "mode",
+    "ffill",
+    "bfill",
+    "interpolate",
+    "drop_rows",
+    "drop_column",
 }
 
 
@@ -84,6 +101,22 @@ def _find_column_profile(
     return None
 
 
+def _safe_float(value: Any, default: float = 0.0) -> float:
+    try:
+        result = float(value)
+
+        if result != result:
+            return default
+
+        return result
+    except (TypeError, ValueError):
+        return default
+
+
+def _safe_list(value: Any) -> list:
+    return value if isinstance(value, list) else []
+
+
 # =========================================================
 # DECISION AND RISK HELPERS
 # =========================================================
@@ -97,23 +130,46 @@ def _add_decision(
     requires_approval: bool,
     column: str | None = None,
     status: str = "recommended",
+    evidence: dict | None = None,
 ):
+    risk = str(risk).lower()
+
+    if risk not in {"low", "medium", "high"}:
+        risk = "medium"
+
+    confidence = max(
+        0.0,
+        min(1.0, _safe_float(confidence))
+    )
+
+    # Avoid duplicate recommendations for the same issue.
+    decision_key = (
+        action,
+        _normalize_name(column or "")
+    )
+
+    for existing in decisions:
+        existing_key = (
+            existing["action"],
+            _normalize_name(existing.get("column") or "")
+        )
+
+        if existing_key == decision_key:
+            return
+
     decisions.append({
         "action": action,
         "column": column,
         "reason": reason,
         "risk": risk,
-        "confidence": round(
-            max(0.0, min(1.0, confidence)),
-            2
-        ),
-        "requires_approval": requires_approval,
+        "confidence": round(confidence, 2),
+        "requires_approval": bool(requires_approval),
         "status": status,
+        "evidence": evidence or {},
     })
 
 
 def _overall_risk(decisions: list[dict]) -> str:
-
     risks = [
         decision["risk"]
         for decision in decisions
@@ -129,7 +185,6 @@ def _overall_risk(decisions: list[dict]) -> str:
 
 
 def _overall_confidence(decisions: list[dict]) -> float:
-
     if not decisions:
         return 1.0
 
@@ -146,9 +201,17 @@ def _overall_confidence(decisions: list[dict]) -> float:
 # CONFIGURATION VALIDATION
 # =========================================================
 
-def _validate_configuration(cleaning: dict) -> list[str]:
+def _validate_configuration(
+    cleaning: dict,
+    columns: list[dict],
+) -> list[str]:
 
     warnings = []
+
+    available_columns = {
+        _normalize_name(column.get("name", ""))
+        for column in columns
+    }
 
     keep = cleaning.get("duplicate_keep", "first")
 
@@ -163,41 +226,83 @@ def _validate_configuration(cleaning: dict) -> list[str]:
         "preserve"
     )
 
-    supported_strategies = {
-        "preserve",
-        "constant",
-        "mean",
-        "median",
-        "mode",
-        "ffill",
-        "bfill",
-        "interpolate",
-        "drop_rows",
-        "drop_column",
-    }
-
-    if default_strategy not in supported_strategies:
+    if default_strategy not in SUPPORTED_MISSING_STRATEGIES:
         warnings.append(
             f"Unsupported default missing strategy: "
-            f"{default_strategy}"
+            f"{default_strategy!r}."
         )
 
-    for column, specification in cleaning.get(
+    missing_strategies = cleaning.get(
         "missing_strategies",
         {}
-    ).items():
+    )
 
+    if not isinstance(missing_strategies, dict):
+        warnings.append(
+            "missing_strategies must be a dictionary."
+        )
+        missing_strategies = {}
+
+    for column, specification in missing_strategies.items():
         strategy = (
             specification.get("strategy", "preserve")
             if isinstance(specification, dict)
             else specification
         )
 
-        if strategy not in supported_strategies:
+        if strategy not in SUPPORTED_MISSING_STRATEGIES:
             warnings.append(
                 f"Unsupported missing strategy "
                 f"{strategy!r} for column {column!r}."
             )
+
+        if _normalize_name(column) not in available_columns:
+            warnings.append(
+                f"Configured missing-value column "
+                f"{column!r} was not found in the dataset."
+            )
+
+    column_settings = (
+        "numeric_columns",
+        "date_columns",
+        "parse_dates",
+    )
+
+    for setting in column_settings:
+        configured = cleaning.get(setting, [])
+
+        if not isinstance(configured, list):
+            warnings.append(
+                f"{setting} must be a list of column names."
+            )
+            continue
+
+        for column_name in configured:
+            if _normalize_name(column_name) not in available_columns:
+                warnings.append(
+                    f"Configured column {column_name!r} "
+                    f"in {setting} was not found in the dataset."
+                )
+
+    for setting in (
+        "category_mappings",
+        "boolean_mappings",
+        "numeric_ranges",
+    ):
+        configured = cleaning.get(setting, {})
+
+        if not isinstance(configured, dict):
+            warnings.append(
+                f"{setting} must be a dictionary."
+            )
+            continue
+
+        for column_name in configured:
+            if _normalize_name(column_name) not in available_columns:
+                warnings.append(
+                    f"Configured column {column_name!r} "
+                    f"in {setting} was not found in the dataset."
+                )
 
     return warnings
 
@@ -213,40 +318,13 @@ def _build_cleaning_plan(
 
     cleaning = _get_cleaning_config(config)
 
-    # Only pass settings supported by clean_dataframe().
-    supported_keys = {
-        "normalize_column_names",
-        "normalize_text",
-        "collapse_whitespace",
-        "standardize_missing_values",
-        "missing_tokens",
-        "drop_exact_duplicates",
-        "duplicate_subset",
-        "duplicate_keep",
-        "numeric_columns",
-        "decimal_separator",
-        "thousands_separator",
-        "date_columns",
-        "parse_dates",
-        "dayfirst",
-        "date_format",
-        "boolean_mappings",
-        "category_mappings",
-        "default_missing_strategy",
-        "missing_strategies",
-        "missing_constant_value",
-        "numeric_ranges",
-        "drop_all_empty_columns",
-        "drop_constant_columns",
-    }
-
     plan = {
         key: value
         for key, value in cleaning.items()
-        if key in supported_keys
+        if key in SUPPORTED_CLEANING_KEYS
     }
 
-    # Safe defaults.
+    # Conservative defaults.
     plan.setdefault("normalize_column_names", True)
     plan.setdefault("normalize_text", True)
     plan.setdefault("collapse_whitespace", True)
@@ -274,7 +352,7 @@ def _analyze_configured_actions(
         _add_decision(
             decisions,
             "normalize_column_names",
-            "Normalize column names according to configuration.",
+            "Normalize column names using a consistent naming convention.",
             "low",
             0.99,
             False,
@@ -285,7 +363,7 @@ def _analyze_configured_actions(
         _add_decision(
             decisions,
             "normalize_text",
-            "Normalize whitespace and text formatting.",
+            "Normalize text formatting and whitespace.",
             "low",
             0.98,
             False,
@@ -296,16 +374,14 @@ def _analyze_configured_actions(
         _add_decision(
             decisions,
             "standardize_missing_values",
-            "Convert configured missing-value tokens to null values.",
+            "Convert configured missing-value tokens into null values.",
             "low",
             0.98,
             False,
             status="approved_by_configuration",
         )
 
-    numeric_columns = plan.get("numeric_columns", [])
-
-    if numeric_columns:
+    if plan.get("numeric_columns"):
         _add_decision(
             decisions,
             "parse_configured_numeric_columns",
@@ -358,7 +434,8 @@ def _analyze_configured_actions(
         _add_decision(
             decisions,
             "drop_exact_duplicates",
-            "Remove exact duplicate records according to configuration.",
+            "Remove exact duplicate records. Review the affected rows "
+            "before accepting this potentially destructive operation.",
             "medium",
             0.99,
             True,
@@ -372,7 +449,8 @@ def _analyze_configured_actions(
         _add_decision(
             decisions,
             "fill_missing_values",
-            "Apply explicitly configured missing-value strategies.",
+            "Apply configured missing-value strategies. "
+            "Review the impact on the original data.",
             "high",
             0.95,
             True,
@@ -383,7 +461,8 @@ def _analyze_configured_actions(
         _add_decision(
             decisions,
             "clip_numeric_ranges",
-            "Apply configured numeric range clipping.",
+            "Apply configured numeric range limits. "
+            "Review values that would be changed.",
             "high",
             0.95,
             True,
@@ -414,7 +493,7 @@ def _analyze_configured_actions(
 
 
 # =========================================================
-# ANALYZE PROFILING INTELLIGENCE
+# DATASET INTELLIGENCE
 # =========================================================
 
 def _analyze_profile(
@@ -444,95 +523,336 @@ def _analyze_profile(
     }
 
     for column in columns:
-
         name = str(column.get("name", ""))
-        semantic_type = column.get(
-            "semantic_type",
-            "unknown"
+
+        if not name:
+            continue
+
+        semantic_type = str(
+            column.get("semantic_type", "unknown")
+        ).lower()
+
+        dtype = str(column.get("dtype", "")).lower()
+
+        unique_count = int(
+            _safe_float(column.get("unique_count", 0))
         )
 
-        risks = column.get("quality_risks", [])
-        patterns = column.get("patterns", [])
+        null_count = int(
+            _safe_float(column.get("null_count", 0))
+        )
+
+        null_pct = _safe_float(
+            column.get("null_pct", 0)
+        )
+
+        row_count = int(
+            _safe_float(profile.get("rows", 0))
+        )
+
+        risks = _safe_list(
+            column.get("quality_risks", [])
+        )
+
+        patterns = _safe_list(
+            column.get("patterns", [])
+        )
 
         normalized_name = _normalize_name(name)
 
-        # Recommend numeric conversion, but do not execute
-        # unless explicitly configured.
+        # -------------------------------------------------
+        # Numeric conversion candidates
+        # -------------------------------------------------
+
+        numeric_types = {
+            "numeric",
+            "monetary",
+            "percentage",
+        }
+
+        already_numeric = any(
+            dtype.startswith(prefix)
+            for prefix in ("int", "float", "uint")
+        )
+
         if (
-            semantic_type in {"numeric", "monetary", "percentage"}
+            semantic_type in numeric_types
             and normalized_name not in configured_numeric
-            and not str(column.get("dtype", "")).startswith(
-                ("int", "float", "uint")
-            )
+            and not already_numeric
         ):
             _add_decision(
                 decisions,
                 "infer_numeric_conversion",
-                "This column appears numeric but is not configured "
-                "for numeric parsing. Review before converting.",
+                "Profiling suggests this column may contain numeric "
+                "values. Inspect its samples and invalid values "
+                "before converting it.",
                 "medium",
                 0.80,
                 True,
                 column=name,
+                evidence={
+                    "semantic_type": semantic_type,
+                    "dtype": dtype,
+                    "examples": _safe_list(
+                        column.get("examples", [])
+                    )[:5],
+                },
             )
 
-        # Recommend date parsing, but do not execute automatically.
+        # -------------------------------------------------
+        # Date conversion candidates
+        # -------------------------------------------------
+
         if (
             semantic_type == "date"
             and normalized_name not in configured_dates
+            and "datetime" not in dtype
         ):
             _add_decision(
                 decisions,
                 "infer_date_conversion",
-                "This column appears to contain dates but is not "
-                "configured for date parsing.",
+                "Profiling suggests this column may contain dates. "
+                "Confirm the date format and interpretation "
+                "before conversion.",
                 "medium",
                 0.80,
                 True,
                 column=name,
+                evidence={
+                    "semantic_type": semantic_type,
+                    "dtype": dtype,
+                    "examples": _safe_list(
+                        column.get("examples", [])
+                    )[:5],
+                },
             )
 
-        for risk in risks:
+        # -------------------------------------------------
+        # Missing-value analysis
+        # -------------------------------------------------
 
-            risk_name = risk.get("risk", "unknown")
-            severity = risk.get("severity", "medium")
-            reason = risk.get(
-                "message",
-                "A data quality risk was detected."
+        if null_pct > 0:
+            risk = "high" if null_pct >= 30 else "medium"
+
+            _add_decision(
+                decisions,
+                "review_missing_values",
+                f"This column contains missing values "
+                f"({null_pct:.2f}%). Determine whether to preserve, "
+                f"impute, or remove affected records.",
+                risk,
+                0.99,
+                True,
+                column=name,
+                evidence={
+                    "null_count": null_count,
+                    "null_pct": round(null_pct, 2),
+                    "row_count": row_count,
+                },
+            )
+
+        # -------------------------------------------------
+        # Identifier and uniqueness analysis
+        # -------------------------------------------------
+
+        if (
+            semantic_type == "identifier"
+            and row_count > 0
+            and unique_count < row_count
+        ):
+            _add_decision(
+                decisions,
+                "investigate_duplicate_identifiers",
+                "This column appears to contain identifiers, "
+                "but its values are not unique. Check whether "
+                "duplicates are valid in this dataset.",
+                "medium",
+                0.85,
+                True,
+                column=name,
+                evidence={
+                    "unique_count": unique_count,
+                    "row_count": row_count,
+                },
+            )
+
+        # -------------------------------------------------
+        # Constant columns
+        # -------------------------------------------------
+
+        if (
+            row_count > 0
+            and unique_count == 1
+        ):
+            _add_decision(
+                decisions,
+                "review_constant_column",
+                "This column contains only one distinct non-null "
+                "value. Determine whether it is useful metadata "
+                "or an unnecessary column.",
+                "medium",
+                0.99,
+                True,
+                column=name,
+                evidence={
+                    "unique_count": unique_count,
+                    "examples": _safe_list(
+                        column.get("examples", [])
+                    )[:3],
+                },
+            )
+
+        # -------------------------------------------------
+        # Quality risks from the profiler
+        # -------------------------------------------------
+
+        for risk in risks:
+            if not isinstance(risk, dict):
+                continue
+
+            risk_name = str(
+                risk.get("risk", "unknown")
+            )
+
+            severity = str(
+                risk.get("severity", "medium")
+            ).lower()
+
+            if severity not in {"low", "medium", "high"}:
+                severity = "medium"
+
+            reason = str(
+                risk.get(
+                    "message",
+                    "A data quality risk was detected."
+                )
             )
 
             _add_decision(
                 decisions,
-                "review_invalid_values",
+                "review_data_quality_risk",
                 f"{risk_name}: {reason}",
                 severity,
                 0.90,
                 True,
                 column=name,
+                evidence={
+                    "risk_type": risk_name,
+                    "profiler_severity": severity,
+                },
             )
 
+        # -------------------------------------------------
+        # Detected patterns
+        # -------------------------------------------------
+
         for pattern in patterns:
+            if not isinstance(pattern, dict):
+                continue
+
+            pattern_type = str(
+                pattern.get("type", "unknown")
+            )
 
             _add_decision(
                 decisions,
-                "review_invalid_values",
-                (
-                    f"Detected pattern: "
-                    f"{pattern.get('type', 'unknown')}."
-                ),
+                "review_detected_pattern",
+                f"Profiling detected the pattern "
+                f"{pattern_type!r}. Verify whether it indicates "
+                f"a formatting inconsistency or valid data.",
                 "medium",
                 0.85,
                 True,
                 column=name,
+                evidence={
+                    "pattern_type": pattern_type,
+                },
             )
 
-        # Existing configured mappings are respected.
+        # -------------------------------------------------
+        # Category analysis
+        # -------------------------------------------------
+
         if (
             semantic_type == "category"
             and normalized_name not in configured_mappings
-            and column.get("unique_count", 0) > 0
+            and unique_count > 0
         ):
-            pass
+            _add_decision(
+                decisions,
+                "review_category_consistency",
+                "This column appears categorical. Review its "
+                "distinct values for inconsistent spelling, "
+                "capitalization, or category representation. "
+                "No category mapping will be invented.",
+                "low",
+                0.80,
+                False,
+                column=name,
+                evidence={
+                    "unique_count": unique_count,
+                    "examples": _safe_list(
+                        column.get("examples", [])
+                    )[:5],
+                },
+            )
+
+
+# =========================================================
+# OPTIONAL BUSINESS CONTEXT
+# =========================================================
+
+def _analyze_business_context(
+    config: dict,
+    decisions: list[dict],
+) -> dict:
+
+    context = config.get("business_context", {})
+
+    if not isinstance(context, dict):
+        context = {}
+
+    domain = context.get(
+        "domain",
+        config.get("domain")
+    )
+
+    description = context.get(
+        "description",
+        ""
+    )
+
+    business_rules = context.get(
+        "business_rules",
+        config.get("business_rules", [])
+    )
+
+    if not isinstance(business_rules, list):
+        business_rules = []
+
+    if domain or description or business_rules:
+        _add_decision(
+            decisions,
+            "consider_business_context",
+            "Optional business context was supplied. "
+            "Use its rules to guide human review and future "
+            "planning; do not assume unspecified business rules.",
+            "low",
+            1.0,
+            False,
+            status="context_available",
+            evidence={
+                "domain": domain,
+                "description": description,
+                "business_rule_count": len(business_rules),
+            },
+        )
+
+    return {
+        "domain": domain,
+        "description": description,
+        "business_rules": business_rules,
+    }
 
 
 # =========================================================
@@ -544,13 +864,19 @@ def build_execution_plan(
     config: dict,
 ) -> dict:
     """
-    Generate a configuration-aware autonomous execution plan.
+    Build a domain-independent, evidence-based execution plan.
 
-    The returned cleaning_plan is compatible with
+    The planner:
+    - Uses the dataset profile and configured cleaning options.
+    - Supports optional business context.
+    - Reports schema and configuration mismatches.
+    - Makes evidence-based recommendations.
+    - Flags risky transformations for approval.
+    - Does not modify the input dataframe.
+    - Does not execute transformations.
+
+    The cleaning_plan remains compatible with
     src.cleaning.clean_dataframe().
-
-    This planner does not modify the input dataframe.
-    It does not execute transformations.
     """
 
     if not isinstance(profile, dict):
@@ -563,7 +889,9 @@ def build_execution_plan(
             "Configuration must be a dictionary."
         )
 
-    if not profile.get("columns_profile"):
+    columns = _get_column_profile(profile)
+
+    if not columns:
         raise ValueError(
             "Profile must contain columns_profile."
         )
@@ -571,7 +899,8 @@ def build_execution_plan(
     cleaning_config = _get_cleaning_config(config)
 
     warnings = _validate_configuration(
-        cleaning_config
+        cleaning_config,
+        columns,
     )
 
     cleaning_plan = _build_cleaning_plan(
@@ -581,14 +910,22 @@ def build_execution_plan(
 
     decisions = []
 
+    # Analyze explicitly configured operations.
     _analyze_configured_actions(
         cleaning_plan,
         decisions,
     )
 
+    # Analyze the actual dataset profile.
     _analyze_profile(
         profile,
         cleaning_plan,
+        decisions,
+    )
+
+    # Incorporate optional user-supplied context.
+    business_context = _analyze_business_context(
+        config,
         decisions,
     )
 
@@ -607,14 +944,36 @@ def build_execution_plan(
         for item in decisions
     )
 
+    dataset_summary = {
+        "rows": int(
+            _safe_float(profile.get("rows", 0))
+        ),
+        "columns": len(columns),
+        "duplicate_rows": int(
+            _safe_float(
+                profile.get("exact_duplicate_rows", 0)
+            )
+        ),
+        "semantic_types_detected": sorted({
+            str(column.get("semantic_type", "unknown"))
+            for column in columns
+        }),
+    }
+
     execution_plan = {
         "planner_version": PLANNER_VERSION,
 
         "summary": (
-            "Configuration-aware autonomous data engineering plan."
+            "Domain-independent adaptive data engineering plan "
+            "built from dataset profiling, configuration, and "
+            "optional business context."
         ),
 
         "cleaning_plan": cleaning_plan,
+
+        "dataset_summary": dataset_summary,
+
+        "business_context": business_context,
 
         "decisions": decisions,
 

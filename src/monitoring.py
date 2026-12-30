@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -14,7 +15,8 @@ from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-LOG_DIR = PROJECT_ROOT / "logs"
+# Tests point this elsewhere so they never write to the real logs.
+LOG_DIR = Path(os.getenv("AI_CLEANER_LOG_DIR") or PROJECT_ROOT / "logs")
 
 LOG_DIR.mkdir(
     parents=True,

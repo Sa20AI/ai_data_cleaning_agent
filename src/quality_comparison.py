@@ -1,13 +1,15 @@
 
 import pandas as pd
 
-from src.quality_metrics import calculate_quality_metrics
+from src.auto_clean import unique_names
+from src.quality_metrics import calculate_quality_metrics, missing_mask
 
 
 def compare_quality(
     original_df,
     cleaned_df,
-    quality_rules=None
+    quality_rules=None,
+    distinct_rows=(),
 ):
     """
     Compare original and cleaned datasets.
@@ -24,6 +26,10 @@ def compare_quality(
 
     quality_rules = quality_rules or {}
 
+    # Renaming a header is not the same as adding or removing a column.
+    original_df = original_df.copy()
+    original_df.columns = unique_names(original_df.columns)
+
     before = calculate_quality_metrics(
         original_df,
         quality_rules
@@ -31,7 +37,8 @@ def compare_quality(
 
     after = calculate_quality_metrics(
         cleaned_df,
-        quality_rules
+        quality_rules,
+        distinct_rows,
     )
 
     dimensions = [
@@ -90,11 +97,11 @@ def compare_quality(
     for column in common_columns:
 
         old_missing = int(
-            original_df[column].isna().sum()
+            missing_mask(original_df[[column]]).to_numpy().sum()
         )
 
         new_missing = int(
-            cleaned_df[column].isna().sum()
+            missing_mask(cleaned_df[[column]]).to_numpy().sum()
         )
 
         introduced_missing_values += max(

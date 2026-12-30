@@ -2,6 +2,7 @@
 import pandas as pd
 
 from src.quality_metrics import column_quality_report
+from src.value_parsing import name_role
 
 
 def analyze_column_quality(df, rules=None):
@@ -88,8 +89,14 @@ def analyze_column_quality(df, rules=None):
 
     if available_metrics:
 
+        scored = report[available_metrics].copy()
+        # Repeated values are only a fault in a column meant to be unique.
+        if {"uniqueness", "completeness"} <= set(scored.columns):
+            scored.loc[
+                report["column"].map(name_role) != "identifier", "uniqueness"
+            ] = float("nan")
         report["column_quality_score"] = (
-            report[available_metrics]
+            scored
             .mean(axis=1)
             .round(2)
         )

@@ -265,6 +265,28 @@ def detect_dayfirst(values, default: bool = False) -> tuple[bool, bool]:
     return day > month, True
 
 
+def dayfirst_that_fits(values) -> bool | None:
+    """Choose the day/month order that keeps unclear dates within the clear ones.
+
+    Returns None when the clear dates do not favour either order.
+    """
+    clear, unclear = [], []
+    for value in values:
+        day, month = parse_date(value, True), parse_date(value, False)
+        if day is None or month is None:
+            continue
+        if day == month:
+            clear.append(day)
+        else:
+            unclear.append((day, month))
+    if len(clear) < 5 or not unclear:
+        return None
+    first, last = min(clear), max(clear)
+    as_day = sum(first <= day <= last for day, _ in unclear)
+    as_month = sum(first <= month <= last for _, month in unclear)
+    return None if as_day == as_month else as_day > as_month
+
+
 def _timestamp(value) -> pd.Timestamp | None:
     try:
         stamp = pd.Timestamp(value)

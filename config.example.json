@@ -26,6 +26,8 @@
         "cash": "Cash"
       }
     },
-    "missing_values": "preserve"
+    "mode": "auto",
+    "gap_filling": "smart",
+    "leftover_rows": "keep"
   }
 }

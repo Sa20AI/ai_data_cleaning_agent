@@ -91,7 +91,18 @@ def test_ai_failure_is_shown_to_the_user(app, monkeypatch):
     class RateLimitError(Exception):
         pass
 
-    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    monkeypatch.setenv("GROQ_API_KEY", "test")
     with patch("src.ai_advisor._ask_model", side_effect=RateLimitError("insufficient_quota")):
         at = clean(app)
-    assert any("out of credit" in w.value for w in at.warning)
+    assert any("usage limit" in w.value for w in at.warning)
+
+
+def test_flagged_contact_details_are_not_sent_to_the_ai(app):
+    rows = "".join(f"p{i}@example.com,{i}\n" for i in range(30))
+    at = clean(app, f"email,quantity\n{rows}broken@secret,-5\n".encode(), "people.csv")
+    at.switch_page("Pages/4_Review_Approval.py").run()
+    assert {"email", "quantity"} <= set(at.session_state["groups"]["column"])
+    with patch("src.recommendation_agent.generate_recommendations", return_value=[]) as ask:
+        next(b for b in at.button if b.label == "Ask AI about these problems").click().run()
+    sent = str(ask.call_args)
+    assert "broken@secret" not in sent and "-5" in sent

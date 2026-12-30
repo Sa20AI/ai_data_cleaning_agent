@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta
+
 import numpy as np
 import pandas as pd
 
@@ -90,7 +92,7 @@ def detect_anomalies(df, kinds=None, relationships=None, ranges=None):
 
         if pd.api.types.is_datetime64_any_dtype(series):
             if not set(name_tokens(column)) & MAY_BE_FUTURE:
-                report(series > pd.Timestamp.now() + pd.Timedelta("1D"),
+                report(series > pd.Timestamp(datetime.now() + timedelta(days=1)),
                        column, "Date is in the future", "Medium")
             continue
 

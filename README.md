@@ -1,6 +1,6 @@
 # Multi-Agent AI Data Cleaning Agent
 
-A starter project using Python, LangGraph, Pandas, SQLAlchemy, and an optional OpenAI-powered planning agent. It supports CSV, Excel, SQL SELECT queries, and JSON APIs.
+A starter project using Python, LangGraph, Pandas, SQLAlchemy, and an optional AI planning agent (Groq by default, or OpenAI). It supports CSV, Excel, SQL SELECT queries, and JSON APIs.
 
 ## Architecture
 
@@ -11,7 +11,7 @@ CSV / Excel / SQL / API
           |
    Profiling Agent
           |
-   Planning Agent  <---- OpenAI (optional; structured plan)
+   Planning Agent  <---- Groq or OpenAI (optional; structured plan)
           |
     Cleaning Agent
           |
@@ -45,9 +45,15 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Add `OPENAI_API_KEY` to `.env` to enable LLM planning. The default model is `gpt-4.1-mini`; change `OPENAI_MODEL` to a model enabled for your API account. The pipeline still runs without an API key using configured deterministic rules.
+Add `GROQ_API_KEY` to `.env` to enable AI planning. Groq has a free plan; create a key at https://console.groq.com/keys. The default model is `openai/gpt-oss-120b`; if you change `GROQ_MODEL`, choose one that supports structured outputs. To use OpenAI instead, set `AI_PROVIDER=openai` and `OPENAI_API_KEY`. The pipeline still runs without an API key using configured deterministic rules.
 
-Copy `config.example.json` to `config.json`, adjust the source, then run:
+Start the web app:
+
+```bash
+streamlit run app.py
+```
+
+Or use the command line: copy `config.example.json` to `config.json`, adjust the source, then run:
 
 ```bash
 python run.py --config config.json
@@ -94,13 +100,15 @@ Only call APIs you are authorized to access. Use HTTPS, store credentials in env
 ## Configure cleaning
 
 `cleaning` supports:
+- `mode`: `auto` (default) studies the data and decides what each column needs. `manual` runs only the operations you list.
+- `gap_filling`: `smart` (default) recovers values that other columns prove, then estimates the rest or labels them `Unknown`. `exact` only recovers.
+- `leftover_rows`: `keep` (default) or `drop` rows that still have gaps. Names, contact details and IDs are never invented.
 - `trim_strings`: strip leading/trailing whitespace.
 - `normalize_column_names`: convert headers to snake_case.
 - `drop_exact_duplicates`: remove exact duplicate rows.
 - `date_columns`: explicitly list date columns to parse.
 - `numeric_columns`: explicitly list numeric columns to parse.
 - `category_mappings`: explicit exact replacements, e.g. `{"city": {"mum": "Mumbai"}}`.
-- `missing_values`: currently defaults to `preserve`; missing values are never imputed automatically.
 
 Example:
 ```json
@@ -111,7 +119,7 @@ Example:
   "date_columns": ["created_at"],
   "numeric_columns": ["amount"],
   "category_mappings": {"city": {"mum": "Mumbai", "MUMBAI": "Mumbai"}},
-  "missing_values": "preserve"
+  "gap_filling": "exact"
 }
 ```
 
@@ -134,5 +142,5 @@ Column names in explicit lists should match the source headers after snake_case 
 - SQL connector reads a configured SELECT query; it does not write to a database.
 - Validation is a starter set of generic invariants, not domain-specific correctness.
 - Retry is conservative and reruns the deterministic cleaning step.
-- No automatic missing-value imputation or fuzzy entity matching is performed.
+- Estimated values are typical values, not facts; every one is listed in the change log.
 - Add tests and a staging/approval workflow before production use.

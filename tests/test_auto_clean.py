@@ -10,7 +10,7 @@ from src import agent, ai_advisor
 from src.ai_advisor import ColumnAdvice, Correction, DatasetAdvice, build_brief
 from src.anomaly_detection import detect_anomalies
 from src.approval import CLEAR, KEEP, PENDING, REMOVE, apply_decisions, group_anomalies
-from src.auto_clean import auto_clean
+from src.auto_clean import auto_clean, find_relationships
 from src.connectors import read_csv_bytes, save_outputs
 from src.quality_metrics import calculate_quality_metrics
 from src.value_parsing import detect_dayfirst, parse_date, parse_number, parse_number_values
@@ -176,7 +176,7 @@ def _advice(column, **values):
 
 
 def test_ai_advice_changes_the_output_but_only_when_it_fits(monkeypatch):
-    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    monkeypatch.setenv("GROQ_API_KEY", "test")
     monkeypatch.setattr(ai_advisor, "_ask_model", lambda brief: DatasetAdvice(
         summary="Staff", concerns=[], columns=[
             _advice("city", corrections=[Correction(old="Bombay", new="Mumbai"),
@@ -195,11 +195,11 @@ def test_ai_failure_falls_back_and_says_so(monkeypatch):
     def fail(brief):
         raise RuntimeError("Error code: 429 insufficient_quota")
 
-    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    monkeypatch.setenv("GROQ_API_KEY", "test")
     monkeypatch.setattr(ai_advisor, "_ask_model", fail)
     result = agent.run_pipeline(pd.DataFrame({"a": ["1", "2"]}), {})
     assert result["planner"]["used"] == "rules"
-    assert "out of credit" in result["planner"]["reason"]
+    assert "usage limit" in result["planner"]["reason"]
 
 
 def test_private_values_are_not_sent_to_the_ai():
@@ -259,3 +259,52 @@ def test_common_file_encodings_and_separators(data):
 def test_mixed_columns_can_be_saved(tmp_path):
     paths = save_outputs(pd.DataFrame({"m": [1, "A2", None]}), {}, str(tmp_path), "x")
     assert all(Path(p).exists() for p in paths.values())
+
+
+# ---------------------------------------------------------
+# Small files
+# ---------------------------------------------------------
+
+def small_orders():
+    return pd.DataFrame({
+        "product": ["Laptop", "Mouse", "Keyboard", "Mouse", "Laptop", "Mouse", "Keyboard", "Mouse"],
+        "quantity": [1, 2, None, 3, 2, 4, 2, 5],
+        "unit_price": [50000, 500, 1500, None, 50000, 500, 1500, 500],
+        "total": [50000, None, 4500, 1500, 100000, 2000, 3000, 2500],
+    })
+
+
+def test_small_file_gaps_follow_the_formula_not_the_typical_value():
+    cleaned, audit = auto_clean(small_orders())
+    assert cleaned["total"].tolist()[1] == 1000
+    assert cleaned["quantity"].tolist()[2] == 3
+    assert cleaned["unit_price"].tolist()[3] == 500
+    assert (cleaned["quantity"] * cleaned["unit_price"] == cleaned["total"]).all()
+
+
+def test_small_file_formula_needs_every_row_to_match():
+    orders = small_orders()
+    orders.loc[7, "total"] = 9999
+    _, audit = auto_clean(orders)
+    assert audit["relationships"] == []
+
+
+def test_small_random_tables_do_not_produce_formulas():
+    rng = np.random.default_rng(0)
+    found = 0
+    for _ in range(300):
+        table = pd.DataFrame(rng.integers(1, 10, (7, 5)), columns=list("abcde"))
+        found += bool(find_relationships(table, dict.fromkeys(table, "numeric")))
+    assert found == 0
+
+
+@pytest.mark.parametrize("unclear, expected", [
+    ("07/01/2026", "2026-01-07"), ("01/07/2026", "2026-01-07"),
+])
+def test_unclear_date_is_read_to_fit_the_other_dates(unclear, expected):
+    dates = [f"2026-01-{d:02d}" for d in range(3, 15)]
+    dates[4] = unclear
+    cleaned, audit = auto_clean(
+        pd.DataFrame({"order_date": dates, "n": range(12)}), {"dayfirst": False})
+    assert cleaned["order_date"].iloc[4] == pd.Timestamp(expected)
+    assert any("fits the other dates" in note for note in audit["notes"])

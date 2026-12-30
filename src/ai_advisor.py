@@ -8,12 +8,12 @@ engine tests each suggestion against the real values before using it.
 from __future__ import annotations
 
 import json
-import os
 from typing import Literal, Optional
 
 import pandas as pd
 from pydantic import BaseModel
 
+from .ai_provider import ask, current_provider, explain_error, setup_problem
 from .auto_clean import FREE_TEXT, LABEL_KINDS, describe
 from .value_parsing import parse_number_values
 
@@ -98,38 +98,38 @@ def build_brief(df: pd.DataFrame) -> dict:
     return {"rows": int(len(df)), "columns": columns}
 
 
-def explain_error(error: Exception) -> str:
-    name, text = type(error).__name__, str(error).lower()
-    if "ratelimit" in name.lower() or "quota" in text or "429" in text:
-        return "OpenAI refused the request: the account is out of credit or over its limit."
-    if "authentication" in name.lower() or "401" in text:
-        return "OpenAI rejected the API key."
-    if "timeout" in name.lower() or "connection" in name.lower():
-        return "OpenAI could not be reached."
-    return f"The AI request failed ({name})."
+def fit_brief(brief: dict, max_columns: int, max_characters: int) -> dict:
+    """Shorten the value lists until the description fits the service's limit."""
+    columns = brief["columns"][:max_columns]
+    for keep in (MAX_VALUES, 25, 15, 8, 4, 0):
+        short = [
+            {**c, "values": dict(list(c["values"].items())[:keep])} if "values" in c else c
+            for c in columns
+        ]
+        if len(json.dumps(short, default=str, ensure_ascii=False)) <= max_characters:
+            return {**brief, "columns": short}
+    while len(short) > 1 and len(json.dumps(short, default=str, ensure_ascii=False)) > max_characters:
+        short.pop()
+    return {**brief, "columns": short}
 
 
 def _ask_model(brief: dict) -> DatasetAdvice:
-    from langchain_openai import ChatOpenAI
-
-    model = ChatOpenAI(
-        model=os.getenv("OPENAI_MODEL") or "gpt-4.1-mini",
-        temperature=0, timeout=60, max_retries=1,
-    )
-    return model.with_structured_output(DatasetAdvice).invoke(
-        PROMPT + json.dumps(brief, default=str, ensure_ascii=False)
-    )
+    provider = current_provider()
+    brief = fit_brief(brief, provider.max_columns, provider.max_characters)
+    return ask(PROMPT + json.dumps(brief, default=str, ensure_ascii=False), DatasetAdvice)
 
 
 def get_advice(df: pd.DataFrame, config: dict) -> dict:
     """Return checked-later advice plus a plain statement of who did the planning."""
-    result = {"used": "rules", "reason": "", "summary": "", "concerns": [], "columns": {}}
+    result = {"used": "rules", "provider": current_provider().name, "reason": "",
+              "summary": "", "concerns": [], "columns": {}}
 
     if not config.get("llm_enabled", True):
         result["reason"] = "AI is switched off."
         return result
-    if not os.getenv("OPENAI_API_KEY"):
-        result["reason"] = "No OpenAI API key is set."
+    problem = setup_problem()
+    if problem:
+        result["reason"] = problem
         return result
 
     try:

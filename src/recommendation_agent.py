@@ -1,37 +1,31 @@
 
-import os
 import json
 import logging
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
-from .ai_advisor import explain_error
+from .ai_provider import ask, explain_error, setup_problem
 from .auto_clean import normalize_name
-from langchain_openai import ChatOpenAI
 
 
 logger = logging.getLogger(__name__)
 
 # Performance settings
 REQUEST_TIMEOUT = 30
-MAX_RETRIES = 1
 MAX_AI_ANOMALIES = 20
 
 
 class CorrectionRecommendation(BaseModel):
     issue: str
     recommended_action: str
-    suggested_value: Optional[str] = None
-    confidence: float = Field(ge=0, le=1)
+    suggested_value: Optional[str]
+    confidence: float
     explanation: str
-    requires_human_approval: bool = True
 
 
 class RecommendationBatch(BaseModel):
-    recommendations: list[CorrectionRecommendation] = Field(
-        default_factory=list
-    )
+    recommendations: list[CorrectionRecommendation]
 
 
 def manual_recommendation(item, explanation=None):
@@ -56,12 +50,12 @@ def generate_recommendations(anomalies, profile):
         return []
 
     # If API key is unavailable, use safe fallback.
-    if not os.getenv("OPENAI_API_KEY"):
+    problem = setup_problem()
+    if problem:
         return [
             manual_recommendation(
                 item,
-                "OpenAI API key unavailable. "
-                "Manual investigation required."
+                f"{problem} Please investigate manually."
             )
             for item in anomaly_items
         ]
@@ -83,20 +77,6 @@ def generate_recommendations(anomalies, profile):
     remaining_items = anomaly_items[MAX_AI_ANOMALIES:]
 
     try:
-        model = ChatOpenAI(
-            model=os.getenv(
-                "OPENAI_MODEL",
-                "gpt-4.1-mini"
-            ),
-            temperature=0,
-            timeout=REQUEST_TIMEOUT,
-            max_retries=MAX_RETRIES
-        )
-
-        structured_model = model.with_structured_output(
-            RecommendationBatch
-        )
-
         prompt = f"""
 You are a professional data quality analyst.
 
@@ -122,11 +102,15 @@ RULES:
 9. Confidence must be between 0 and 1.
 """
 
-        result = structured_model.invoke(prompt)
+        result = ask(prompt, RecommendationBatch, REQUEST_TIMEOUT)
 
         recommendations = [
-            recommendation.model_dump()
-            for recommendation in result.recommendations
+            {
+                **recommendation.model_dump(),
+                "confidence": min(max(recommendation.confidence, 0.0), 1.0),
+                "requires_human_approval": True,
+            }
+            for recommendation in result.recommendations[:len(ai_items)]
         ]
 
         # If the model returns fewer recommendations,

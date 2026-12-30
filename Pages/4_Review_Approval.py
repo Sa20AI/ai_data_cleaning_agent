@@ -2,6 +2,7 @@ import pandas as pd
 import streamlit as st
 
 from src.approval import DECISIONS, KEEP, PENDING
+from src.auto_clean import FREE_TEXT
 from src.feedback import get_feedback_summary, save_feedback
 from src.recommendation_agent import generate_recommendations
 from src.root_cause_agent import analyze_root_causes
@@ -106,9 +107,12 @@ if decided.all():
 st.subheader("AI suggestions")
 if st.button("Ask AI about these problems", icon=":material/smart_toy:"):
     with st.spinner("Asking the AI"):
+        # Names, contact details, IDs and free text stay on this computer.
+        kinds = result["cleaning_audit"].get("kinds", {})
         items = [
             {"column": g["column"], "reason": g["reason"], "severity": g["severity"],
-             "values_affected": g["count"], "examples": g["examples"]}
+             "values_affected": g["count"],
+             "examples": "" if kinds.get(g["column"], "text") in FREE_TEXT else g["examples"]}
             for g in groups.head(LONG).to_dict("records")
         ]
         answers = generate_recommendations({"anomalies": items}, result.get("profile", {}))

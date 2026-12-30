@@ -25,6 +25,7 @@ import pandas as pd
 
 from .value_parsing import (
     NULL_TOKENS,
+    dayfirst_that_fits,
     detect_dayfirst,
     looks_like_date,
     name_role,
@@ -209,7 +210,7 @@ def _clean_structure(df, plan, audit):
     # A spreadsheet total left at the bottom would be counted as a record.
     if len(df) > 5 and len(df.columns) > 2:
         tail = df.tail(3)
-        first = tail.bfill(axis=1).iloc[:, 0].astype(str).str.casefold().str.rstrip(":")
+        first = tail.apply(lambda row: str(next(iter(row.dropna()), "")).casefold().rstrip(":"), axis=1)
         totals = tail.index[
             first.isin({"total", "grand total", "subtotal", "sub total", "totals"})
             & (tail.isna().mean(axis=1) >= 1 / 3)
@@ -359,6 +360,10 @@ def _convert_types(df, kinds, plan, audit, notes):
             source = series.astype(object)
             values = source.dropna().unique()
             dayfirst, proven = detect_dayfirst(values, bool(plan.get("dayfirst")))
+            fits = None
+            if not proven and not plan.get("dayfirst"):
+                fits = dayfirst_that_fits(values)
+                dayfirst = dayfirst if fits is None else fits
             lookup = {
                 v: parse_date(v, dayfirst, numeric or name_role(column) == "date")
                 for v in values
@@ -374,7 +379,8 @@ def _convert_types(df, kinds, plan, audit, notes):
             if both and not proven:
                 notes.append(
                     f"'{column}' has dates like 03/04/2024 that could be read two ways. "
-                    f"Read as {'day' if dayfirst else 'month'} first."
+                    f"Read as {'day' if dayfirst else 'month'} first"
+                    + (", which fits the other dates in the column." if fits is not None else ".")
                 )
             changed = sum(
                 n for v, n in text.value_counts().items()
@@ -608,18 +614,24 @@ def find_relationships(df, kinds) -> list[dict]:
                     continue
                 complete = ~(np.isnan(data[a]) | np.isnan(data[b]) | np.isnan(data[c]))
                 n = int(complete.sum())
-                if n < 10:
+                if n < 5:
                     continue
                 x, y, z = data[a][complete], data[b][complete], data[c][complete]
                 for sign, value, neutral in (("×", x * y, 1.0), ("+", x + y, 0.0)):
                     # Multiplying by 1 or adding 0 would match without meaning anything.
                     telling = (x != neutral) & (y != neutral)
-                    if telling.sum() < 8:
-                        continue
+                    small = n < 10 or telling.sum() < 8
+                    if small:
+                        # With few rows, accept only a perfect match on varied examples.
+                        useful = telling & (z != 0)
+                        examples = set(zip(x[useful], y[useful]))
+                        if len(examples) < 4 or len(np.unique(z[useful])) < 4:
+                            continue
                     if sign == "×" and np.mean(z != 0) < 0.5:
                         continue
                     match = np.abs(value - z) <= np.maximum(0.011, np.abs(z) * 1e-6)
-                    if min(match.mean(), match[telling].mean()) >= 0.97 and len(np.unique(z)) > 2:
+                    needed = 1.0 if small else 0.97
+                    if min(match.mean(), match[telling].mean()) >= needed and len(np.unique(z)) > 2:
                         found.append({"result": c, "a": a, "b": b, "op": sign,
                                       "rows_checked": n, "rows_matching": int(match.sum())})
     return found
@@ -863,7 +875,7 @@ def _estimate_gaps(df, kinds, plan, audit, estimated, labelled, relationships, s
         elif kind == "date":
             series = df[column]
             order = series.dropna()
-            if len(order) >= 10 and (order.diff().dropna() >= pd.Timedelta("0D")).mean() >= 0.98:
+            if len(order) >= 10 and (order.array[1:] >= order.array[:-1]).mean() >= 0.98:
                 before, after = series.ffill(), series.bfill()
                 close = (after - before) <= pd.Timedelta("1D")
                 _fill(df, column, before.where(close), "Estimated missing dates",

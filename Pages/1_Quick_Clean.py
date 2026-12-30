@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 
+from src.ai_provider import current_provider
 from src.agent import run_pipeline
 from src.approval import PENDING, apply_decisions, group_anomalies
 from src.connectors import read_table, save_audit_record, save_outputs
@@ -99,7 +100,7 @@ with st.container(horizontal=True, vertical_alignment="bottom"):
     )
     use_ai = st.toggle(
         "Use AI", value=True, key="use_ai",
-        help="Sends column names, categories and number ranges to OpenAI. "
+        help=f"Sends column names, categories, number ranges and a few dates to {current_provider().name}. "
              "Names, contact details, IDs and free text are not sent.",
     )
     start = st.button("Clean data", type="primary", icon=":material/cleaning_services:")
@@ -151,7 +152,7 @@ unsolved = [item for item in leftover if item["column"] not in by_design]
 
 st.subheader("Result")
 if planner.get("used") == "ai":
-    st.caption(f":material/smart_toy: Planned with AI. {planner.get('summary', '')}")
+    st.caption(f":material/smart_toy: Planned with AI ({planner.get('provider', '')}). {planner.get('summary', '')}")
 elif st.session_state.config.get("llm_enabled"):
     st.warning(
         f"{planner.get('reason', '')} The built-in rules cleaned the file instead.",

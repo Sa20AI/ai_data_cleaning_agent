@@ -110,6 +110,14 @@ def _is_text(series: pd.Series) -> bool:
     )
 
 
+def _codes(series: pd.Series):
+    """Number the distinct values 0, 1, 2... with -1 for a blank.
+
+    Comparing every pair of columns is only affordable on whole numbers.
+    """
+    return pd.factorize(series)
+
+
 def _plural(count: int, noun: str) -> str:
     return f"{count:,} {noun}{'' if count == 1 else 's'}"
 
@@ -478,10 +486,11 @@ def _category_mapping(series, kind, allow_typos):
         for value, n in counts.items():
             target = mapping.get(value, value)
             settled[target] = settled.get(target, 0) + int(n)
+        common = [(other, m) for other, m in settled.items() if m >= 10]
         for value, n in settled.items():
             matches = [
-                other for other, m in settled.items()
-                if m >= 10 and n <= max(1, 0.02 * m) and _is_typo(value, other)
+                other for other, m in common
+                if n <= max(1, 0.02 * m) and _is_typo(value, other)
             ]
             if len(matches) == 1:
                 typos[value] = matches[0]
@@ -747,31 +756,39 @@ def find_meaningful_blanks(df, kinds) -> dict[str, str]:
         c for c, k in kinds.items()
         if c in df and k in LABEL_KINDS | {"numeric", "boolean"} and 2 <= df[c].nunique() <= 50
     ]
+    codes = {}
+    for source in sources:
+        numbers, values = _codes(df[source])
+        # One extra slot collects the blanks, and is then left out.
+        codes[source] = (numbers, np.bincount(numbers + 1, minlength=len(values) + 1)[1:])
+
     found = {}
     for target in df.columns:
         blank = df[target].isna()
         gaps, rate = int(blank.sum()), float(blank.mean())
         if gaps < 3 or rate == 1:
             continue
+        empty = blank.to_numpy()
         clearest = 0.5
         for source in sources:
-            known = df[source].notna()
-            if source == target or (blank & known).sum() < 0.8 * gaps:
+            if source == target:
                 continue
-            groups = blank[known].groupby(df.loc[known, source], observed=True).agg(["mean", "size", "sum"])
-            always = groups[
-                (groups["mean"] >= 0.95) & (groups["size"] * math.log(rate) < math.log(1e-6))
-            ]
-            others = groups.drop(always.index)
-            if always.empty or others.empty or \
-                    always["sum"].sum() < 0.9 * (blank & known).sum():
+            numbers, size = codes[source]
+            blanks = np.bincount(numbers[empty] + 1, minlength=len(size) + 1)[1:]
+            explained = blanks.sum()
+            if explained < 0.8 * gaps:
+                continue
+            always = (blanks / size >= 0.95) & (size * math.log(rate) < math.log(1e-6))
+            if not always.any() or always.all() or blanks[always].sum() < 0.9 * explained:
                 continue
             # The other rows must mostly have a value, or this explains nothing.
-            elsewhere = others["sum"].sum() / others["size"].sum()
+            elsewhere = blanks[~always].sum() / size[~always].sum()
             if elsewhere < clearest:
                 clearest = elsewhere
+                rows = np.append(always, False)[numbers]
+                names = df[source][rows].groupby(df[source][rows], observed=True).size().index
                 values = ", ".join(
-                    f"{v:g}" if isinstance(v, float) else str(v) for v in always.index[:3]
+                    f"{v:g}" if isinstance(v, float) else str(v) for v in names[:3]
                 )
                 found[target] = (
                     f"Blank when {source} is {values}, so it probably does not apply there."
@@ -789,38 +806,52 @@ def _recover_by_lookup(df, kinds, audit, tally, skip=()):
         if c in df and k in LABEL_KINDS | {"numeric", "identifier", "boolean"}
         and 1 < df[c].nunique() <= 1_000
     ][:30]
+    codes = {c: _codes(df[c]) for c in usable}
     total = 0
     for target in usable:
         if target in skip:
             continue
-        if not df[target].isna().any() or df[target].nunique() > 200:
+        goal, answers = codes[target]
+        if (goal >= 0).all() or len(answers) > 200:
             continue
-        frequency = df[target].value_counts(normalize=True)
+        frequency = np.bincount(goal[goal >= 0], minlength=len(answers)) / (goal >= 0).sum()
+        rarity = np.log(frequency.clip(1e-12, 1 - 1e-12))
         for source in usable:
-            if source == target or not (df[target].isna() & df[source].notna()).any():
+            given, keys = codes[source]
+            if source == target or not ((goal < 0) & (given >= 0)).any():
                 continue
-            pairs = df[[source, target]].dropna()
-            table = pairs.groupby([source, target], observed=True).size().reset_index(name="n")
-            table["support"] = table.groupby(source, observed=True)["n"].transform("sum")
-            best = table.sort_values("n", ascending=False).drop_duplicates(source)
+            both = (goal >= 0) & (given >= 0)
+            table = np.bincount(
+                given[both].astype(np.int64) * len(answers) + goal[both],
+                minlength=len(keys) * len(answers),
+            ).reshape(len(keys), len(answers))
+            support = table.sum(axis=1)
+            best = table.argmax(axis=1)
+            agreeing = table.max(axis=1)
+            usual = support > 0
             # If most rows for this value are blank, the blank is the pattern.
-            rows = df[source].map(df[source].value_counts())
-            rows = rows.groupby(df[source], observed=True).first()
-            regular = best[best["support"] >= 2]
-            fixed = len(regular) >= 5 and (regular["n"] == regular["support"]).mean() >= 0.9
+            rows = np.bincount(given[given >= 0], minlength=len(keys))
+            regular = support >= 2
+            fixed = regular.sum() >= 5 and (agreeing == support)[regular].mean() >= 0.9
             # A venue has one city, however often the city was left out.
             if not fixed:
-                best = best[best["support"] >= 0.5 * best[source].map(rows).astype(float)]
-            purity = best["n"] / best["support"]
-            chance = best["support"] * np.log(best[target].map(frequency).astype(float).clip(1e-12, 1 - 1e-12))
-            rules = best[(purity.reindex(best.index) >= 0.995) & (best["support"] >= 5) & (chance < math.log(1e-6))]
-            if rules.empty:
+                usual &= support >= 0.5 * rows
+            rules = (
+                usual & (support >= 5) & (agreeing / np.maximum(support, 1) >= 0.995)
+                & (support * rarity[best] < math.log(1e-6))
+            )
+            if not rules.any():
                 continue
-            values = df[source].map(dict(zip(rules[source], rules[target])))
-            total += _fill(
+            values = df[source].map(dict(zip(keys[rules], answers[best[rules]])))
+            filled = _fill(
                 df, target, values, "Recovered from a linked column",
                 f"Each matching {source} always has the same {target}.", audit, tally,
             )
+            if filled:
+                total += filled
+                gained = np.append(rules, False)[given] & (goal < 0)
+                goal = np.where(gained, best[given], goal)
+                codes[target] = (goal, answers)
     return total
 
 
@@ -830,22 +861,26 @@ def _recover_by_lookup(df, kinds, audit, tally, skip=()):
 
 def _best_group(df, target, kinds):
     """Find the category that best explains a numeric column."""
-    values = df[target].astype(float)
+    values = df[target].astype(float).to_numpy()
+    filled = ~np.isnan(values)
     best, score = None, 0.2
     for column, kind in kinds.items():
         if column == target or kind not in LABEL_KINDS or column not in df:
             continue
-        if not 2 <= df[column].nunique() <= 50:
-            continue
-        group = values.groupby(df[column], observed=True)
-        if (group.count() >= 5).mean() < 0.8:
+        numbers, groups = _codes(df[column])
+        if not 2 <= len(groups) <= 50:
             continue
         # Compare like with like: only rows where the category is known.
-        known = values[df[column].notna()]
+        rows = filled & (numbers >= 0)
+        known, group = values[rows], numbers[rows]
+        count = np.bincount(group, minlength=len(groups))
+        if (count >= 5).mean() < 0.8:
+            continue
         overall = ((known - known.mean()) ** 2).sum()
         if not overall:
             continue
-        explained = 1 - ((values - group.transform("mean")) ** 2).sum() / overall
+        means = np.bincount(group, known, minlength=len(groups)) / np.maximum(count, 1)
+        explained = 1 - ((known - means[group]) ** 2).sum() / overall
         if explained > score:
             best, score = column, explained
     return best, score

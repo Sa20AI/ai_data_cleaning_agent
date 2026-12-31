@@ -58,6 +58,22 @@ def read_table(data: bytes, name: str) -> pd.DataFrame:
     return read_csv_bytes(data)
 
 
+def _plain_values(df: pd.DataFrame) -> pd.DataFrame:
+    """Turn database and API values into ones the cleaning engine can compare."""
+    for position, column in enumerate(df.columns):
+        series = df.iloc[:, position]
+        if isinstance(series.dtype, pd.DatetimeTZDtype):
+            df.isetitem(position, series.dt.tz_convert("UTC").dt.tz_localize(None))
+        elif series.dtype == object:
+            nested = series.map(lambda v: isinstance(v, (list, dict)))
+            if nested.any():
+                df.isetitem(position, series.map(
+                    lambda v: json.dumps(v, ensure_ascii=False, default=str)
+                    if isinstance(v, (list, dict)) else v
+                ))
+    return df
+
+
 def load_source(config: dict) -> pd.DataFrame:
     kind = config["type"].lower()
 
@@ -96,10 +112,10 @@ def load_source(config: dict) -> pd.DataFrame:
 
         try:
             with engine.connect() as conn:
-                return pd.read_sql_query(
+                return _plain_values(pd.read_sql_query(
                     text(query),
                     conn
-                )
+                ))
         finally:
             engine.dispose()
 
@@ -129,6 +145,10 @@ def load_source(config: dict) -> pd.DataFrame:
 
         if records_path:
             for part in records_path.split("."):
+                if not isinstance(payload, dict) or part not in payload:
+                    raise ValueError(
+                        f"The API response has no '{records_path}'."
+                    )
                 payload = payload[part]
 
         if isinstance(payload, dict):
@@ -140,7 +160,7 @@ def load_source(config: dict) -> pd.DataFrame:
                 "or a configured records_path."
             )
 
-        return pd.json_normalize(payload)
+        return _plain_values(pd.json_normalize(payload))
 
     raise ValueError(
         f"Unsupported source type: {kind}"

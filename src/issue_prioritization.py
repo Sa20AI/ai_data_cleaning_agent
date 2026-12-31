@@ -103,7 +103,8 @@ def prioritize_issues(
             item.get("severity")
         )
 
-        frequency = 1
+        # A group of equal problems counts for as many rows as it affects.
+        frequency = int(item.get("count", 1))
 
         issue = {
             "Issue": reason,

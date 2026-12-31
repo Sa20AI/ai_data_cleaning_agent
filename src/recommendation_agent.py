@@ -42,7 +42,16 @@ def manual_recommendation(item, explanation=None):
     }
 
 
-def generate_recommendations(anomalies, profile):
+def disliked_advice(patterns, columns, limit=5):
+    """Advice that reviewers repeatedly rated unhelpful for these columns."""
+    return [
+        {"column": p["column"], "advice": p["recommendation"]}
+        for p in patterns or []
+        if p.get("finding") == "Needs Improvement" and p["column"] in columns
+    ][:limit]
+
+
+def generate_recommendations(anomalies, profile, feedback_patterns=None):
 
     anomaly_items = anomalies.get("anomalies", [])
 
@@ -88,6 +97,9 @@ ANOMALIES:
 
 DATASET PROFILE:
 {json.dumps(profile, default=str)}
+
+ADVICE REVIEWERS RATED UNHELPFUL (offer something different):
+{json.dumps(disliked_advice(feedback_patterns, wanted), default=str)}
 
 RULES:
 1. Never invent missing information.

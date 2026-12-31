@@ -2,6 +2,8 @@
 
 import pandas as pd
 
+from .issue_prioritization import calculate_priority_score
+
 
 PENDING = "Pending"
 KEEP = "Keep"
@@ -60,7 +62,7 @@ def update_decision(
 
 def group_anomalies(anomalies) -> pd.DataFrame:
     """One line per kind of problem, however many rows it affects."""
-    columns = ["column", "reason", "severity", "count", "examples", "decision"]
+    columns = ["column", "reason", "severity", "count", "priority", "examples", "decision"]
     items = pd.DataFrame(anomalies.get("anomalies", []))
     if items.empty:
         return pd.DataFrame(columns=columns)
@@ -75,6 +77,10 @@ def group_anomalies(anomalies) -> pd.DataFrame:
         .reset_index()
     )
     groups["decision"] = PENDING
+    groups["priority"] = [
+        calculate_priority_score(severity, count)
+        for severity, count in zip(groups["severity"], groups["count"])
+    ]
     order = groups["severity"].map(_SEVERITY).fillna(9)
     return (
         groups.assign(_order=order)

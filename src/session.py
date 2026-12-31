@@ -22,6 +22,7 @@ EMPTY_RUN = {
     "result": None,
     "cleaned_df": None,
     "config": None,
+    "comparison": None,
     "before": None,
     "after": None,
     "groups": None,

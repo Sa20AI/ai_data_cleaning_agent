@@ -53,13 +53,41 @@ Start the web app:
 streamlit run app.py
 ```
 
+The app reads CSV and Excel files, database queries, and JSON web APIs.
+
 Or use the command line: copy `config.example.json` to `config.json`, adjust the source, then run:
 
 ```bash
 python run.py --config config.json
 ```
 
-Outputs are written to `data/cleaned/` as CSV, Parquet, and a JSON report.
+Relative paths in the settings file start from the folder that file is in. Outputs are written to `data/cleaned/` as CSV, Parquet, a list of changes, and a JSON report.
+
+### Scheduled runs
+
+`--approve` decides what happens when the data is ready:
+
+| Option | What it does |
+|---|---|
+| `ask` (default) | Asks you to type yes or no. Holds the data if nobody is there. |
+| `auto` | Publishes only if the checks pass and nothing was flagged. Use this for schedules. |
+| `always` | Publishes if the checks pass, even with flagged values. |
+| `never` | Prepares the files but does not publish. |
+
+Data that is held is saved as `<table>_pending_review.csv`, with the flagged values in `<table>_review_queue.csv`. The audit history records whether a person approved the data. Add `--no-ai` to use only the built-in rules.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Published |
+| 1 | Failed, including failed checks |
+| 2 | Wrong arguments |
+| 3 | Held for review |
+
+For example, to clean every day at 6:00 with Windows Task Scheduler (change both paths):
+
+```bat
+schtasks /create /tn "Clean data" /sc daily /st 06:00 /tr "C:\project\.venv\Scripts\python.exe C:\project\run.py --config C:\project\config.json --approve auto"
+```
 
 ## Source configuration examples
 
@@ -125,6 +153,10 @@ Example:
 
 Column names in explicit lists should match the source headers after snake_case normalization if normalization is enabled.
 
+## Quality score
+
+The score combines completeness (30%), uniqueness (20%), validity (30%) and consistency (20%). Each version of the table is measured from its own contents, so cleaning does not raise consistency automatically. Consistency falls when a category has competing spellings, or when a column formula such as `total = price x quantity` does not add up. Accuracy is not scored, because it needs trusted reference data.
+
 ## Important production safeguards
 
 1. Preserve immutable raw inputs and write outputs to a separate location.
@@ -143,4 +175,5 @@ Column names in explicit lists should match the source headers after snake_case 
 - Validation is a starter set of generic invariants, not domain-specific correctness.
 - Retry is conservative and reruns the deterministic cleaning step.
 - Estimated values are typical values, not facts; every one is listed in the change log.
-- Add tests and a staging/approval workflow before production use.
+- One table at a time: related tables are not checked against each other.
+- All files share the cleaning settings in `config.json`; settings are not yet saved per dataset.

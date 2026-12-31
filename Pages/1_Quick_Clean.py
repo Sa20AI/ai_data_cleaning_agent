@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import uuid
 from pathlib import Path
 
 import pandas as pd
@@ -9,8 +10,10 @@ from dotenv import load_dotenv
 
 from src.ai_provider import current_provider
 from src.agent import run_pipeline
-from src.approval import PENDING, apply_decisions, group_anomalies
-from src.connectors import read_table, save_audit_record, save_outputs
+from src.approval import PENDING, group_anomalies
+from src.connectors import load_source, read_table
+from src.publishing import publish
+from src.quality_comparison import compare_quality
 from src.quality_metrics import calculate_quality_metrics
 from src.session import (
     LONG, csv_bytes, metric_row, reset_state, safe_stem, short_table, summarise_steps,
@@ -44,6 +47,18 @@ def use_file(data: bytes, name: str):
         reset_state(source_name=name, source_hash=digest, raw_df=raw)
 
 
+def use_connection(source: dict, name: str, secret: str = ""):
+    """Load a database query or web API. The connection details are not kept."""
+    try:
+        raw = load_source(source)
+    except Exception as error:
+        message = str(error).splitlines()[0] if str(error) else type(error).__name__
+        raise ValueError(message.replace(secret, "***") if secret else message) from None
+    if raw.empty:
+        raise ValueError("No rows came back.")
+    reset_state(source_name=name.strip(), source_hash=uuid.uuid4().hex, raw_df=raw)
+
+
 def excel_bytes(data: pd.DataFrame) -> bytes:
     buffer = io.BytesIO()
     data.to_excel(buffer, index=False)
@@ -56,17 +71,55 @@ st.title("Clean data")
 # 1. CHOOSE A FILE
 # =========================================================
 
-uploaded = st.file_uploader("CSV or Excel file", type=["csv", "xlsx", "xls"])
-sample = st.button("Try the sample file", icon=":material/table_view:")
-
+place = st.segmented_control(
+    "Where is the data?", ["File", "Database", "Web API"], default="File", required=True,
+    key="source_choice",
+)
 try:
-    if uploaded is not None:
-        use_file(uploaded.getvalue(), uploaded.name)
-    elif sample:
-        use_file(SAMPLE.read_bytes(), SAMPLE.name)
+    if place == "File":
+        uploaded = st.file_uploader("CSV or Excel file", type=["csv", "xlsx", "xls"])
+        sample = st.button("Try the sample file", icon=":material/table_view:")
+        if uploaded is not None:
+            use_file(uploaded.getvalue(), uploaded.name)
+        elif sample:
+            use_file(SAMPLE.read_bytes(), SAMPLE.name)
+
+    elif place == "Database":
+        with st.form("database", border=False):
+            name = st.text_input("Name for this dataset", "database_query")
+            address = st.text_input(
+                "Connection address", type="password",
+                placeholder="postgresql+psycopg://user:password@host:5432/database",
+                help="Leave this empty to use DATABASE_URL from the .env file. "
+                     "Use an account that can only read.",
+            )
+            query = st.text_area("SELECT query", placeholder="SELECT * FROM customers")
+            if st.form_submit_button("Load data", icon=":material/database:"):
+                if not name.strip() or not query.strip():
+                    raise ValueError("Enter a name and a query.")
+                with st.spinner("Running the query"):
+                    use_connection({"type": "sql", "url": address.strip(), "query": query},
+                                   name, address.strip())
+
+    else:
+        with st.form("api", border=False):
+            name = st.text_input("Name for this dataset", "api_data")
+            address = st.text_input("Web address", placeholder="https://api.example.com/customers")
+            records = st.text_input(
+                "Where the records are (optional)", placeholder="data.items",
+                help="The path to the list of records inside the response.",
+            )
+            token = st.text_input("Access token (optional)", type="password")
+            if st.form_submit_button("Load data", icon=":material/cloud_download:"):
+                if not name.strip() or not address.strip().startswith(("https://", "http://")):
+                    raise ValueError("Enter a name and an address that starts with https://.")
+                headers = {"Authorization": f"Bearer {token.strip()}"} if token.strip() else {}
+                with st.spinner("Asking the web API"):
+                    use_connection({"type": "api", "url": address.strip(), "headers": headers,
+                                    "records_path": records.strip()}, name, token.strip())
 except Exception as error:
     reset_state()
-    st.error(str(error), title="This file could not be read")
+    st.error(str(error), title="This data could not be read")
 
 raw_df = st.session_state.raw_df
 if raw_df is None:
@@ -121,12 +174,12 @@ if start:
             result = run_pipeline(raw_df, config)
             rules = result["quality_rules"]
             filled = result["cleaning_audit"].get("filled_rows", ())
+            comparison = compare_quality(raw_df, result["cleaned_df"], rules, filled)
             reset_state(
                 source_name=st.session_state.source_name,
                 source_hash=st.session_state.source_hash,
                 raw_df=raw_df, result=result, cleaned_df=result["cleaned_df"], config=config,
-                before=calculate_quality_metrics(raw_df, rules),
-                after=calculate_quality_metrics(result["cleaned_df"], rules, filled),
+                comparison=comparison, before=comparison["before"], after=comparison["after"],
                 groups=group_anomalies(result["anomalies"]),
             )
     except Exception as error:
@@ -216,39 +269,11 @@ elif pending:
 elif not st.session_state.published:
     if st.button("Approve and publish", type="primary", icon=":material/check:"):
         try:
-            final, effect = apply_decisions(cleaned_df, result["anomalies"], groups)
-            if final.empty:
-                raise ValueError("Your review decisions would remove every row.")
-            intact = not effect["rows_removed"]
-            score = calculate_quality_metrics(
-                final, result["quality_rules"], audit.get("filled_rows", ()) if intact else ()
-            )["quality_score"]
-            report = {
-                **result["report"],
-                "human_approval": {
-                    "approved": True, **effect,
-                    "decisions": groups.to_dict(orient="records"),
-                },
-            }
-            outputs = save_outputs(
-                final, report,
-                str(ROOT / st.session_state.config.get("output_dir", "data/cleaned")),
-                safe_stem(st.session_state.source_name), result.get("changes"),
+            final, outputs = publish(
+                raw_df, result, groups, st.session_state.comparison, st.session_state.source_name,
+                ROOT / st.session_state.config.get("output_dir", "data/cleaned"),
+                safe_stem(st.session_state.source_name),
             )
-            save_audit_record({
-                "dataset_name": st.session_state.source_name,
-                "original_rows": len(raw_df), "cleaned_rows": len(final),
-                "original_columns": len(raw_df.columns), "cleaned_columns": len(final.columns),
-                "quality_score_before": before["quality_score"],
-                "quality_score_after": score,
-                "values_recovered": summary.get("recovered", 0),
-                "values_estimated": summary.get("estimated", 0),
-                "planned_by": planner.get("used", "rules"),
-                "anomalies_detected": int(groups["count"].sum()),
-                "validation_status": "Passed", "human_approval_status": "Approved",
-                "reviewed_records": int(groups["count"].sum()),
-                "output_files": outputs, "publication_status": "Published",
-            })
             st.session_state.update(final_df=final, outputs=outputs, published=True)
             st.rerun()
         except Exception as error:

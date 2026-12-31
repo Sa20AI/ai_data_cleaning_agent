@@ -106,3 +106,43 @@ def test_flagged_contact_details_are_not_sent_to_the_ai(app):
         next(b for b in at.button if b.label == "Ask AI about these problems").click().run()
     sent = str(ask.call_args)
     assert "broken@secret" not in sent and "-5" in sent
+
+
+def test_a_database_query_can_be_cleaned(app, tmp_path):
+    import sqlite3
+
+    import pandas as pd
+
+    database = sqlite3.connect(tmp_path / "shop.db")
+    pd.DataFrame({"id": range(12), "city": ["Pune", "pune"] * 6}).to_sql("t", database, index=False)
+    database.close()
+
+    def load(query):
+        at.text_input[0].set_value("shop")
+        at.text_input[1].set_value(f"sqlite:///{(tmp_path / 'shop.db').as_posix()}")
+        at.text_area[0].set_value(query)
+        next(b for b in at.button if b.label == "Load data").click().run()
+
+    at = app.switch_page("Pages/1_Quick_Clean.py").run()
+    at.session_state["source_choice"] = "Database"
+    at.run()
+    load("DROP TABLE t")
+    assert "SELECT" in at.error[0].value
+    load("SELECT * FROM t")
+    assert not at.exception and not at.error
+    next(b for b in at.button if b.label == "Clean data").click().run()
+    assert not at.exception and not at.error
+    assert at.session_state["cleaned_df"]["city"].nunique() == 1
+    assert "sqlite" not in str(at.session_state["config"])
+
+
+def test_a_web_api_can_be_loaded_and_its_token_stays_hidden(app):
+    at = app.switch_page("Pages/1_Quick_Clean.py").run()
+    at.session_state["source_choice"] = "Web API"
+    at.run()
+    at.text_input[1].set_value("https://api.example.com/people")
+    at.text_input[3].set_value("s3cret")
+    with patch("src.connectors.requests.get", side_effect=OSError("bad token s3cret")) as get:
+        next(b for b in at.button if b.label == "Load data").click().run()
+    assert get.call_args.kwargs["headers"] == {"Authorization": "Bearer s3cret"}
+    assert "***" in at.error[0].value and "s3cret" not in at.error[0].value

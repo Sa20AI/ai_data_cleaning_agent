@@ -63,6 +63,19 @@ python run.py --config config.json
 
 Relative paths in the settings file start from the folder that file is in. Outputs are written to `data/cleaned/` as CSV, Parquet, a list of changes, and a JSON report.
 
+### Recipes
+
+When you publish a dataset with **Remember this for the next file** switched on, the app saves a recipe: column types, agreed spellings, corrections, settings and your review decisions. The next file like it can then be cleaned the same way.
+
+- A recipe is matched by column names and file name. At least 80% of the columns must agree. The first time a new file name matches, you confirm it; after you publish that file, the rest of the series (`sales_mar.csv`, `sales_apr.csv`) is matched by itself.
+- A review decision is reused only while the problem stays similar. You are asked again if it becomes more than twice as common, or if values you kept become much more extreme.
+- Only runs that a person approved teach a recipe. Unattended runs use it and never change it.
+- The first approved version becomes the baseline for spotting change over time.
+
+Recipes are JSON files in `recipes/`, and you can view, correct or delete them on the Recipes page. They hold no rows of data, but they do contain column names and category values, so check them before sharing the project. `config.json` holds only settings that apply to every dataset.
+
+On the command line, `--recipe NAME` chooses a recipe and `--no-recipe` ignores them.
+
 ### Scheduled runs
 
 `--approve` decides what happens when the data is ready:
@@ -70,7 +83,7 @@ Relative paths in the settings file start from the folder that file is in. Outpu
 | Option | What it does |
 |---|---|
 | `ask` (default) | Asks you to type yes or no. Holds the data if nobody is there. |
-| `auto` | Publishes only if the checks pass and nothing was flagged. Use this for schedules. |
+| `auto` | Publishes only if the checks pass, the recipe settles every flagged value, and the data has not changed sharply since the baseline. Use this for schedules. |
 | `always` | Publishes if the checks pass, even with flagged values. |
 | `never` | Prepares the files but does not publish. |
 
@@ -176,4 +189,4 @@ The score combines completeness (30%), uniqueness (20%), validity (30%) and cons
 - Retry is conservative and reruns the deterministic cleaning step.
 - Estimated values are typical values, not facts; every one is listed in the change log.
 - One table at a time: related tables are not checked against each other.
-- All files share the cleaning settings in `config.json`; settings are not yet saved per dataset.
+- `quality_rules` affect the score only; a broken rule does not yet stop publishing.

@@ -40,11 +40,7 @@
     "duplicate_subset": [],
     "duplicate_keep": "first",
 
-    "numeric_columns": [
-      "quantity",
-      "price_per_unit",
-      "total_spent"
-    ],
+    "numeric_columns": [],
 
     "decimal_separator": ".",
     "thousands_separator": ",",
@@ -72,11 +68,7 @@
       "not_null_columns": [],
       "unique_columns": [],
 
-      "numeric_ranges": {
-        "quantity": [0, 1000],
-        "price_per_unit": [0, 100000],
-        "total_spent": [0, 1000000]
-      },
+      "numeric_ranges": {},
 
       "allowed_values": {},
 

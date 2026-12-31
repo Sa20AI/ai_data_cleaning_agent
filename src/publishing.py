@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from . import connectors
 from .approval import apply_decisions
+from .drift_detection import create_baseline, load_baseline
 from .quality_metrics import calculate_quality_metrics
+from .recipes import learn_recipe, new_recipe_name
 
 
 def publish(raw_df, result, groups, comparison, source_name, output_dir, stem, approved_by="reviewer"):
@@ -28,6 +30,7 @@ def publish(raw_df, result, groups, comparison, source_name, output_dir, stem, a
     score = calculate_quality_metrics(final, result["quality_rules"], filled)["quality_score"]
     by_person = approved_by == "reviewer"
     flagged = int(groups["count"].sum())
+    recalled = int(groups.loc[groups["remembered"], "count"].sum()) if "remembered" in groups else 0
 
     report = {
         **result["report"],
@@ -50,7 +53,22 @@ def publish(raw_df, result, groups, comparison, source_name, output_dir, stem, a
         "anomalies_detected": flagged,
         "validation_status": "Passed",
         "human_approval_status": "Approved" if by_person else f"Not reviewed ({approved_by})",
-        "reviewed_records": flagged if by_person else 0,
+        "reviewed_records": flagged - recalled if by_person else 0,
+        "decided_by_recipe": recalled,
         "output_files": outputs, "publication_status": "Published",
     })
     return final, outputs
+
+
+def remember(raw_df, result, groups, final, config, source_name) -> str:
+    """Save what a person approved as a recipe, and return the recipe's name.
+
+    The first approved version also becomes the baseline for spotting change.
+    """
+    name = config.get("recipe") or new_recipe_name(source_name)
+    recipe = learn_recipe(name, source_name, raw_df, result, groups, config)
+    try:
+        load_baseline(recipe["name"])
+    except FileNotFoundError:
+        create_baseline(final, recipe["name"])
+    return recipe["name"]

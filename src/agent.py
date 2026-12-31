@@ -517,6 +517,8 @@ def supervisor_node(state):
                 "missing_strategies": {},
                 "default_missing_strategy": "preserve",
                 "column_advice": {},
+                "recipe_kinds": {},
+                "recipe_corrections": {},
                 "cautious": True,
             })
 

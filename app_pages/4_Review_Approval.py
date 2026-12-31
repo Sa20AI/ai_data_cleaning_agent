@@ -16,7 +16,7 @@ groups = st.session_state.groups
 
 if groups.empty:
     st.success("Nothing unusual was found, so there is nothing to review.")
-    st.page_link("Pages/1_Quick_Clean.py", label="Publish the data",
+    st.page_link("app_pages/1_Quick_Clean.py", label="Publish the data",
                  icon=":material/arrow_forward:")
     st.stop()
 
@@ -36,16 +36,23 @@ metric_row([
 causes = analyze_root_causes(pd.DataFrame(), {
     "anomalies": [{**g, "row": None, "value": None} for g in groups.to_dict("records")]
 })["findings"]
+# The decision comes early, so it is visible without scrolling sideways.
 table = pd.DataFrame({
-    "Column": groups["column"], "Problem": groups["reason"], "Severity": groups["severity"],
-    "Priority": groups["priority"], "Values": groups["count"], "Examples": groups["examples"],
+    "Column": groups["column"], "Problem": groups["reason"], "Decision": groups["decision"],
+    "Last time": groups["last_time"], "Values": groups["count"], "Examples": groups["examples"],
+    "Severity": groups["severity"], "Priority": groups["priority"],
     "Suggested check": [c["recommended_action"] for c in causes],
-    "Decision": groups["decision"],
 })
+if not groups["last_time"].any():
+    table = table.drop(columns="Last time")
+if groups["remembered"].any():
+    st.caption(":material/menu_book: Decisions you made for an earlier file are filled in. "
+               "Problems that became worse are left for you.")
 
 
 def set_all(decision):
     updated = st.session_state.groups.copy()
+    updated.loc[updated["decision"] != decision, "remembered"] = False
     updated["decision"] = decision
     st.session_state.groups = updated
     st.session_state.update(published=False, final_df=None, outputs=None)
@@ -74,6 +81,7 @@ if saved:
     updated = groups.copy()
     updated.loc[edited.index, "decision"] = edited["Decision"]
     if not updated["decision"].equals(groups["decision"]):
+        updated.loc[updated["decision"] != groups["decision"], "remembered"] = False
         st.session_state.groups = updated
         st.session_state.update(published=False, final_df=None, outputs=None)
         st.rerun()
@@ -100,7 +108,7 @@ with st.container(horizontal=True):
 
 if decided.all():
     st.success("Every problem has a decision.")
-    st.page_link("Pages/1_Quick_Clean.py", label="Publish the data",
+    st.page_link("app_pages/1_Quick_Clean.py", label="Publish the data",
                  icon=":material/arrow_forward:")
 
 # =========================================================

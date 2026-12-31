@@ -307,11 +307,16 @@ def _infer_kind(series: pd.Series, name: str) -> str:
 
 
 def _kinds(df, plan, notes):
-    """Combine explicit settings, checked AI advice and the data itself."""
+    """Combine explicit settings, the recipe, AI advice and the data itself."""
     kinds = {c: _infer_kind(df[c], c) for c in df.columns}
 
-    for column, advice in plan.get("column_advice", {}).items():
-        wanted = advice.get("kind")
+    # The recipe comes last, because a person approved it.
+    suggestions = [
+        ("AI suggested", c, advice.get("kind"))
+        for c, advice in plan.get("column_advice", {}).items()
+    ] + [("The recipe says", c, kind) for c, kind in (plan.get("recipe_kinds") or {}).items()]
+
+    for who, column, wanted in suggestions:
         if column not in kinds or not wanted or wanted == kinds[column]:
             continue
         values = df[column].dropna().astype(str).unique()[:SAMPLE_ROWS]
@@ -328,7 +333,7 @@ def _kinds(df, plan, notes):
         if ok:
             kinds[column] = wanted
         else:
-            notes.append(f"AI suggested '{column}' is {wanted}, but the values disagree. Ignored.")
+            notes.append(f"{who} '{column}' is {wanted}, but the values disagree. Ignored.")
 
     for key, kind in (("numeric_columns", "numeric"), ("date_columns", "date"),
                       ("parse_dates", "date")):
@@ -459,20 +464,30 @@ def _is_typo(rare: str, common: str) -> bool:
         different[0][0][0] == different[0][1][0] and _one_typo_apart(*different[0])
 
 
-def _category_mapping(series, kind, allow_typos):
+def spelling_groups_key(value: str, kind: str) -> str:
+    """Values with the same key are the same thing written differently."""
+    aliases = {"gender": _GENDER, "country": _COUNTRY}.get(kind, {})
+    key = _spelling_key(value)
+    return "=" + aliases[key] if key in aliases else key
+
+
+def _category_mapping(series, kind, allow_typos, known=()):
+    """known: spellings agreed for earlier files, which win over the most common one."""
     counts = series.dropna().astype(str).value_counts()
     mapping, typos = {}, {}
 
-    aliases = {"gender": _GENDER, "country": _COUNTRY}.get(kind, {})
+    agreed = {spelling_groups_key(v, kind): v for v in known}
+    known = set(known)
     groups: dict[str, list[str]] = {}
     for value in counts.index:
-        key = _spelling_key(value)
-        groups.setdefault("=" + aliases[key] if key in aliases else key, []).append(value)
+        groups.setdefault(spelling_groups_key(value, kind), []).append(value)
 
     for key, members in groups.items():
-        if len(members) < 2:
+        if len(members) < 2 and key not in agreed:
             continue
-        if key.startswith("="):
+        if key in agreed:
+            best = agreed[key]
+        elif key.startswith("="):
             best = key[1:]
         else:
             # Most common spelling wins; a tie prefers normal capitals.
@@ -488,6 +503,8 @@ def _category_mapping(series, kind, allow_typos):
             settled[target] = settled.get(target, 0) + int(n)
         common = [(other, m) for other, m in settled.items() if m >= 10]
         for value, n in settled.items():
+            if value in known:
+                continue
             matches = [
                 other for other, m in common
                 if n <= max(1, 0.02 * m) and _is_typo(value, other)
@@ -497,7 +514,7 @@ def _category_mapping(series, kind, allow_typos):
     return mapping, typos
 
 
-def _agreed_corrections(df, kinds, advice):
+def _agreed_corrections(df, kinds, advice, known=None):
     """Check the AI's corrections against the data and keep related columns in step.
 
     A team renamed in 'home_team' must also be renamed in 'winner', so each accepted
@@ -517,7 +534,8 @@ def _agreed_corrections(df, kinds, advice):
                     kinds[c] == kinds[column]
                     and len(mine & other) >= max(3, 0.5 * min(len(mine), len(other)))
                 )
-            ] if old in mine and new in mine and old != new else []
+            ] if old in mine and new in mine and old != new \
+                and old not in (known or {}).get(column, ()) else []
             clash = any(
                 agreed[c].get(old, new) != new or new in agreed[c] or old in agreed[c].values()
                 for c in related
@@ -533,13 +551,16 @@ def _agreed_corrections(df, kinds, advice):
 
 def _standardise_categories(df, kinds, plan, audit, notes):
     explicit = {normalize_name(k): v for k, v in (plan.get("category_mappings") or {}).items()}
+    recipe = plan.get("recipe_corrections") or {}
+    known = plan.get("recipe_spellings") or {}
 
     mapped = df.copy()
-    for column, mapping in explicit.items():
-        if column in mapped and _is_text(mapped[column]):
-            mapped[column] = map_strings(
-                mapped[column], lambda v, mapping=mapping: mapping.get(v, v))
-    agreed, ignored = _agreed_corrections(mapped, kinds, plan.get("column_advice", {}))
+    for mappings in (explicit, recipe):
+        for column, mapping in mappings.items():
+            if column in mapped and _is_text(mapped[column]):
+                mapped[column] = map_strings(
+                    mapped[column], lambda v, mapping=mapping: mapping.get(v, v))
+    agreed, ignored = _agreed_corrections(mapped, kinds, plan.get("column_advice", {}), known)
 
     for column, kind in kinds.items():
         if not _is_text(df[column]):
@@ -556,6 +577,10 @@ def _standardise_categories(df, kinds, plan, audit, notes):
         if explicit.get(column):
             apply(explicit[column], "Applied your category mapping", "Set in the configuration.")
 
+        if recipe.get(column):
+            apply(recipe[column], "Applied corrections from the recipe",
+                  "You approved these for an earlier file.")
+
         if ignored.get(column):
             notes.append(f"Ignored {_plural(ignored[column], 'AI correction')} for '{column}' "
                          "that did not fit the existing values.")
@@ -564,7 +589,8 @@ def _standardise_categories(df, kinds, plan, audit, notes):
                   "The AI judged these to mean the same thing.", "medium")
 
         if kind in LABEL_KINDS:
-            mapping, typos = _category_mapping(df[column], kind, not plan.get("cautious"))
+            mapping, typos = _category_mapping(
+                df[column], kind, not plan.get("cautious"), known.get(column, ()))
             if mapping:
                 apply(mapping, "Merged spelling variants",
                       "Differed only in capitals, spaces, punctuation or abbreviation.")

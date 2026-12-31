@@ -17,11 +17,12 @@ import pandas as pd
 from dotenv import load_dotenv
 
 from src.agent import run_pipeline
-from src.approval import KEEP, group_anomalies
+from src.approval import KEEP, PENDING, group_anomalies
 from src.connectors import load_source
 from src.issue_prioritization import issue_summary, prioritize_issues
-from src.publishing import publish
+from src.publishing import publish, remember
 from src.quality_comparison import compare_quality
+from src.recipes import apply_recipe, find_recipe, load_recipe, load_recipes, recall_decisions
 
 
 PUBLISHED, FAILED, HELD = 0, 1, 3
@@ -34,9 +35,12 @@ def parse_arguments(argv=None):
                         help="settings file (default: config.json)")
     parser.add_argument(
         "--approve", choices=["ask", "auto", "always", "never"], default="ask",
-        help="ask: a person decides (default). auto: publish only if nothing was flagged. "
+        help="ask: a person decides (default). auto: publish only if nothing needs a decision "
+             "and the data has not changed sharply. "
              "always: publish even if values were flagged. never: only prepare the files.",
     )
+    parser.add_argument("--recipe", help="use this recipe instead of finding one")
+    parser.add_argument("--no-recipe", action="store_true", help="do not use or save a recipe")
     parser.add_argument("--no-ai", action="store_true", help="use the built-in rules only")
     return parser.parse_args(argv)
 
@@ -80,6 +84,33 @@ def save_for_review(result, output_dir: Path, table_name: str) -> tuple[Path, Pa
     return candidate, queue
 
 
+def pick_recipe(arguments, config, columns, source_name) -> dict | None:
+    """Use the named recipe, or one a person has already used for files like this."""
+    if arguments.no_recipe:
+        return None
+    wanted = arguments.recipe or config.get("recipe")
+    if wanted:
+        return load_recipe(wanted)
+    recipes, problems = load_recipes()
+    for problem in problems:
+        print(f"Warning: {problem}")
+    match = find_recipe(columns, source_name, recipes)
+    if match and match["certain"]:
+        return load_recipe(match["name"])
+    if match:
+        print(f"This looks like the recipe '{match['name']}'. To use it, add --recipe \"{match['name']}\".")
+    return None
+
+
+def sharp_change(result) -> str:
+    """Say what changed since the baseline, if it is too much to publish unseen."""
+    drift = result.get("drift_result", {})
+    if drift.get("removed_columns"):
+        return "columns are missing: " + ", ".join(drift["removed_columns"])
+    columns = sorted({d["column"] for d in drift.get("drift_results", []) if d["severity"] == "High"})
+    return "the data changed sharply in: " + ", ".join(columns) if columns else ""
+
+
 def show_summary(raw_df, result, groups, comparison):
     before, after = comparison["before"]["quality_score"], comparison["after"]["quality_score"]
     validation = result["validation"]
@@ -90,6 +121,8 @@ def show_summary(raw_df, result, groups, comparison):
     if planner.get("used") != "ai" and planner.get("reason"):
         print(f"                {planner['reason']}")
     print(f"Flagged values: {int(groups['count'].sum()):,}")
+    if groups["remembered"].any():
+        print(f"                {int(groups['remembered'].sum())} of {len(groups)} kinds decided by the recipe")
 
     issues = prioritize_issues({"anomalies": groups.to_dict("records")}, validation)
     if not issues.empty:
@@ -110,7 +143,8 @@ def person_agrees() -> bool:
         return False
     while True:
         try:
-            answer = input("\nPublish this dataset? (yes/no): ").strip().lower()
+            answer = input("\nPublish this dataset? Flagged values without a decision "
+                           "are kept. (yes/no): ").strip().lower()
         except EOFError:
             # Windows can report a keyboard when there is none.
             print(nobody)
@@ -124,16 +158,24 @@ def person_agrees() -> bool:
 
 def run(arguments) -> int:
     config = load_config(arguments.config)
-    if arguments.no_ai:
-        config["llm_enabled"] = False
     output_dir, table_name = Path(config["output_dir"]), config["table_name"]
 
     print("Loading the data...")
     raw_df = load_source(config["source"])
+    source_name = Path(config["source"].get("path") or table_name).name
+    recipe = pick_recipe(arguments, config, raw_df.columns, source_name)
+    config.pop("recipe", None)
+    config = apply_recipe(config, recipe)
+    # A recipe may switch the AI off, but never on against the settings file.
+    wants_ai = config.get("llm_enabled", True) and (recipe or {}).get("use_ai", True)
+    config["llm_enabled"] = wants_ai and not arguments.no_ai
+    print(f"Recipe: {recipe['name'] if recipe else 'none'}")
     print(f"Cleaning {len(raw_df):,} rows...\n")
     result = run_pipeline(raw_df, config)
 
-    groups = group_anomalies(result["anomalies"])
+    groups = recall_decisions(
+        group_anomalies(result["anomalies"]), recipe, result["anomalies"], len(result["cleaned_df"])
+    )
     comparison = compare_quality(
         raw_df, result["cleaned_df"], result["quality_rules"],
         result["cleaning_audit"].get("filled_rows", ()),
@@ -141,7 +183,12 @@ def run(arguments) -> int:
     show_summary(raw_df, result, groups, comparison)
 
     passed = result["validation"]["passed"]
-    if passed and (arguments.approve == "always" or (arguments.approve == "auto" and groups.empty)):
+    settled = not (groups["decision"] == PENDING).any()
+    changed = sharp_change(result)
+    if changed:
+        print(f"\nCompared with the baseline, {changed}")
+    if passed and (arguments.approve == "always"
+                   or (arguments.approve == "auto" and settled and not changed)):
         approved_by = f"--approve {arguments.approve}"
     else:
         candidate, queue = save_for_review(result, output_dir, table_name)
@@ -155,11 +202,20 @@ def run(arguments) -> int:
             return HELD
         approved_by = "reviewer"
 
-    groups["decision"] = KEEP
-    source_name = Path(config["source"].get("path") or table_name).name
-    _, outputs = publish(
+    groups.loc[groups["decision"] == PENDING, "decision"] = KEEP
+    final, outputs = publish(
         raw_df, result, groups, comparison, source_name, output_dir, table_name, approved_by
     )
+    if approved_by == "reviewer" and not arguments.no_recipe:
+        # Only a person's approval teaches a recipe.
+        # --no-ai is for one run, so it is not remembered.
+        try:
+            saved = remember(
+                raw_df, result, groups, final, {**config, "llm_enabled": wants_ai}, source_name
+            )
+            print(f"\nRecipe saved: {saved}")
+        except Exception as error:
+            print(f"\nWarning: the recipe could not be saved: {error}")
     print("\nPublished:")
     for name, path in outputs.items():
         print(f"  {name}: {path}")

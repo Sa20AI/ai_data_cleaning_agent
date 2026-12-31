@@ -2,7 +2,7 @@ import pandas as pd
 import streamlit as st
 
 from src.drift_detection import create_baseline, load_baseline
-from src.session import LONG, SHORT, csv_bytes, metric_row, require_result, safe_stem, short_table
+from src.session import LONG, SHORT, csv_bytes, metric_row, require_result, short_table
 
 
 KIND_NAMES = {
@@ -62,7 +62,7 @@ with patterns_tab:
         st.caption("No formulas or meaningful blanks were found in this file.")
 
 with drift_tab:
-    name = safe_stem(st.session_state.source_name)
+    name = st.session_state.config["drift_detection"]["baseline_name"]
     if has_baseline:
         severity = drift.get("severity_counts", {})
         metric_row([
@@ -88,8 +88,8 @@ with drift_tab:
             st.download_button("All changes", csv_bytes(findings), f"{name}_drift.csv", "text/csv",
                                icon=":material/download:", on_click="ignore")
     else:
-        st.write("Save this file as a baseline, and the next file with the same name "
-                 "will be compared with it.")
+        st.write("Save this file as a baseline, and the next file like it will be compared "
+                 "with it. Publishing with a recipe does this for you.")
 
     try:
         load_baseline(name)

@@ -11,7 +11,7 @@ st.write(
     "estimates what it reasonably can, and tells you what it could not fix."
 )
 if st.button("Clean a file", type="primary", icon=":material/arrow_forward:"):
-    st.switch_page("Pages/1_Quick_Clean.py")
+    st.switch_page("app_pages/1_Quick_Clean.py")
 
 try:
     history = load_audit_history()

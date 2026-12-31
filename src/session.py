@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import re
 from collections import OrderedDict
-from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
 from .monitoring import LOG_FILE
+from .recipes import safe_stem  # noqa: F401  (used by the pages)
 
 
 SHORT = 5      # rows shown for history
@@ -30,6 +30,9 @@ EMPTY_RUN = {
     "final_df": None,
     "published": False,
     "outputs": None,
+    "recipe_name": None,
+    "recipe_match": None,
+    "recipe_saved": None,
 }
 
 
@@ -50,7 +53,7 @@ def require_result():
     result = st.session_state.get("result")
     if not result:
         st.info("Clean a file first, and the results will appear here.")
-        st.page_link("Pages/1_Quick_Clean.py", label="Clean a file",
+        st.page_link("app_pages/1_Quick_Clean.py", label="Clean a file",
                      icon=":material/arrow_forward:")
         st.stop()
     return result
@@ -72,11 +75,6 @@ def short_table(data, limit, alt, noun="rows", **options):
 
 def csv_bytes(data: pd.DataFrame) -> bytes:
     return data.to_csv(index=False).encode("utf-8-sig")
-
-
-def safe_stem(name) -> str:
-    stem = re.sub(r"[^\w\- ]+", "_", Path(str(name).replace("\\", "/")).stem).strip(" _")
-    return stem or "dataset"
 
 
 def summarise_steps(steps) -> pd.DataFrame:

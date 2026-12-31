@@ -2,15 +2,28 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
+from .value_parsing import name_role
+
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-BASELINE_DIR = PROJECT_ROOT / "data" / "baselines"
+BASELINE_DIR = Path(os.getenv("AI_CLEANER_BASELINE_DIR") or PROJECT_ROOT / "data" / "baselines")
+
+# Rarer values cannot change enough to be reported, and in a large table they
+# include names, emails and IDs, which do not belong in a baseline.
+RAREST_KEPT = 0.01
+PERSONAL = {"person_name", "email", "phone", "identifier"}
+
+
+def _is_comparable(column, series) -> bool:
+    """New IDs and dates are expected in every file, so they are not drift."""
+    return name_role(column) not in PERSONAL and not pd.api.types.is_datetime64_any_dtype(series)
 
 
 def _get_severity(change: float) -> str:
@@ -117,9 +130,11 @@ def create_baseline(
 
             column_profile["column_type"] = "categorical"
 
-            column_profile["frequencies"] = (
-                _categorical_profile(series)
-            )
+            column_profile["frequencies"] = {
+                category: frequency
+                for category, frequency in _categorical_profile(series).items()
+                if frequency >= RAREST_KEPT and _is_comparable(column, series)
+            }
 
         columns[str(column)] = column_profile
 
@@ -302,6 +317,7 @@ def detect_drift(
             if (
                 baseline_mean is not None
                 and current_mean is not None
+                and _is_comparable(column, series)
             ):
 
                 denominator = max(
@@ -342,6 +358,10 @@ def detect_drift(
             baseline_freq = reference.get(
                 "frequencies", {}
             )
+
+            # Nothing was kept to compare with, as in a column of names.
+            if not baseline_freq or not _is_comparable(column, series):
+                continue
 
             current_freq = _categorical_profile(
                 series

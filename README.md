@@ -53,13 +53,54 @@ Start the web app:
 streamlit run app.py
 ```
 
+The app reads CSV and Excel files, database queries, and JSON web APIs.
+
 Or use the command line: copy `config.example.json` to `config.json`, adjust the source, then run:
 
 ```bash
 python run.py --config config.json
 ```
 
-Outputs are written to `data/cleaned/` as CSV, Parquet, and a JSON report.
+Relative paths in the settings file start from the folder that file is in. Outputs are written to `data/cleaned/` as CSV, Parquet, a list of changes, and a JSON report.
+
+### Recipes
+
+When you publish a dataset with **Remember this for the next file** switched on, the app saves a recipe: column types, agreed spellings, corrections, settings and your review decisions. The next file like it can then be cleaned the same way.
+
+- A recipe is matched by column names and file name. At least 80% of the columns must agree. The first time a new file name matches, you confirm it; after you publish that file, the rest of the series (`sales_mar.csv`, `sales_apr.csv`) is matched by itself.
+- A review decision is reused only while the problem stays similar. You are asked again if it becomes more than twice as common, or if values you kept become much more extreme.
+- Only runs that a person approved teach a recipe. Unattended runs use it and never change it.
+- The first approved version becomes the baseline for spotting change over time.
+
+Recipes are JSON files in `recipes/`, and you can view, correct or delete them on the Recipes page. They hold no rows of data, but they do contain column names and category values, so check them before sharing the project. `config.json` holds only settings that apply to every dataset.
+
+On the command line, `--recipe NAME` chooses a recipe and `--no-recipe` ignores them.
+
+### Scheduled runs
+
+`--approve` decides what happens when the data is ready:
+
+| Option | What it does |
+|---|---|
+| `ask` (default) | Asks you to type yes or no. Holds the data if nobody is there. |
+| `auto` | Publishes only if the checks pass, the recipe settles every flagged value, and the data has not changed sharply since the baseline. Use this for schedules. |
+| `always` | Publishes if the checks pass, even with flagged values. |
+| `never` | Prepares the files but does not publish. |
+
+Data that is held is saved as `<table>_pending_review.csv`, with the flagged values in `<table>_review_queue.csv`. The audit history records whether a person approved the data. Add `--no-ai` to use only the built-in rules.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Published |
+| 1 | Failed, including failed checks |
+| 2 | Wrong arguments |
+| 3 | Held for review |
+
+For example, to clean every day at 6:00 with Windows Task Scheduler (change both paths):
+
+```bat
+schtasks /create /tn "Clean data" /sc daily /st 06:00 /tr "C:\project\.venv\Scripts\python.exe C:\project\run.py --config C:\project\config.json --approve auto"
+```
 
 ## Source configuration examples
 
@@ -125,6 +166,10 @@ Example:
 
 Column names in explicit lists should match the source headers after snake_case normalization if normalization is enabled.
 
+## Quality score
+
+The score combines completeness (30%), uniqueness (20%), validity (30%) and consistency (20%). Each version of the table is measured from its own contents, so cleaning does not raise consistency automatically. Consistency falls when a category has competing spellings, or when a column formula such as `total = price x quantity` does not add up. Accuracy is not scored, because it needs trusted reference data.
+
 ## Important production safeguards
 
 1. Preserve immutable raw inputs and write outputs to a separate location.
@@ -143,4 +188,5 @@ Column names in explicit lists should match the source headers after snake_case 
 - Validation is a starter set of generic invariants, not domain-specific correctness.
 - Retry is conservative and reruns the deterministic cleaning step.
 - Estimated values are typical values, not facts; every one is listed in the change log.
-- Add tests and a staging/approval workflow before production use.
+- One table at a time: related tables are not checked against each other.
+- `quality_rules` affect the score only; a broken rule does not yet stop publishing.

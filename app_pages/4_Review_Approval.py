@@ -3,7 +3,8 @@ import streamlit as st
 
 from src.approval import DECISIONS, KEEP, PENDING
 from src.auto_clean import FREE_TEXT
-from src.feedback import get_feedback_summary, save_feedback
+from src.feedback import save_feedback
+from src.feedback_learning_agent import analyze_feedback
 from src.recommendation_agent import generate_recommendations
 from src.root_cause_agent import analyze_root_causes
 from src.session import LONG, csv_bytes, metric_row, require_result
@@ -15,7 +16,7 @@ groups = st.session_state.groups
 
 if groups.empty:
     st.success("Nothing unusual was found, so there is nothing to review.")
-    st.page_link("Pages/1_Quick_Clean.py", label="Publish the data",
+    st.page_link("app_pages/1_Quick_Clean.py", label="Publish the data",
                  icon=":material/arrow_forward:")
     st.stop()
 
@@ -35,16 +36,23 @@ metric_row([
 causes = analyze_root_causes(pd.DataFrame(), {
     "anomalies": [{**g, "row": None, "value": None} for g in groups.to_dict("records")]
 })["findings"]
+# The decision comes early, so it is visible without scrolling sideways.
 table = pd.DataFrame({
-    "Column": groups["column"], "Problem": groups["reason"], "Severity": groups["severity"],
-    "Values": groups["count"], "Examples": groups["examples"],
+    "Column": groups["column"], "Problem": groups["reason"], "Decision": groups["decision"],
+    "Last time": groups["last_time"], "Values": groups["count"], "Examples": groups["examples"],
+    "Severity": groups["severity"], "Priority": groups["priority"],
     "Suggested check": [c["recommended_action"] for c in causes],
-    "Decision": groups["decision"],
 })
+if not groups["last_time"].any():
+    table = table.drop(columns="Last time")
+if groups["remembered"].any():
+    st.caption(":material/menu_book: Decisions you made for an earlier file are filled in. "
+               "Problems that became worse are left for you.")
 
 
 def set_all(decision):
     updated = st.session_state.groups.copy()
+    updated.loc[updated["decision"] != decision, "remembered"] = False
     updated["decision"] = decision
     st.session_state.groups = updated
     st.session_state.update(published=False, final_df=None, outputs=None)
@@ -58,6 +66,8 @@ with st.form("decisions", border=False):
         disabled=[c for c in table.columns if c != "Decision"],
         alt="Groups of unusual values, with a decision for each",
         column_config={
+            "Priority": st.column_config.NumberColumn(
+                help="From 4 to 100. Rises with severity and the number of values affected."),
             "Decision": st.column_config.SelectboxColumn(
                 options=DECISIONS, required=True,
                 help="Keep leaves the values. Clear values blanks them. "
@@ -71,6 +81,7 @@ if saved:
     updated = groups.copy()
     updated.loc[edited.index, "decision"] = edited["Decision"]
     if not updated["decision"].equals(groups["decision"]):
+        updated.loc[updated["decision"] != groups["decision"], "remembered"] = False
         st.session_state.groups = updated
         st.session_state.update(published=False, final_df=None, outputs=None)
         st.rerun()
@@ -97,7 +108,7 @@ with st.container(horizontal=True):
 
 if decided.all():
     st.success("Every problem has a decision.")
-    st.page_link("Pages/1_Quick_Clean.py", label="Publish the data",
+    st.page_link("app_pages/1_Quick_Clean.py", label="Publish the data",
                  icon=":material/arrow_forward:")
 
 # =========================================================
@@ -105,6 +116,11 @@ if decided.all():
 # =========================================================
 
 st.subheader("AI suggestions")
+try:
+    learned = analyze_feedback()
+except ValueError as error:
+    learned = {"total_feedback": 0, "patterns": [], "learning_insights": []}
+    st.error(str(error), title="Feedback could not be read")
 if st.button("Ask AI about these problems", icon=":material/smart_toy:"):
     with st.spinner("Asking the AI"):
         # Names, contact details, IDs and free text stay on this computer.
@@ -115,7 +131,9 @@ if st.button("Ask AI about these problems", icon=":material/smart_toy:"):
              "examples": "" if kinds.get(g["column"], "text") in FREE_TEXT else g["examples"]}
             for g in groups.head(LONG).to_dict("records")
         ]
-        answers = generate_recommendations({"anomalies": items}, result.get("profile", {}))
+        answers = generate_recommendations(
+            {"anomalies": items}, result.get("profile", {}), learned["patterns"]
+        )
         st.session_state.recommendations = [
             {**answer, "column": item["column"]} for item, answer in zip(items, answers)
         ]
@@ -145,10 +163,10 @@ elif suggestions:
             )
             st.success("Thank you. Your feedback was saved.")
 
-try:
-    feedback = get_feedback_summary()
-    if feedback["total_feedback"]:
-        st.caption(f"{feedback['total_feedback']} ratings so far, "
-                   f"{feedback['helpful_percentage']:.0f}% helpful.")
-except ValueError as error:
-    st.error(str(error), title="Feedback could not be read")
+if learned["total_feedback"]:
+    disliked = sum(p["finding"] == "Needs Improvement" for p in learned["patterns"])
+    st.caption(
+        f"{learned['total_feedback']} ratings so far, {learned['helpful_percentage']:.0f}% helpful."
+        + (f" The AI is told to avoid {disliked} kinds of advice that were rated unhelpful."
+           if disliked else "")
+    )

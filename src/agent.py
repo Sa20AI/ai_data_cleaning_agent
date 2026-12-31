@@ -286,6 +286,7 @@ def cleaning_node(state):
                 audit.get("kinds", {}),
                 plan.get("quality_rules", {}),
                 audit.get("meaningful_blanks", ()),
+                audit.get("relationships", ()),
             ),
         }
 
@@ -374,6 +375,10 @@ def drift_node(state):
                 config.get("source", {}).get("path")
                 or "uploaded_dataset"
             )
+
+            # A query or web address has no file name to go by.
+            if config.get("source", {}).get("path") is None:
+                source_path = config.get("table_name") or source_path
 
             baseline_name = Path(
                 source_path
@@ -512,6 +517,8 @@ def supervisor_node(state):
                 "missing_strategies": {},
                 "default_missing_strategy": "preserve",
                 "column_advice": {},
+                "recipe_kinds": {},
+                "recipe_corrections": {},
                 "cautious": True,
             })
 

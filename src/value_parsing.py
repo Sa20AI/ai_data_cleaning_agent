@@ -34,6 +34,10 @@ _NUMBER = re.compile(
     re.IGNORECASE,
 )
 
+_SIMPLE_NUMBER = re.compile(r"[-+]?\d+\.?\d*")
+_COMMA_DECIMAL = re.compile(r"\d\.\d{3},\d+|(?<![\d,.])\d+,\d{1,2}(?!\d)(?![,.])")
+_DOT_DECIMAL = re.compile(r"\d,\d{3}\.\d+|(?<![\d,.])\d+\.\d{1,2}(?!\d)(?![,.])")
+
 _WORDS = {
     word: value for value, word in enumerate(
         "zero one two three four five six seven eight nine ten eleven twelve "
@@ -157,6 +161,10 @@ def parse_number(value, decimal: str = ".") -> tuple[float | None, str]:
         return (None, "") if pd.isna(value) else (float(value), "")
 
     text = str(value).strip()
+    # Most numbers need no interpretation, so skip the full pattern for them.
+    if decimal == "." and _SIMPLE_NUMBER.fullmatch(text):
+        number = float(text)
+        return (number if np.isfinite(number) else None), ""
     match = _NUMBER.match(text)
     if not match:
         return _word_number(text), ""
@@ -193,9 +201,9 @@ def detect_decimal(values) -> str:
     comma = dot = 0
     for value in values:
         text = str(value)
-        if re.search(r"\d\.\d{3},\d+", text) or re.search(r"(?<![\d,.])\d+,\d{1,2}(?!\d)(?![,.])", text):
+        if "," in text and _COMMA_DECIMAL.search(text):
             comma += 1
-        elif re.search(r"\d,\d{3}\.\d+", text) or re.search(r"(?<![\d,.])\d+\.\d{1,2}(?!\d)(?![,.])", text):
+        elif "." in text and _DOT_DECIMAL.search(text):
             dot += 1
     return "," if comma > dot else "."
 

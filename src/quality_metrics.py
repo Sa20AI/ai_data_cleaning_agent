@@ -1,7 +1,7 @@
 import pandas as pd
 
-from .auto_clean import normalize_name, unique_names
-from .value_parsing import NULL_TOKENS
+from .auto_clean import _category_mapping, _is_text, normalize_name, tidy_text, unique_names
+from .value_parsing import NULL_TOKENS, parse_number_values
 
 
 def _percentage(valid, total):
@@ -29,17 +29,23 @@ def missing_mask(df):
     return mask
 
 
-def derive_rules(cleaned_df, kinds, rules=None, meaningful_blanks=()):
-    """Add checks learned from the data: types to match, and agreed spellings."""
+def derive_rules(cleaned_df, kinds, rules=None, meaningful_blanks=(), relationships=()):
+    """Add checks learned from the data: types, categories and column formulas.
+
+    None of them lists the cleaned values. A score that compared the cleaned
+    file with itself would always be 100%.
+    """
     rules = dict(rules or {})
     rules["expected_types"] = {
         c: k for c, k in kinds.items() if k in {"numeric", "date", "email"}
     }
-    rules["canonical_values"] = {
-        c: cleaned_df[c].dropna().astype(str).unique().tolist()
-        for c, k in kinds.items()
+    rules["label_columns"] = {
+        c: k for c, k in kinds.items()
         if k in {"category", "gender", "country", "place"} and c in cleaned_df
     }
+    rules["formulas"] = [
+        {key: r[key] for key in ("result", "a", "b", "op")} for r in relationships or ()
+    ]
     rules["meaningful_blanks"] = list(meaningful_blanks)
     return rules
 
@@ -56,13 +62,104 @@ def _matches_type(series, kind):
     return iso & pd.to_datetime(text.str[:10], errors="coerce", format="%Y-%m-%d").notna()
 
 
+def _rule_items(df, rules, name):
+    items = rules.get(name) or {}
+    pairs = items.items() if isinstance(items, dict) else ((c, None) for c in items)
+    return [(normalize_name(c), v) for c, v in pairs if normalize_name(c) in df.columns]
+
+
+def _count(df, absent, column, valid):
+    present = ~absent[column]
+    valid = pd.Series(valid, index=df.index).fillna(False).astype(bool)
+    return column, int((valid & present).sum()), int(present.sum())
+
+
+def _validity_checks(df, absent, rules):
+    """Each check is (column, acceptable values, values checked)."""
+    checks = []
+
+    def check(column, valid):
+        checks.append(_count(df, absent, column, valid))
+
+    for column, _ in _rule_items(df, rules, "not_null_columns"):
+        checks.append((column, int((~absent[column]).sum()), len(df)))
+    for column, _ in _rule_items(df, rules, "unique_columns"):
+        check(column, ~df[column].duplicated(keep=False))
+    for column, bounds in _rule_items(df, rules, "numeric_ranges"):
+        low, high = (bounds.get("min"), bounds.get("max")) if isinstance(bounds, dict) else bounds
+        numeric = pd.to_numeric(df[column], errors="coerce")
+        valid = numeric.notna()
+        if low is not None:
+            valid &= numeric >= low
+        if high is not None:
+            valid &= numeric <= high
+        check(column, valid)
+    for column, allowed in _rule_items(df, rules, "allowed_values"):
+        check(column, df[column].isin(allowed))
+    for column, pattern in _rule_items(df, rules, "regex_patterns"):
+        check(column, df[column].astype("string").str.fullmatch(pattern, na=False))
+    for column, kind in _rule_items(df, rules, "expected_types"):
+        check(column, _matches_type(df[column], kind))
+    return checks
+
+
+def _one_spelling(series, kind):
+    """True where a value has no stray spaces and no more common spelling.
+
+    Judged only from the table being scored, whether or not it was cleaned.
+    """
+    text = series.astype(str)
+    variants, typos = _category_mapping(series, kind, True)
+    odd = set(variants) | set(typos) | {v for v in text.unique() if v != tidy_text(v)}
+    return ~text.isin(odd)
+
+
+def _as_numbers(series):
+    if pd.api.types.is_numeric_dtype(series):
+        return series.astype(float)
+    text = series.dropna().astype(str)
+    return text.map(parse_number_values(text.unique())).astype(float).reindex(series.index)
+
+
+def _consistency_checks(df, absent, rules):
+    """Each check is (column, consistent values, values checked)."""
+    checks = []
+
+    def check(column, valid):
+        checks.append(_count(df, absent, column, valid))
+
+    for column, mapping in _rule_items(df, rules, "category_mappings"):
+        check(column, df[column].isin(set(mapping.values())))
+    for column, _ in _rule_items(df, rules, "trimmed_text_columns"):
+        text = df[column].astype("string")
+        check(column, text.eq(text.str.strip()))
+    for column, kind in _rule_items(df, rules, "label_columns"):
+        if _is_text(df[column]):
+            check(column, _one_spelling(df[column].mask(absent[column]), kind))
+
+    numbers = {}
+    for rule in rules.get("formulas") or ():
+        columns = [normalize_name(rule[key]) for key in ("a", "b", "result")]
+        if not set(columns) <= set(df.columns):
+            continue
+        for column in columns:
+            if column not in numbers:
+                numbers[column] = _as_numbers(df[column].mask(absent[column]))
+        a, b, result = (numbers[column] for column in columns)
+        expected = a * b if rule["op"] == "×" else a + b
+        known = expected.notna() & result.notna()
+        agrees = (expected - result).abs() <= (result.abs() * 1e-6).clip(lower=0.011)
+        checks.append((columns[2], int((agrees & known).sum()), int(known.sum())))
+    return checks
+
+
 def calculate_quality_metrics(df, rules=None, distinct_rows=()):
     """
     Calculate dataset quality across multiple dimensions.
 
     rules may contain: not_null_columns, unique_columns, numeric_ranges,
     allowed_values, regex_patterns, category_mappings, trimmed_text_columns,
-    expected_types and canonical_values. Column names are matched after
+    expected_types, label_columns and formulas. Column names are matched after
     standardising, so the same rules work before and after cleaning.
 
     distinct_rows: positions known to be separate records, even if filling
@@ -92,14 +189,9 @@ def calculate_quality_metrics(df, rules=None, distinct_rows=()):
     df.columns = unique_names(df.columns)
     absent = missing_mask(df)
 
-    def rule_items(name):
-        items = rules.get(name) or {}
-        pairs = items.items() if isinstance(items, dict) else ((c, None) for c in items)
-        return [(normalize_name(c), v) for c, v in pairs if normalize_name(c) in df.columns]
-
     # 1. COMPLETENESS
     # A blank that means "does not apply" is not a gap.
-    optional = {column for column, _ in rule_items("meaningful_blanks")}
+    optional = {column for column, _ in _rule_items(df, rules, "meaningful_blanks")}
     needed = absent[[c for c in df.columns if c not in optional]]
     missing_cells = int(needed.sum().sum())
     completeness = _percentage(needed.size - missing_cells, needed.size)
@@ -113,51 +205,17 @@ def calculate_quality_metrics(df, rules=None, distinct_rows=()):
 
     # 3. VALIDITY: of the values present, how many are acceptable?
     # Blanks are already counted under completeness.
-    checks = []
-
-    def check(column, valid):
-        present = ~absent[column]
-        valid = pd.Series(valid, index=df.index).fillna(False).astype(bool)
-        checks.append((int((valid & present).sum()), int(present.sum())))
-
-    for column, _ in rule_items("not_null_columns"):
-        checks.append((int((~absent[column]).sum()), total_rows))
-    for column, _ in rule_items("unique_columns"):
-        check(column, ~df[column].duplicated(keep=False))
-    for column, bounds in rule_items("numeric_ranges"):
-        low, high = (bounds.get("min"), bounds.get("max")) if isinstance(bounds, dict) else bounds
-        numeric = pd.to_numeric(df[column], errors="coerce")
-        valid = numeric.notna()
-        if low is not None:
-            valid &= numeric >= low
-        if high is not None:
-            valid &= numeric <= high
-        check(column, valid)
-    for column, allowed in rule_items("allowed_values"):
-        check(column, df[column].isin(allowed))
-    for column, pattern in rule_items("regex_patterns"):
-        check(column, df[column].astype("string").str.fullmatch(pattern, na=False))
-    for column, kind in rule_items("expected_types"):
-        check(column, _matches_type(df[column], kind))
-
-    possible = sum(n for _, n in checks)
+    checks = _validity_checks(df, absent, rules)
+    possible = sum(n for _, _, n in checks)
     validity_assessed = possible > 0
     # Without rules, do not claim that the data has been validated.
-    validity = _percentage(sum(v for v, _ in checks), possible) if possible else None
+    validity = _percentage(sum(v for _, v, _ in checks), possible) if possible else None
 
-    # 4. CONSISTENCY: does each value use its agreed spelling?
-    checks = []
-    for column, mapping in rule_items("category_mappings"):
-        check(column, df[column].isin(set(mapping.values())))
-    for column, _ in rule_items("trimmed_text_columns"):
-        text = df[column].astype("string")
-        check(column, text.eq(text.str.strip()))
-    for column, values in rule_items("canonical_values"):
-        check(column, df[column].astype(str).isin(set(values)))
-
-    possible = sum(n for _, n in checks)
+    # 4. CONSISTENCY: does the table agree with itself?
+    checks = _consistency_checks(df, absent, rules)
+    possible = sum(n for _, _, n in checks)
     consistency_assessed = possible > 0
-    consistency = _percentage(sum(v for v, _ in checks), possible) if possible else None
+    consistency = _percentage(sum(v for _, v, _ in checks), possible) if possible else None
 
     # ------------------------------------------
     # 5. ACCURACY
@@ -218,106 +276,40 @@ def calculate_quality_metrics(df, rules=None, distinct_rows=()):
 # =====================================================
 
 def column_quality_report(df, rules=None):
-
+    """One line per column, using the same rules as the overall score."""
     rules = rules or {}
+    table = df.copy()
+    table.columns = unique_names(df.columns)
+    absent = missing_mask(table)
+
+    def scores(checks):
+        totals = {}
+        for column, valid, possible in checks:
+            good, seen = totals.get(column, (0, 0))
+            totals[column] = good + valid, seen + possible
+        return {c: _percentage(good, seen) for c, (good, seen) in totals.items() if seen}
+
+    validity = scores(_validity_checks(table, absent, rules))
+    consistency = scores(_consistency_checks(table, absent, rules))
 
     records = []
-
-    for column in df.columns:
-
-        series = df[column]
-
-        total = len(series)
-
-        missing = int(series.isna().sum())
-
-        completeness = _percentage(
-            total - missing,
-            total
-        )
-
-        unique_values = int(
-            series.nunique(dropna=True)
-        )
-
-        uniqueness = _percentage(
-            unique_values,
-            total - missing
-        ) if total > missing else 100.0
-
-        # Rule-based validity
-        validity_scores = []
-
-        if column in rules.get(
-            "numeric_ranges", {}
-        ):
-
-            minimum, maximum = rules[
-                "numeric_ranges"
-            ][column]
-
-            numeric = pd.to_numeric(
-                series,
-                errors="coerce"
-            )
-
-            present = numeric.notna()
-
-            valid = (
-                present
-                & (numeric >= minimum)
-                & (numeric <= maximum)
-            )
-
-            if present.sum():
-                validity_scores.append(
-                    _percentage(
-                        int(valid.sum()),
-                        int(present.sum())
-                    )
-                )
-
-        if column in rules.get(
-            "allowed_values", {}
-        ):
-
-            present = series.notna()
-
-            valid = series.isin(
-                rules["allowed_values"][column]
-            )
-
-            if present.sum():
-                validity_scores.append(
-                    _percentage(
-                        int((valid & present).sum()),
-                        int(present.sum())
-                    )
-                )
-
-        if validity_scores:
-            validity = round(
-                sum(validity_scores) / len(validity_scores),
-                2
-            )
-        else:
-            validity = None
-
+    for name, column in zip(df.columns, table.columns):
+        series, total = table[column].mask(absent[column]), len(table)
+        missing = int(absent[column].sum())
+        unique_values = int(series.nunique(dropna=True))
         records.append({
-            "Column": column,
-            "Data Type": str(series.dtype),
+            "Column": name,
+            "Data Type": str(table[column].dtype),
             "Total Values": total,
             "Missing Values": missing,
-            "Completeness (%)": completeness,
+            "Completeness (%)": _percentage(total - missing, total),
             "Unique Values": unique_values,
-            "Uniqueness (%)": uniqueness,
-            "Validity (%)": validity
+            "Uniqueness (%)": _percentage(unique_values, total - missing),
+            "Validity (%)": validity.get(column),
+            "Consistency (%)": consistency.get(column),
         })
 
-    return pd.DataFrame(records).sort_values(
-        "Completeness (%)",
-        ascending=True
-    )
+    return pd.DataFrame(records).sort_values("Completeness (%)", ascending=True)
 
 
 # =====================================================
